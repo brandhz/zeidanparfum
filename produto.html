@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Detalhes do perfume | Zeidan Parfum</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta property="og:title" content="Zeidan Parfum | Perfumes Importados & Decants">
+  <meta property="og:description"
+    content="Encontre sua assinatura olfativa. Frascos lacrados e decants originais com envio para todo o Brasil.">
+  <meta property="og:image" content="https://seusite.com/capa-compartilhamento.jpg">
+  <meta property="og:url" content="https://seusite.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="shortcut icon" href="logopequena.png" type="image/x-icon">
+
+  <style>
+    /* =========================================
+      CSS ESPECÍFICO DA PÁGINA DE PRODUTO
+      ========================================= */
+
+    .product-gallery {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto 25px auto;
+    }
+
+    .main-image-container {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 100%;
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .main-img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 85%;
+      height: 85%;
+      object-fit: contain;
+    }
+
+    .main-img:hover {
+      transform: scale(1.08);
+    }
+
+    .thumbnails-scroll-container {
+      width: 100%;
+      overflow-x: auto;
+      padding: 5px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .thumbnails-scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .thumbnails-track {
+      display: flex;
+      gap: 12px;
+    }
+
+    .thumb-item {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      background-color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      border: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .thumb-item img {
+      width: 80%;
+      height: 80%;
+      object-fit: contain;
+    }
+
+    .thumb-item.active {
+      border-color: #C5A059;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(197, 160, 89, 0.25);
+    }
+
+    #lista-sugestoes {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .size-selector-container {
+      display: flex;
+      gap: 10px;
+      margin: 15px 0;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      padding: 10px 20px;
+      border: 1px solid #444;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      min-width: 80px;
+    }
+
+    .size-btn:hover {
+      border-color: #C5A059;
+    }
+
+    .size-btn.active {
+      background: rgba(197, 160, 89, 0.1);
+      color: #fff;
+      border-color: #C5A059;
+      box-shadow: 0 0 10px rgba(197, 160, 89, 0.2);
+    }
+
+    /* --- RESPONSIVIDADE --- */
+    @media (max-width: 768px) {
+      .product-gallery {
+        max-width: 100%;
+      }
+
+      .product-detail-content {
+        padding: 0 15px !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+      }
+
+      #lista-sugestoes {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+        padding-bottom: 15px;
+        scroll-snap-type: x mandatory;
+      }
+
+      #lista-sugestoes a {
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+      }
+
+      .site-header .hero-inner {
+        padding-top: -100px !important;
+        padding-bottom: 10px !important;
+      }
+
+      .logo {
+        max-width: 150px !important;
+      }
+
+      .product-detail-title {
+        margin-top: 20px !important;
+        line-height: 1.3 !important;
+      }
+
+      .logo-wrap {
+        margin-top: 0px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .product-detail {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+
+      .hero-bar {
+        position: absolute !important;
+      }
+    }
+
+    .btn-share {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background-color: #f5f5f5;
+      color: #333;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-share:hover {
+      background-color: #e0e0e0;
+    }
+
+    .btn-share:active {
+      transform: scale(0.98);
+    }
+
+    #breadcrumb-container {
+      font-size: 13px;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 15px;
+      margin-left: 0px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 0 15px;
+      box-sizing: border-box;
+      color: #ccc;
+      z-index: 10;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .bread-link {
+      text-decoration: none;
+      color: #e0e0e0;
+      font-weight: 400;
+    }
+
+    .bread-link-marca {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .bread-link-marca:hover {
+      color: #e0e0e0;
+
+    }
+
+    .bread-current {
+      color: #e0e0e0;
+      font-weight: 400;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 200px;
+    }
+
+    .banner-section {
+      width: 100%;
+      margin-bottom: 30px;
+      text-align: center;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .banner-section-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-top: -15px;
+      margin-bottom: 15px;
+    }
+  </style>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+    @media (max-width: 768px) {
+
+      .benefits-container {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        gap: 15px;
+        padding: 10px 20px;
+        justify-content: flex-start !important;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .benefit-item {
+        flex: 0 0 85%;
+        scroll-snap-align: center;
+        margin-bottom: 0 !important;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 20px;
+        border: 1px solid #333;
+      }
+
+      .benefits-container::-webkit-scrollbar {
+        display: none;
+      }
+    }
+    </style>
+</head>
+
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <p class="top-message">
+        ENTRE EM CONTATO COM A NOSSA EQUIPE PARA ENCOMENDAR O SEU PERFUME
+      <div class="top-message" style="font-weight: 700;">(31) 99166-8430/(31) 97178-9632</div>
+      </p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="hero-inner">
+      <div class="logo-wrap">
+        <a href="index.html">
+          <img src="logo.png" alt="ZEIDAN PARFUM" class="logo" />
+        </a>
+      </div>
+
+    <section class="benefits-section">
+    <div class="benefits-container">
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <i class="fa-regular fa-credit-card"></i>
+        </div>
+        <div class="benefit-info">
+          <h3>PARCELE SEM JUROS!</h3>
+          <p>Todo o site em até 3x sem juros no cartão.</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <i class="fa-brands fa-pix"></i>
+        </div>
+        <div class="benefit-info">
+          <h3>DESCONTO NO PIX!</h3>
+          <p>Ganhe mais 5% de desconto pagando via Pix.</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="benefit-info">
+          <h3>SITE SEGURO!</h3>
+          <p>Seus dados estão protegidos e criptografados.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="guia.html" class="nav-button nav-link" style="color: #ffffff; text-align: center;">Guia</a>
+        <a href="contato.html" class="nav-link">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="banner-arabia">
+    <img src="imagensdeperfume/bannersite.jpg" alt="Banner Arabia" class="banner-section-img">
+  </section>
+
+  <main class="page-content">
+
+    <section id="marcas" class="brand-panel">
+      <div class="brand-panel-inner">
+        <div id="brandColumns" class="brand-columns"></div>
+      </div>
+    </section>
+
+    <div id="breadcrumb-container" style="display: none;">
+      <a href="index.html" class="bread-link">Home</a>
+
+      <span class="bread-separator">></span>
+
+      <span id="breadcrumb-marca-dinamica" class="bread-link-marca">Carregando...</span>
+
+      <span class="bread-separator">></span>
+
+      <span id="breadcrumb-modelo" class="bread-current">Modelo...</span>
+    </div>
+
+    <section class="product-detail">
+      <div class="product-detail-inner">
+
+        <div class="product-detail-image">
+          <div class="product-gallery">
+            <div class="main-image-container">
+              <img id="main-product-img" src="" alt="Carregando..." class="main-img">
+            </div>
+            <div class="thumbnails-scroll-container">
+              <div class="thumbnails-track" id="thumbnails-track"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-detail-content">
+          <h1 id="produtoTitulo" class="product-detail-title">Carregando...</h1>
+          <p id="produtoMarca" class="product-detail-brand"></p>
+          <p id="produtoPreco" class="product-detail-price"></p>
+          <p id="produtoParcelas" class="product-detail-installments"></p>
+
+          <div id="seletor-tamanho" class="size-selector-container"></div>
+
+          <div id="box-decants" class="version-selector-container" style="display: none; margin: 20px 0;">
+            <div class="selector-label"
+              style="font-size: 12px; color: #ffffff; text-transform: uppercase; margin-bottom: 10px; font-weight: 700;">
+              Escolha a versão:</div>
+
+            <div class="version-options" style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <label class="version-option active" onclick="selecionarVersao('frasco')"
+                style="flex: 1; min-width: 100px; background: #111; border: 1px solid #444; border-radius: 8px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center;">
+                <input type="radio" name="versao" checked hidden>
+                <span class="v-name" style="font-size: 13px; color: #fff; font-weight: 600;">Frasco Lacrado</span>
+                <span class="v-tag"
+                  style="font-size: 9px; background: #C5A059; color: #000; padding: 2px 6px; border-radius: 4px; font-weight: 800; text-transform: uppercase; margin-top: 4px;">Original</span>
+              </label>
+
+              <label id="label-decant5" class="version-option" onclick="selecionarVersao('decant5')"
+                style="flex: 1; min-width: 100px; background: #111; border: 1px solid #444; border-radius: 8px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center;">
+                <input type="radio" name="versao" hidden>
+                <span class="v-name" style="font-size: 13px; color: #fff; font-weight: 600;">Decant (5ml)</span>
+                <span class="v-tag"
+                  style="font-size: 9px; background: #2ecc71; color: #000; padding: 2px 6px; border-radius: 4px; font-weight: 800; text-transform: uppercase; margin-top: 4px;">Provador</span>
+              </label>
+
+              <label id="label-decant10" class="version-option" onclick="selecionarVersao('decant10')"
+                style="flex: 1; min-width: 100px; background: #111; border: 1px solid #444; border-radius: 8px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center;">
+                <input type="radio" name="versao" hidden>
+                <span class="v-name" style="font-size: 13px; color: #fff; font-weight: 600;">Decant (10ml)</span>
+                <span class="v-tag"
+                  style="font-size: 9px; background: #3498db; color: #000; padding: 2px 6px; border-radius: 4px; font-weight: 800; text-transform: uppercase; margin-top: 4px;">Econômico</span>
+              </label>
+            </div>
+          </div>
+
+          <p id="produtoDescricao" class="product-detail-description" style="text-align: justify;"></p>
+
+          <h3 class="product-detail-subtitle">Principais acordes</h3>
+          <p id="produtoAcordes" class="product-detail-accords"
+            style="margin-top: 5px; color: #fff; text-align: center;"></p>
+
+          <h3 class="product-detail-subtitle">Pirâmide olfativa</h3>
+          <p id="produtoNotas" class="product-detail-notes" style="text-align: center;"></p>
+
+          <h3 class="product-detail-subtitle" style="margin-top: 20px;">Especificações</h3>
+          <ul class="product-specs" style="list-style: none; padding: 0; color: #ccc; text-align: center;">
+            <li style="margin-bottom: 8px;"><strong style="color: #fff;">Estilo:</strong> <span
+                id="produtoEstilo">-</span></li>
+            <li style="margin-bottom: 8px;"><strong style="color: #fff;">Ocasião:</strong> <span
+                id="produtoOcasiao">-</span></li>
+            <li><strong style="color: #fff;">Intensidade:</strong> <span id="produtoIntensidade">-</span></li>
+          </ul>
+
+          <div class="product-detail-actions">
+            <a id="produtoWhatsapp" href="#" class="product-btn">Encomende <i class="fa-solid fa-cart-plus"></i></a>
+            <a id="produtoComprar" href="#" class="product-btn" style="margin-top:10px;">Comprar</a>
+          </div>
+
+          <button id="btnCompartilhar" class="btn-share">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            Compartilhar
+          </button>
+
+          <div id="box-sugestoes"
+            style="display: none; margin-top: 40px; border-top: 1px solid #333; padding-top: 20px;">
+            <h3 class="product-detail-subtitle" style="text-align: center; margin-bottom: 20px;">Quem gosta deste,
+              também gosta de:</h3>
+            <div id="lista-sugestoes"></div>
+          </div>
+
+          <a href="index.html" class="contact-back">← Voltar para a vitrine</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="image-modal" id="imageModal">
+    <div class="image-modal-backdrop" id="imageModalBackdrop"></div>
+    <div class="image-modal-content">
+      <button class="image-modal-close" id="imageModalClose">×</button>
+      <img id="imageModalImg" src="" alt="">
+    </div>
+  </div>
+
+  <div class="cart-floating-btn" onclick="toggleCart()">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span id="cart-count">0</span>
+  </div>
+
+  <div id="cart-modal" class="cart-modal-overlay">
+    <div class="cart-modal-content">
+      <div class="cart-header">
+        <h3>Minha Sacola</h3>
+        <button onclick="toggleCart()" class="close-cart">✕</button>
+      </div>
+      <div id="cart-items" class="cart-items-container">
+        <p class="empty-msg">Sua sacola está vazia 🛍️</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total"
+          style="display: flex; justify-content: space-between; margin-bottom: 15px; border-top: 1px solid #eee; padding-top: 15px;">
+          <span style="font-size: 16px; font-weight: 600;">Subtotal:</span>
+          <span id="cart-total-value" style="font-size: 18px; font-weight: 800; color: #000;">R$ 0,00</span>
+        </div>
+        <button onclick="finalizarNoZap()" class="btn-whatsapp-checkout">
+          <i class="fa-brands fa-whatsapp"></i> Finalizar Pedido
+        </button>
+        <button onclick="toggleCart()" class="btn-continue">Continuar Comprando</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="https://instagram.com/zeidanparfum" target="_blank" class="footer-instagram">
+        <img src="instagram.png" alt="Instagram" class="footer-instagram-img">
+      </a>
+      <div class="footer-columns">
+        <div class="footer-column">
+          <h4 class="footer-title">MENU</h4>
+          <a href="index.html" class="footer-link">Início</a>
+          <a href="guia.html" class="footer-link">Guia</a>
+          <a href="contato.html" class="footer-link">Contato</a>
+        </div>
+      </div>
+      <div class="payment-bar-container">
+        <div class="payment-text">FORMAS DE PAGAMENTO</div>
+        <div class="payment-icons">
+          <img src="mastercard.png" alt="Mastercard">
+          <img src="visa.png" alt="Visa">
+          <img src="amex.png" alt="Amex">
+          <img src="elo.png" alt="Elo">
+          <img src="pix.png" alt="Pix">
+        </div>
+        <div class="security-badge-css">
+          <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
+          <div class="security-text-css"><span>SITE</span> <strong>100% SEGURO</strong></div>
+        </div>
+      </div>
+      <p class="footer-copy">Copyright ZEIDAN PARFUM - 2025. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    let carrinho = JSON.parse(localStorage.getItem('carrinhoZeidan')) || [];
+
+    function atualizarCarrinhoUI() {
+      const container = document.getElementById('cart-items');
+      const contador = document.getElementById('cart-count');
+      const totalDisplay = document.getElementById('cart-total-value');
+
+      localStorage.setItem('carrinhoZeidan', JSON.stringify(carrinho));
+
+      if (contador) {
+        contador.innerText = carrinho.length;
+        contador.style.display = carrinho.length > 0 ? 'flex' : 'none';
+      }
+
+      if (!container) return;
+
+      if (carrinho.length === 0) {
+        container.innerHTML = '<div style="text-align:center; padding:40px 20px; color:#888;"><i class="fa-solid fa-basket-shopping" style="font-size:40px; margin-bottom:10px; opacity:0.5;"></i><p>Sua sacola está vazia.</p></div>';
+        if (totalDisplay) totalDisplay.innerText = "R$ 0,00";
+        return;
+      }
+
+      let html = '';
+      let total = 0;
+
+      carrinho.forEach((item, index) => {
+        let precoNumerico = 0;
+        try {
+          let limpo = item.preco.toString().replace('R$', '').replace(/\./g, '').replace(',', '.').trim();
+          precoNumerico = parseFloat(limpo);
+        } catch (e) { precoNumerico = 0; }
+
+        if (!isNaN(precoNumerico)) total += precoNumerico;
+
+        let nomeExibicao = item.produto || item.nome || "Produto";
+
+        html += `
+                <div class="cart-item" style="display:flex; justify-content:space-between; align-items:center; padding:15px 0; border-bottom:1px solid #eee;">
+                    <div style="flex:1; padding-right:10px;">
+                        <div style="font-size:10px; color:#999; text-transform:uppercase; font-weight:700; margin-bottom:2px;">
+                            ${item.marca}
+                        </div>
+                        <div style="font-weight:600; font-size:13px; color:#000; line-height:1.3;">
+                            ${nomeExibicao}
+                        </div>
+                    </div>
+                    <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+                        <div style="font-weight:700; color:#333; font-size:14px;">${item.preco}</div>
+                        <button onclick="window.removerDoCarrinho(${index})" style="color:#ff4757; background:none; border:none; font-size:11px; cursor:pointer; text-decoration:underline; padding:0;">
+                            Remover
+                        </button>
+                    </div>
+                </div>
+            `;
+      });
+
+      container.innerHTML = html;
+      if (totalDisplay) totalDisplay.innerText = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    window.adicionarAoCarrinho = function (marca, produto, preco, botao) {
+      carrinho.push({ marca, produto, preco });
+      atualizarCarrinhoUI();
+
+      const cartIcon = document.querySelector('.cart-floating-btn i') || document.querySelector('.fa-cart-shopping');
+      if (cartIcon) {
+        cartIcon.style.transition = "transform 0.2s, color 0.2s";
+        cartIcon.style.transform = "scale(1.4)";
+        cartIcon.style.color = "#2ecc71";
+        setTimeout(() => {
+          cartIcon.style.transform = "scale(1)";
+          cartIcon.style.color = "";
+        }, 300);
+      }
+
+      if (botao) {
+        const textoOriginal = botao.innerHTML;
+        botao.innerHTML = 'Adicionado! <i class="fa-solid fa-check"></i>';
+        botao.style.background = '#2ecc71';
+        botao.style.color = '#fff';
+        setTimeout(() => {
+          botao.innerHTML = textoOriginal;
+          botao.style.background = '';
+          botao.style.color = '';
+        }, 1500);
+      }
+    };
+
+    window.removerDoCarrinho = function (index) {
+      carrinho.splice(index, 1);
+      atualizarCarrinhoUI();
+    };
+
+    window.toggleCart = function () {
+      const modal = document.getElementById('cart-modal');
+      const widgetZap = document.querySelector('.whatsapp-widget');
+
+      if (!modal) return;
+
+      if (modal.style.display === 'flex') {
+        modal.style.display = 'none';
+        if (widgetZap) widgetZap.style.display = 'block';
+      } else {
+        modal.style.display = 'flex';
+        if (widgetZap) widgetZap.style.display = 'none';
+        atualizarCarrinhoUI();
+      }
+    };
+
+    window.finalizarNoZap = function () {
+      if (carrinho.length === 0) return alert("Sua sacola está vazia!");
+
+      let mensagem = "Olá Zeidan! Gostaria de verificar a disponibilidade destes perfumes:\n\n";
+      let totalEstimado = 0;
+
+      carrinho.forEach(item => {
+        mensagem += `▪️ *${item.produto}* (${item.marca}) - ${item.preco}\n`;
+        try {
+          let limpo = item.preco.toString().replace('R$', '').replace(/\./g, '').replace(',', '.').trim();
+          let valor = parseFloat(limpo);
+          if (!isNaN(valor)) totalEstimado += valor;
+        } catch (e) { }
+      });
+
+      mensagem += `\n💰 *Total Estimado:* ${totalEstimado.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`;
+      mensagem += `\n\nAguardo a confirmação e o link de pagamento!`;
+
+      let telefone = "5531991668430";
+      let url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank');
+    };
+
+    document.addEventListener("DOMContentLoaded", atualizarCarrinhoUI);
+  </script>
+
+  <script>
+    // === LÓGICA DE CARREGAMENTO INTELIGENTE ===
+    let produtoAtualDados = {};
+    let versaoAtualSelecionada = "";
+    let precoAtualSelecionado = "";
+
+    // FUNÇÃO: VERIFICA SE TEM DECANT ---
+    function verificarDisponibilidadeDecants(p) {
+      produtoAtualDados = p;
+      const boxDecants = document.getElementById('box-decants');
+      const btn5ml = document.getElementById('label-decant5');
+      const btn10ml = document.getElementById('label-decant10');
+
+      const temDecant5 = p.Decant5ml && p.Decant5ml.toString().trim() !== "";
+      const temDecant10 = p.Decant10ml && p.Decant10ml.toString().trim() !== "";
+
+      if (btn5ml) btn5ml.style.display = temDecant5 ? 'flex' : 'none';
+      if (btn10ml) btn10ml.style.display = temDecant10 ? 'flex' : 'none';
+
+      if (boxDecants) {
+        boxDecants.style.display = (temDecant5 || temDecant10) ? 'block' : 'none';
+      }
+    }
+
+    // --- RENDERIZA OS TAMANHOS ---
+    function renderizarSeletorTamanho(p) {
+      const container = document.getElementById('seletor-tamanho');
+      if (!container) return;
+
+      container.innerHTML = "";
+
+      // Verifica se tem variações
+      if (p.Variacoes && Array.isArray(p.Variacoes) && p.Variacoes.length > 0) {
+        console.log("Criando botões de tamanho...");
+
+        // Cria opção "Padrão" (se quiser voltar ao original)
+        let tamanhoPadrao = "Padrão";
+        const match = (p.Produto || "").match(/(\d+\s?[Mm][Ll])/);
+        if (match) tamanhoPadrao = match[0];
+
+        // Cria lista combinada
+        const todasOpcoes = [
+          { tamanho: tamanhoPadrao, preco: p.Preco_Venda, original: true },
+          ...p.Variacoes
+        ];
+
+        todasOpcoes.forEach((opcao, index) => {
+          const btn = document.createElement('button');
+          btn.className = 'size-btn';
+          if (index === 0) btn.classList.add('active');
+          btn.innerText = opcao.tamanho;
+
+          btn.onclick = function () {
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            document.querySelectorAll('.version-option').forEach(d => {
+              d.classList.remove('active');
+              d.style.borderColor = "#444";
+              d.style.background = "#111";
+            });
+
+            precoAtualSelecionado = opcao.preco;
+            versaoAtualSelecionada = opcao.original ? "" : opcao.tamanho;
+
+            const displayPreco = document.getElementById("produtoPreco");
+            if (displayPreco) displayPreco.innerText = opcao.preco;
+          };
+
+          container.appendChild(btn);
+        });
+      }
+    }
+
+    // --- FUNÇÃO: CLIQUE NO DECANT ---
+    window.selecionarVersao = function (tipo) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+
+      document.querySelectorAll('.version-option').forEach(el => {
+        el.style.borderColor = "#444";
+        el.style.background = "#111";
+        el.classList.remove('active');
+      });
+
+      let elAtivo;
+      if (event && event.currentTarget) elAtivo = event.currentTarget;
+      else elAtivo = document.querySelector('.version-option');
+
+      if (elAtivo) {
+        elAtivo.classList.add('active');
+        elAtivo.style.borderColor = "#C5A059";
+        elAtivo.style.background = "rgba(197, 160, 89, 0.1)";
+      }
+
+      const displayPreco = document.getElementById("produtoPreco");
+
+      if (tipo === 'frasco') {
+        versaoAtualSelecionada = "Frasco Lacrado";
+        precoAtualSelecionado = produtoAtualDados.Preco_Venda;
+      }
+      else if (tipo === 'decant5') {
+        versaoAtualSelecionada = "Decant (5ml)";
+        precoAtualSelecionado = produtoAtualDados.Decant5ml;
+      }
+      else if (tipo === 'decant10') {
+        versaoAtualSelecionada = "Decant (10ml)";
+        precoAtualSelecionado = produtoAtualDados.Decant10ml;
+      }
+
+      if (displayPreco) displayPreco.textContent = precoAtualSelecionado;
+    };
+
+    // --- CARREGAMENTO PRINCIPAL ---
+    const params = new URLSearchParams(window.location.search);
+    const idUrl = params.get("id");
+
+    async function carregarProduto() {
+      try {
+        // Timestamp para evitar cache
+        const resp = await fetch("data.json?" + new Date().getTime());
+        const lista = await resp.json();
+        let p = null;
+
+        if (idUrl) {
+          p = lista.find(item => item.id_slug === idUrl);
+        }
+        if (!p && idUrl) {
+          const idDecodificado = decodeURIComponent(idUrl);
+          p = lista.find(item => (item.Produto || "").toUpperCase() === idDecodificado.toUpperCase());
+        }
+        if (!p && idUrl) {
+          const idLimpo = idUrl.toLowerCase().replace(/-/g, ' ');
+          p = lista.find(item => (item.Produto || "").toLowerCase() === idLimpo);
+        }
+
+        if (!p) {
+          document.getElementById("produtoTitulo").textContent = "Produto não encontrado";
+          return;
+        }
+
+        produtoAtualDados = p;
+
+        document.title = (p.Produto || "Detalhes") + " | Zeidan Parfum";
+        document.getElementById("produtoTitulo").textContent = p.Produto || "";
+        const elMarca = document.getElementById("produtoMarca");
+        elMarca.textContent = (p.Marca || "") + (p.Categoria ? " • " + p.Categoria.toUpperCase() : "");
+
+        elMarca.style.cursor = "pointer";
+        elMarca.style.textDecoration = "underline";
+
+        elMarca.onclick = function () {
+          localStorage.setItem("marcaSelecionada", p.Marca);
+          window.location.href = "index.html";
+        };
+
+        document.getElementById("produtoPreco").textContent = p.Preco_Venda || "";
+        precoAtualSelecionado = p.Preco_Venda;
+        versaoAtualSelecionada = "";
+
+        document.getElementById("produtoDescricao").textContent = p.Descricao || "Descrição em breve.";
+        document.getElementById("produtoAcordes").textContent = p.Acordes || "-";
+
+        let notasHtml = "";
+        if (p.Notas_Topo) notasHtml += "<strong>Topo:</strong> " + p.Notas_Topo + "<br>";
+        if (p.Notas_Coracao) notasHtml += "<strong>Coração:</strong> " + p.Notas_Coracao + "<br>";
+        if (p.Notas_Fundo) notasHtml += "<strong>Fundo:</strong> " + p.Notas_Fundo;
+        document.getElementById("produtoNotas").innerHTML = notasHtml || "-";
+
+        document.getElementById("produtoEstilo").textContent = p.Estilo || "-";
+        document.getElementById("produtoOcasiao").textContent = p.Ocasião || "-";
+        document.getElementById("produtoIntensidade").textContent = p.Intensidade || "-";
+
+        verificarDisponibilidadeDecants(p);
+        renderizarSeletorTamanho(p);
+
+        // Histórico
+        try {
+          let historico = JSON.parse(localStorage.getItem('zeidanHistorico')) || [];
+          historico = historico.filter(h => h.id_slug !== p.id_slug);
+          historico.unshift({
+            id_slug: p.id_slug,
+            Produto: p.Produto,
+            Marca: p.Marca,
+            Imagem: p.Imagem,
+            Preco_Venda: p.Preco_Venda,
+            Categoria: p.Categoria
+          });
+          if (historico.length > 6) historico.pop();
+          localStorage.setItem('zeidanHistorico', JSON.stringify(historico));
+        } catch (e) { }
+
+        if (window.montarGaleria) window.montarGaleria(p);
+        else montarGaleria(p);
+
+        // --- LÓGICA DO ZOOM ---
+        const modal = document.getElementById("imageModal");
+        const modalClose = document.getElementById("imageModalClose");
+
+        function fecharModal() {
+          if (modal) {
+            modal.classList.remove("open");
+            modal.style.display = "none";
+          }
+        }
+        if (modalClose) modalClose.onclick = fecharModal;
+        if (modal) {
+          modal.onclick = function (e) {
+            if (e.target === modal || e.target.id === "imageModalBackdrop") {
+              fecharModal();
+            }
+          }
+        }
+
+        const btnWhatsapp = document.getElementById("produtoWhatsapp");
+        const btnComprar = document.getElementById("produtoComprar");
+
+        function acaoClicar(e) {
+          e.preventDefault();
+          let nomeFinal = (p.Produto || "").replace(/'/g, " ");
+
+          if (versaoAtualSelecionada && versaoAtualSelecionada !== "Frasco Lacrado") {
+            nomeFinal += ` - ${versaoAtualSelecionada}`;
+          }
+
+          let precoFinal = precoAtualSelecionado || p.Preco_Venda;
+          const marcaSafe = (p.Marca || "").replace(/'/g, " ");
+
+          if (typeof adicionarAoCarrinho === "function") {
+            adicionarAoCarrinho(marcaSafe, nomeFinal, precoFinal, e.currentTarget);
+          } else if (window.adicionarAoCarrinho) {
+            window.adicionarAoCarrinho(marcaSafe, nomeFinal, precoFinal, e.currentTarget);
+          }
+        }
+
+        if (btnWhatsapp) btnWhatsapp.onclick = acaoClicar;
+        if (btnComprar) btnComprar.onclick = acaoClicar;
+
+        carregarSugestoes(p, lista);
+
+      } catch (e) {
+        console.error("Erro:", e);
+      }
+    }
+
+    function carregarSugestoes(p, lista) {
+      const boxSugestoes = document.getElementById("box-sugestoes");
+      const listaSugestoes = document.getElementById("lista-sugestoes");
+      listaSugestoes.innerHTML = "";
+      boxSugestoes.style.display = "none";
+
+      if (p.Sugestoes && Array.isArray(p.Sugestoes) && p.Sugestoes.length > 0) {
+        const recomendados = p.Sugestoes.map(nomeSugestao => {
+          return lista.find(item => (item.Produto || "").trim().toUpperCase() === nomeSugestao.trim().toUpperCase());
+        }).filter(item => item !== undefined);
+
+        if (recomendados.length > 0) {
+          boxSugestoes.style.display = "block";
+          recomendados.forEach(sugestao => {
+            const linkHref = sugestao.id_slug ? `produto.html?id=${sugestao.id_slug}` : `produto.html?id=${encodeURIComponent(sugestao.Produto)}`;
+            const link = document.createElement("a");
+            link.href = linkHref;
+            link.style.textDecoration = "none";
+            link.style.width = "140px";
+            link.style.display = "flex";
+            link.style.flexDirection = "column";
+            link.style.alignItems = "center";
+            link.style.textAlign = "center";
+            link.style.flexShrink = "0";
+
+            link.innerHTML = `
+                        <img src="${sugestao.Imagem}" style="width:100%; height:140px; object-fit:contain; background:#fff; border-radius:12px; margin-bottom:8px; box-shadow:0 4px 8px rgba(0,0,0,0.1)">
+                        <span style="color:#fff; font-size:12px; font-weight:bold">${sugestao.Marca}</span>
+                        <span style="color:#ccc; font-size:11px; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; width:100%">${sugestao.Produto}</span>
+                    `;
+            listaSugestoes.appendChild(link);
+          });
+        }
+      }
+    }
+
+    function montarGaleria(produto) {
+      const mainImg = document.getElementById('main-product-img');
+      const track = document.getElementById('thumbnails-track');
+      if (!mainImg || !track) return;
+      mainImg.src = produto.Imagem || "";
+
+      let imagens = [];
+      if (produto.Imagem) imagens.push(produto.Imagem);
+      if (produto.Imagem2) imagens.push(produto.Imagem2);
+      if (produto.Imagem3) imagens.push(produto.Imagem3);
+      if (produto.Imagem4) imagens.push(produto.Imagem4);
+      if (imagens.length === 0 && produto.Imagem) imagens = [produto.Imagem];
+
+      track.innerHTML = '';
+      imagens.forEach((imgSrc, index) => {
+        const thumb = document.createElement('div');
+        thumb.className = `thumb-item ${index === 0 ? 'active' : ''}`;
+        thumb.id = `thumb-id-${index}`;
+        thumb.innerHTML = `<img src="${imgSrc}">`;
+        thumb.onclick = function () { irParaFoto(index); };
+        track.appendChild(thumb);
+      });
+
+      let indiceAtual = 0;
+      function irParaFoto(index) {
+        indiceAtual = index;
+        mainImg.src = imagens[index];
+        document.querySelectorAll('.thumb-item').forEach(t => t.classList.remove('active'));
+        const atv = document.getElementById(`thumb-id-${index}`);
+        if (atv) {
+          atv.classList.add('active');
+          atv.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }
+
+      // LÓGICA DE SWIPE 
+      let startX = 0;
+      let endX = 0;
+
+      // Touch (Celular)
+      mainImg.addEventListener('touchstart', e => {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      mainImg.addEventListener('touchend', e => {
+        endX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, { passive: true });
+
+      // Mouse (PC)
+      mainImg.addEventListener('mousedown', e => {
+        startX = e.clientX;
+        e.preventDefault();
+      });
+
+      mainImg.addEventListener('mouseup', e => {
+        endX = e.clientX;
+        handleSwipe();
+      });
+
+      function handleSwipe() {
+        if (Math.abs(endX - startX) < 10) {
+          // Se mexeu pouco, considera clique para abrir o zoom
+          const modal = document.getElementById("imageModal");
+          const modalImg = document.getElementById("imageModalImg");
+          if (modal && modalImg) {
+            modalImg.src = mainImg.src;
+            modal.classList.add("open");
+            modal.style.display = "flex";
+          }
+          return;
+        }
+
+        if (endX < startX) {
+          let prox = indiceAtual + 1;
+          if (prox >= imagens.length) prox = 0;
+          irParaFoto(prox);
+        } else {
+          let ant = indiceAtual - 1;
+          if (ant < 0) ant = imagens.length - 1;
+          irParaFoto(ant);
+        }
+      }
+    }
+
+    carregarProduto();
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const idPreco = "produtoPreco";
+      const idParcelas = "produtoParcelas";
+
+      function atualizarParcelas() {
+        const elementoPreco = document.getElementById(idPreco);
+        const elementoParcelas = document.getElementById(idParcelas);
+
+        if (!elementoPreco || !elementoParcelas) return;
+
+        let texto = elementoPreco.innerText || elementoPreco.textContent;
+        let valorLimpo = texto.replace(/[^0-9,]/g, '').replace(',', '.');
+        let valor = parseFloat(valorLimpo);
+
+        if (!isNaN(valor) && valor > 0) {
+          let parcela = valor / 3;
+          let formatado = parcela.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+          elementoParcelas.innerText = "3x " + formatado;
+          elementoParcelas.style.display = "block";
+        } else {
+          elementoParcelas.style.display = "none";
+        }
+      }
+
+      const alvo = document.getElementById(idPreco);
+      if (alvo) {
+        const observador = new MutationObserver(atualizarParcelas);
+        observador.observe(alvo, { childList: true, characterData: true, subtree: true });
+      }
+    });
+  </script>
+  <script>
+    /*LÓGICA DO BREADCRUMB*/
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const elMarcaOriginal = document.getElementById('produtoMarca');
+      const elTituloOriginal = document.getElementById('produtoTitulo');
+
+      const elBreadContainer = document.getElementById('breadcrumb-container');
+      const elBreadMarca = document.getElementById('breadcrumb-marca-dinamica');
+      const elBreadModelo = document.getElementById('breadcrumb-modelo');
+
+      function configurarBreadcrumb() {
+        if (elMarcaOriginal && elMarcaOriginal.innerText.length > 0) {
+
+          let textoSujo = elMarcaOriginal.innerText;
+          let marcaLimpa = textoSujo.split('•')[0].trim();
+
+          let nomeModelo = "Produto";
+          if (elTituloOriginal) {
+            nomeModelo = elTituloOriginal.innerText;
+          }
+
+          elBreadMarca.innerText = marcaLimpa;
+          elBreadModelo.innerText = nomeModelo;
+
+          elBreadContainer.style.display = "flex";
+
+          elBreadMarca.onclick = function () {
+            localStorage.setItem("marcaSelecionada", marcaLimpa);
+            window.location.href = "index.html";
+          };
+        }
+      }
+
+      if (elMarcaOriginal) {
+        const observador = new MutationObserver(configurarBreadcrumb);
+        observador.observe(elMarcaOriginal, { childList: true, characterData: true, subtree: true });
+      }
+    });
+  </script>
+</body>
+
+</html>
