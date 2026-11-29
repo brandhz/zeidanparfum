@@ -4389,7 +4389,7 @@
         "Produto": "ARMAF CLUB DE NUIT LIONHEART EDP 100 ML",
         "Categoria": "Árabe",
         "Custo_Padrao": "R$ 240,00",
-        "Preco_Venda": "379,90",
+        "Preco_Venda": "R$ 379,90",
         "Imagem": "https://www.essenza.ng/cdn/shop/files/CBDNI-MAN_1024x.png?v=1736760122",
         "Descricao": "Club de Nuit Lionheart Man, da Armaf, é um oriental‑fougère masculino denso, doce e extremamente sedutor, pensado para balada, noite e clima mais frio. Abre com lavanda e hortelã bem evidentes, trazendo um frescor aromático mentolado por cima da doçura, o que deixa o perfume mais versátil e menos enjoativo que muitos gourmands. No coração, benjoim e baunilha entram forte, criando um acorde cremoso, resinoso e adocicado que já começa a lembrar o DNA licoroso‑gourmand moderno. Na base, mel, tabaco e fava tonka garantem um rastro quente, adocicado, levemente caramelizado, com tabaco discreto e performance pesada, com projeção alta e longa duração na pele. Ele é claramente inspirado em Jean Paul Gaultier Le Male Elixir, sendo hoje um dos clones árabes mais elogiados nesse DNA de baunilha, lavanda, mel e tabaco para noites, encontros e baladas. Disponível na Zeidan Parfum.",
         "Acordes": "Baunilha, aromático, doce, verde, ambar",
@@ -23927,5 +23927,31 @@
         "id_slug": "xerjoff-erba-gold-edp-100",
         "Decant5ml": "",
         "Decant10ml": ""
+    },
+    {
+        "id_slug": "pasta-mugler-angel",
+        "Produto": "Perfume em Creme Mugler Angel 200 ml",
+        "Marca": "Mugler",
+        "Categoria": "Cremes",
+        "Gênero": "Unissex",
+        "Preco_Venda": "R$ 799,90",
+        "Imagem": "imagensdeperfume/pastaangel.webp",
+        "Imagem2": "imagensdeperfume/pastaangel3.png",
+        "Imagem3": "imagensdeperfume/pastaangel1.webp",
+        "Imagem4": "imagensdeperfume/pastaangel2.webp",
+        "Descricao": "Creme hidratante de luxo com textura rica, aveludada e altíssimo poder de fixação na pele. Traz a icônica fragrância oriental gourmand de Angel, combinando notas envolventes de mel, pralinê, chocolate e patchouli. Ideal para hidratar profundamente, deixar um rastro marcante o dia todo e potencializar a projeção do seu perfume."
+    },
+    {
+        "id_slug": "medicube-exosome-shot-2000",
+        "Produto": "Sérum Facial Medicube Exosome Shot 2000",
+        "Marca": "Medicube",
+        "Categoria": "Skincare",
+        "Gênero": "Unissex",
+        "Preco_Venda": "R$ 199,90",
+        "Imagem": "imagensdeperfume/exosome20002.webp",
+        "Imagem2": "imagensdeperfume/exosome2000.webp",
+        "Imagem3": "imagensdeperfume/exosome20001.webp",
+        "Imagem4": "imagensdeperfume/exosome20004.webp",
+        "Descricao": "O Medicube One Day Exosome Shot Pore Ampoule 2000 é a versão da linha, focada em minimizar poros, controlar a oleosidade e alisar a textura da pele. Sua fórmula combina microagulhas (espículas) e 2.000 ppm de Lacto Exosome para acelerar a renovação celular, junto com AHA, BHA e PHA (esfoliação suave), Niacinamida e Pantenol para acalmar e fortalecer a barreira cutânea. Ele deve ser aplicado à noite na pele limpa e seca antes do hidratante, causando uma leve sensação de formigamento normal e sendo ideal para iniciantes nessa tecnologia."
     }
 ]

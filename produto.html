@@ -7,13 +7,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://sdk.mercadopago.com/js/v2"></script>
-  <meta property="og:title" content="Zeidan Parfum | Perfumes Importados & Decants">
+  <meta property="og:title" content="Zeidan Parfum | Perfumes Importados Árabes, Designer & Nicho">
   <meta property="og:description"
-    content="Encontre sua assinatura olfativa. Frascos lacrados e decants originais com envio para todo o Brasil.">
-  <meta property="og:image" content="https://seusite.com/capa-compartilhamento.jpg">
-  <meta property="og:url" content="https://seusite.com/">
+    content="Frascos lacrados e originais com até 3x sem juros, 5% OFF no Pix e envio para todo o Brasil.">
+  <meta property="og:image" content="https://zeidanparfum.vercel.app/capa-compartilhamento.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://zeidanparfum.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="shortcut icon" href="logopequena.png" type="image/x-icon">
 
   <style>
@@ -38,8 +41,9 @@
 
     html,
     body {
-      max-width: 100vw;
-      overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       margin: 0;
       padding: 0;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -123,7 +127,8 @@
       opacity: 0.8;
     }
 
-    .z-icon-btn #cart-count {
+    .z-icon-btn #cart-count,
+    .z-icon-btn #fav-count {
       position: absolute;
       top: -2px;
       right: -4px;
@@ -222,7 +227,7 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-top: none;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px 24px;
       max-height: 65vh;
       overflow-y: auto;
@@ -397,6 +402,7 @@
       display: flex;
       flex-direction: column;
       text-align: left;
+      min-width: 0;
     }
 
     .p-detail-brand {
@@ -567,7 +573,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .p-buy-btn {
@@ -614,6 +620,108 @@
       background: #f9fafb;
       border-color: var(--navy-main);
       color: var(--navy-main);
+    }
+
+    /* Calculador de prazo de entrega */
+    .p-shipping-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .p-shipping-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy-main);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-shipping-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .p-shipping-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #111827;
+      outline: none;
+    }
+
+    .p-shipping-input:focus {
+      border-color: var(--navy-main);
+    }
+
+    .p-shipping-btn {
+      height: 40px;
+      padding: 0 18px;
+      background: var(--navy-main);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .p-shipping-btn:hover {
+      background: var(--navy-hover);
+    }
+
+    .p-shipping-results {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .p-shipping-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .p-shipping-option strong {
+      color: #111827;
+      display: block;
+    }
+
+    .p-shipping-option span {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .p-shipping-free {
+      color: var(--pix-green);
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .p-shipping-note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
     /* Blocos de descrição, notas e especificações */
@@ -744,6 +852,7 @@
       line-height: 1.3;
       display: -webkit-box;
       -webkit-line-clamp: 2;
+      line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -858,7 +967,7 @@
     }
 
     /* =====================================================
-       CARRINHO LATERAL (SACOLA)
+       CARRINHO LATERAL, FAVORITOS E CUPOM
        ===================================================== */
     .cart-modal-overlay {
       display: none;
@@ -928,6 +1037,7 @@
       border: none;
       width: 100%;
       padding: 14px;
+      font-family: inherit;
       font-size: 15px;
       font-weight: 700;
       border-radius: 8px;
@@ -947,8 +1057,164 @@
       padding: 11px;
       border-radius: 8px;
       margin-top: 10px;
+      font-family: inherit;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    /* Itens da gaveta de Favoritos */
+    .fav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .fav-item-img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .fav-item-info {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .fav-item-brand {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .fav-item-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111827;
+      line-height: 1.3;
+      margin: 2px 0;
+    }
+
+    .fav-item-price {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy-main);
+    }
+
+    .fav-item-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .fav-buy-btn {
+      background: var(--navy-main);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fav-buy-btn:hover {
+      background: var(--navy-hover);
+    }
+
+    .fav-remove-btn {
+      background: none;
+      border: none;
+      color: #e11d48;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    /* Cupom de desconto na sacola */
+    .cart-coupon-box {
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .cart-coupon-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cart-coupon-input {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      padding: 0 10px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .cart-coupon-input:focus {
+      border-color: var(--navy-main);
+    }
+
+    .cart-coupon-btn {
+      height: 36px;
+      padding: 0 14px;
+      background: var(--navy-main);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-coupon-btn:hover {
+      background: var(--navy-hover);
+    }
+
+    .cart-coupon-msg {
+      font-size: 11.5px;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cart-coupon-msg.ok {
+      color: var(--pix-green);
+      font-weight: 600;
+    }
+
+    .cart-coupon-msg.err {
+      color: #e11d48;
+      font-weight: 600;
+    }
+
+    .cart-discount-row {
+      display: none;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pix-green);
+      margin-bottom: 6px;
     }
 
     /* =====================================================
@@ -1001,7 +1267,7 @@
       position: absolute;
       bottom: 72px;
       right: 0;
-      width: 300px;
+      width: min(300px, calc(100vw - 32px));
       background: #ffffff;
       border-radius: 15px;
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
@@ -1265,14 +1531,14 @@
     /* =====================================================
        RESPONSIVIDADE MOBILE
        ===================================================== */
-    @media (max-width: 820px) {
+    @media (max-width: 900px) {
       .z-header-top {
         padding: 12px 14px;
       }
 
       .z-header-top-inner {
         display: grid;
-        grid-template-columns: 40px 1fr 40px;
+        grid-template-columns: 76px 1fr 76px;
         gap: 8px;
       }
 
@@ -1287,11 +1553,12 @@
       }
 
       .z-logo-img {
-        height: 36px;
+        height: 34px;
       }
 
       .z-header-actions {
         justify-content: flex-end;
+        gap: 8px;
       }
 
       .z-nav-bar {
@@ -1373,109 +1640,21 @@
         min-width: 100%;
       }
 
+      .whatsapp-widget {
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .whatsapp-btn {
+        width: 52px;
+        height: 52px;
+        font-size: 26px;
+      }
+
       .payment-bar-container {
         flex-direction: column;
         gap: 14px;
       }
-    }
-
-    .p-shipping-box {
-      background: #f8fafc;
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 24px;
-    }
-
-    .p-shipping-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--navy-main);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin: 0 0 10px 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .p-shipping-form {
-      display: flex;
-      gap: 8px;
-    }
-
-    .p-shipping-input {
-      flex: 1;
-      height: 40px;
-      padding: 0 12px;
-      border: 1.5px solid #d1d5db;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      color: #111827;
-      outline: none;
-    }
-
-    .p-shipping-input:focus {
-      border-color: var(--navy-main);
-    }
-
-    .p-shipping-btn {
-      height: 40px;
-      padding: 0 18px;
-      background: var(--navy-main);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .p-shipping-btn:hover {
-      background: var(--navy-hover);
-    }
-
-    .p-shipping-results {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .p-shipping-option {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-
-    .p-shipping-option strong {
-      color: #111827;
-      display: block;
-    }
-
-    .p-shipping-option span {
-      color: var(--text-muted);
-      font-size: 12px;
-    }
-
-    .p-shipping-free {
-      color: var(--pix-green);
-      font-weight: 800;
-      font-size: 13px;
-      text-transform: uppercase;
-    }
-
-    .p-shipping-note {
-      margin-top: 6px;
-      font-size: 11px;
-      color: var(--text-muted);
     }
   </style>
 </head>
@@ -1495,6 +1674,10 @@
         </a>
 
         <div class="z-header-actions">
+          <button id="fav-btn" class="z-icon-btn" type="button" onclick="toggleFavoritosDrawer()" aria-label="Favoritos">
+            <i class="fa-regular fa-heart"></i>
+            <span id="fav-count">0</span>
+          </button>
           <button id="cart-btn" class="z-icon-btn" type="button" onclick="toggleCart()" aria-label="Abrir sacola">
             <i class="fa-solid fa-bag-shopping"></i>
             <span id="cart-count">0</span>
@@ -1676,28 +1859,57 @@
   </div>
 
   <!-- MODAL LATERAL DA SACOLA -->
-  <div id="cart-modal" class="cart-modal-overlay">
+  <div id="cart-modal" class="cart-modal-overlay" onclick="if(event.target === this) toggleCart()">
     <div class="cart-modal-content">
       <div class="cart-header">
         <h3>Minha Sacola</h3>
-        <button onclick="toggleCart()" class="close-cart">✕</button>
+        <button onclick="toggleCart()" class="close-cart" type="button">✕</button>
       </div>
       <div id="cart-items" class="cart-items-container">
         <p class="empty-msg">Sua sacola está vazia 🛍️</p>
       </div>
       <div class="cart-footer">
+        <div class="cart-coupon-box">
+          <div class="cart-coupon-row">
+            <input id="inputCupom" type="text" class="cart-coupon-input" placeholder="Cupom de desconto">
+            <button id="btnAplicarCupom" type="button" class="cart-coupon-btn" onclick="aplicarCupom()">Aplicar</button>
+          </div>
+          <div id="cupomFeedback" class="cart-coupon-msg"></div>
+        </div>
+
+        <div id="cart-discount-row" class="cart-discount-row">
+          <span>Desconto (<span id="cart-discount-code"></span>):</span>
+          <span id="cart-discount-value">- R$ 0,00</span>
+        </div>
+
         <div class="cart-total"
           style="display: flex; justify-content: space-between; margin-bottom: 15px; border-top: 1px solid #eee; padding-top: 15px;">
-          <span style="font-size: 16px; font-weight: 600;">Subtotal:</span>
+          <span style="font-size: 16px; font-weight: 600;">Total:</span>
           <span id="cart-total-value" style="font-size: 18px; font-weight: 800; color: #000;">R$ 0,00</span>
         </div>
         <button onclick="iniciarCheckoutCarrinho()" class="btn-whatsapp-checkout" style="background: #041739; color: #fff; margin-bottom: 10px;">
           <i class="fa-solid fa-credit-card"></i> Pagar com Cartão ou Pix
         </button>
         <button onclick="finalizarNoZap()" class="btn-whatsapp-checkout">
-          <i class="fa-brands fa-whatsapp"></i> Finalizar Pedido
+          <i class="fa-brands fa-whatsapp"></i> Finalizar no WhatsApp
         </button>
         <button onclick="toggleCart()" class="btn-continue">Continuar Comprando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAVETA DE FAVORITOS -->
+  <div id="fav-modal" class="cart-modal-overlay" onclick="if(event.target === this) toggleFavoritosDrawer()">
+    <div class="cart-modal-content">
+      <div class="cart-header">
+        <h3>Meus Favoritos</h3>
+        <button class="close-cart" type="button" onclick="toggleFavoritosDrawer()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="fav-items" class="cart-items-container"></div>
+      <div style="border-top:1px solid #e5e7eb; padding-top:12px; margin-top:10px;">
+        <button class="btn-continue" type="button" onclick="toggleFavoritosDrawer()">Continuar vendo perfumes</button>
       </div>
     </div>
   </div>
@@ -1997,17 +2209,70 @@
         atualizarValoresExibidos(p.Preco_Venda);
 
         document.getElementById("produtoDescricao").textContent = p.Descricao || "Descrição em breve.";
-        document.getElementById("produtoAcordes").textContent = p.Acordes || "-";
+        
+        const catNorm = (p.Categoria || "")
+  .toString()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toUpperCase();
 
-        let notasHtml = "";
-        if (p.Notas_Topo) notasHtml += "<strong>Topo:</strong> " + p.Notas_Topo + "<br>";
-        if (p.Notas_Coracao) notasHtml += "<strong>Coração:</strong> " + p.Notas_Coracao + "<br>";
-        if (p.Notas_Fundo) notasHtml += "<strong>Fundo:</strong> " + p.Notas_Fundo;
-        document.getElementById("produtoNotas").innerHTML = notasHtml || "-";
+const ehCremeOuSkincare =
+  catNorm.includes("CREME") ||
+  catNorm.includes("HIDRATANTE") ||
+  catNorm.includes("SKINCARE");
 
-        document.getElementById("produtoEstilo").textContent = p.Estilo || "-";
-        document.getElementById("produtoOcasiao").textContent = p.Ocasião || p.Ocasiao || "-";
-        document.getElementById("produtoIntensidade").textContent = p.Intensidade || "-";
+const elAcordes = document.getElementById("produtoAcordes");
+const elNotas = document.getElementById("produtoNotas");
+const elEstilo = document.getElementById("produtoEstilo");
+
+const blocoAcordes = elAcordes ? (elAcordes.closest(".p-info-block") || elAcordes.parentElement) : null;
+const blocoNotas = elNotas ? (elNotas.closest(".p-info-block") || elNotas.parentElement) : null;
+const blocoSpecs = elEstilo ? (elEstilo.closest(".p-info-block") || elEstilo.closest("ul")?.parentElement) : null;
+
+if (ehCremeOuSkincare) {
+  if (blocoAcordes) blocoAcordes.style.display = "none";
+  if (blocoNotas) blocoNotas.style.display = "none";
+  if (blocoSpecs) blocoSpecs.style.display = "none";
+} else {
+  const textoAcordes = String(p.Acordes || "").trim();
+  if (elAcordes && textoAcordes && textoAcordes !== "-") {
+    elAcordes.textContent = textoAcordes;
+    if (blocoAcordes) blocoAcordes.style.display = "block";
+  } else if (blocoAcordes) {
+    blocoAcordes.style.display = "none";
+  }
+
+  let notasHtml = "";
+  if (p.Notas_Topo) notasHtml += "<strong>Topo:</strong> " + p.Notas_Topo + "<br>";
+  if (p.Notas_Coracao) notasHtml += "<strong>Coração:</strong> " + p.Notas_Coracao + "<br>";
+  if (p.Notas_Fundo) notasHtml += "<strong>Fundo:</strong> " + p.Notas_Fundo;
+
+  if (elNotas && notasHtml) {
+    elNotas.innerHTML = notasHtml;
+    if (blocoNotas) blocoNotas.style.display = "block";
+  } else if (blocoNotas) {
+    blocoNotas.style.display = "none";
+  }
+
+  const estilo = String(p.Estilo || "").trim();
+  const ocasiao = String(p.Ocasião || p.Ocasiao || "").trim();
+  const intensidade = String(p.Intensidade || "").trim();
+  const temSpecs =
+    (estilo && estilo !== "-") ||
+    (ocasiao && ocasiao !== "-") ||
+    (intensidade && intensidade !== "-");
+
+  if (temSpecs) {
+    if (elEstilo) elEstilo.textContent = estilo || "-";
+    const elOcasiao = document.getElementById("produtoOcasiao");
+    const elIntensidade = document.getElementById("produtoIntensidade");
+    if (elOcasiao) elOcasiao.textContent = ocasiao || "-";
+    if (elIntensidade) elIntensidade.textContent = intensidade || "-";
+    if (blocoSpecs) blocoSpecs.style.display = "block";
+  } else if (blocoSpecs) {
+    blocoSpecs.style.display = "none";
+  }
+}
 
         verificarDisponibilidadeDecants(p);
         renderizarSeletorTamanho(p);
@@ -2134,16 +2399,25 @@
         alert("Sua sacola está vazia!");
         return;
       }
-      let total = 0;
-      const nomes = [];
-      carrinho.forEach(item => {
-        total += parsePrecoBR(item.preco);
-        nomes.push(item.produto || item.nome || "Perfume");
-      });
+
+      const totais = typeof window.calcularTotaisCarrinho === "function"
+        ? window.calcularTotaisCarrinho()
+        : {
+            subtotal: carrinho.reduce((acc, item) => acc + parsePrecoBR(item.preco), 0),
+            desconto: 0,
+            total: carrinho.reduce((acc, item) => acc + parsePrecoBR(item.preco), 0)
+          };
+
+      const nomes = carrinho.map(item => item.produto || item.nome || "Perfume");
+      const codigoCupom = (window.cupomAtivo && totais.desconto > 0) ? window.cupomAtivo.codigo : null;
+
+      if (typeof window.rastrearEvento === "function") {
+        window.rastrearEvento("begin_checkout", { value: totais.total, currency: "BRL" });
+      }
 
       toggleCart();
       const descricao = `Sacola Zeidan: ${nomes.join(", ")}`.slice(0, 200);
-      abrirCheckoutMP(total, descricao, true);
+      abrirCheckoutMP(totais.total, descricao, true, totais.subtotal, codigoCupom);
     };
 
     window.fecharCheckoutMP = async function () {
@@ -2155,8 +2429,11 @@
       }
     };
 
-    window.abrirCheckoutMP = async function (valor, descricao, veioDoCarrinho) {
-      if (!valor || valor <= 0) {
+    window.abrirCheckoutMP = async function (valorFinal, descricao, veioDoCarrinho, valorSubtotal, codigoCupom) {
+      const valorCobrado = Number(valorFinal || 0);
+      const valorBase = Number(valorSubtotal || valorCobrado);
+
+      if (!valorCobrado || valorCobrado <= 0) {
         alert("Valor do produto inválido.");
         return;
       }
@@ -2165,9 +2442,11 @@
       const container = document.getElementById("paymentBrick_container");
       const resultado = document.getElementById("mp-resultado");
 
-      document.getElementById("mp-resumo-desc").textContent = descricao;
+      document.getElementById("mp-resumo-desc").textContent = codigoCupom
+        ? `${descricao} (Cupom: ${codigoCupom})`
+        : descricao;
       document.getElementById("mp-resumo-valor").textContent =
-        valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        valorCobrado.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
       resultado.style.display = "none";
       resultado.innerHTML = "";
@@ -2183,7 +2462,7 @@
 
       paymentBrickController = await bricksBuilder.create("payment", "paymentBrick_container", {
         initialization: {
-          amount: Number(valor.toFixed(2))
+          amount: Number(valorCobrado.toFixed(2))
         },
         customization: {
           paymentMethods: {
@@ -2202,7 +2481,8 @@
                   method: "POST",
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({
-                    amount: Number(valor.toFixed(2)),
+                    amount: Number(valorBase.toFixed(2)),
+                    cupom: codigoCupom || null,
                     payment_method_id: formData.payment_method_id,
                     payment_type: selectedPaymentMethod,
                     token: formData.token || null,
@@ -2216,7 +2496,7 @@
 
                 if (!resp.ok) {
                   console.error("Erro Mercado Pago:", data);
-                  exibirErroMP("Não foi possível processar o pagamento. Verifique os dados e tente novamente.");
+                  exibirErroMP(data.error || "Não foi possível processar o pagamento. Verifique os dados e tente novamente.");
                   reject();
                   return;
                 }
@@ -2231,6 +2511,7 @@
                 if (pixCode) {
                   if (veioDoCarrinho) {
                     carrinho = [];
+                    if (typeof window.removerCupom === "function") window.removerCupom();
                     atualizarCarrinhoUI();
                   }
                   resultado.innerHTML = `
@@ -2246,6 +2527,7 @@
                 } else if (data.status === "processed" || payment?.status === "processed") {
                   if (veioDoCarrinho) {
                     carrinho = [];
+                    if (typeof window.removerCupom === "function") window.removerCupom();
                     atualizarCarrinhoUI();
                   }
                   resultado.innerHTML = `
@@ -2287,6 +2569,7 @@
       alert("Código Pix copiado!");
     };
   </script>
+
   <script>
     const API_FRETE_URL = "https://zeidanparfum.vercel.app/api/calcular-frete";
 

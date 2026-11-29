@@ -7,15 +7,17 @@
   <title>Zeidan Parfum</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://sdk.mercadopago.com/js/v2"></script>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="home.css" />
-  <meta property="og:title" content="Zeidan Parfum | Perfumes Importados & Decants">
+  <link rel="stylesheet" href="style.css?v=4" />
+  <meta property="og:title" content="Zeidan Parfum | Perfumes Importados Árabes, Designer & Nicho">
   <meta property="og:description"
-    content="Encontre sua assinatura olfativa. Frascos lacrados e decants originais com envio para todo o Brasil.">
-  <meta property="og:image" content="https://seusite.com/capa-compartilhamento.jpg">
-  <meta property="og:url" content="https://seusite.com/">
+    content="Frascos lacrados e originais com até 3x sem juros, 5% OFF no Pix e envio para todo o Brasil.">
+  <meta property="og:image" content="https://zeidanparfum.vercel.app/capa-compartilhamento.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://zeidanparfum.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="shortcut icon" href="logopequena.png" type="image/x-icon">
 </head>
 
@@ -34,13 +36,18 @@
         </a>
 
         <div class="z-search-wrap">
-          <input type="text" id="searchInput" placeholder="Buscar perfume ou marca..." />
+          <input type="text" id="searchInput" placeholder="Buscar perfume ou marca..." autocomplete="off" />
           <button class="z-search-btn" type="button" aria-label="Buscar">
             <i class="fa-solid fa-magnifying-glass"></i>
           </button>
+          <div id="searchSuggestions" class="search-suggestions"></div>
         </div>
 
         <div class="z-header-actions">
+          <button id="fav-btn" class="z-icon-btn" type="button" onclick="toggleFavoritosDrawer()" aria-label="Favoritos">
+            <i class="fa-regular fa-heart"></i>
+            <span id="fav-count">0</span>
+          </button>
           <button id="cart-btn" class="z-icon-btn" type="button" onclick="toggleCart()" aria-label="Abrir sacola">
             <i class="fa-solid fa-bag-shopping"></i>
             <span id="cart-count">0</span>
@@ -147,11 +154,11 @@
   </div>
 
   <!-- MODAL LATERAL DA SACOLA -->
-  <div id="cart-modal" class="cart-modal-overlay">
+  <div id="cart-modal" class="cart-modal-overlay" onclick="if(event.target === this) toggleCart()">
     <div class="cart-modal-content">
       <div class="cart-header">
         <h3>Minha Sacola</h3>
-        <button onclick="toggleCart()" class="close-cart">✕</button>
+        <button onclick="toggleCart()" class="close-cart" type="button">✕</button>
       </div>
 
       <div id="cart-items" class="cart-items-container">
@@ -159,9 +166,22 @@
       </div>
 
       <div class="cart-footer">
+        <div class="cart-coupon-box">
+          <div class="cart-coupon-row">
+            <input id="inputCupom" type="text" class="cart-coupon-input" placeholder="Cupom de desconto">
+            <button id="btnAplicarCupom" type="button" class="cart-coupon-btn" onclick="aplicarCupom()">Aplicar</button>
+          </div>
+          <div id="cupomFeedback" class="cart-coupon-msg"></div>
+        </div>
+
+        <div id="cart-discount-row" class="cart-discount-row">
+          <span>Desconto (<span id="cart-discount-code"></span>):</span>
+          <span id="cart-discount-value">- R$ 0,00</span>
+        </div>
+
         <div class="cart-total"
           style="display: flex; justify-content: space-between; margin-bottom: 15px; border-top: 1px solid #eee; padding-top: 15px;">
-          <span style="font-size: 16px; font-weight: 600;">Subtotal:</span>
+          <span style="font-size: 16px; font-weight: 600;">Total:</span>
           <span id="cart-total-value" style="font-size: 18px; font-weight: 800; color: #000;">R$ 0,00</span>
         </div>
         <button onclick="iniciarCheckoutCarrinho()" class="btn-whatsapp-checkout" style="background: #041739; color: #fff; margin-bottom: 10px;">
@@ -171,6 +191,22 @@
           <i class="fa-brands fa-whatsapp"></i> Finalizar no WhatsApp
         </button>
         <button onclick="toggleCart()" class="btn-continue">Continuar Comprando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAVETA DE FAVORITOS (FORA DO CART-MODAL) -->
+  <div id="fav-modal" class="cart-modal-overlay" onclick="if(event.target === this) toggleFavoritosDrawer()">
+    <div class="cart-modal-content">
+      <div class="cart-header">
+        <h3>Meus Favoritos</h3>
+        <button class="close-cart" type="button" onclick="toggleFavoritosDrawer()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="fav-items" class="cart-items-container"></div>
+      <div style="border-top:1px solid #e5e7eb; padding-top:12px; margin-top:10px;">
+        <button class="btn-continue" type="button" onclick="toggleFavoritosDrawer()">Continuar vendo perfumes</button>
       </div>
     </div>
   </div>
@@ -404,7 +440,7 @@
 
   <script>
     const MP_PUBLIC_KEY = "APP_USR-196e3535-f7fe-401c-8d76-950ae63d4149";
-    const API_MP_URL = "https://SEU-DOMINIO.vercel.app/api/criar-pedido";
+    const API_MP_URL = "https://zeidanparfum.vercel.app/api/criar-pedido";
 
     const mp = new MercadoPago(MP_PUBLIC_KEY, { locale: "pt-BR" });
     let paymentBrickController = null;
@@ -425,16 +461,25 @@
         alert("Sua sacola está vazia!");
         return;
       }
-      let total = 0;
-      const nomes = [];
-      carrinho.forEach(item => {
-        total += parsePrecoBR(item.preco);
-        nomes.push(item.produto || item.nome || "Perfume");
-      });
+
+      const totais = typeof window.calcularTotaisCarrinho === "function"
+        ? window.calcularTotaisCarrinho()
+        : {
+            subtotal: carrinho.reduce((acc, item) => acc + parsePrecoBR(item.preco), 0),
+            desconto: 0,
+            total: carrinho.reduce((acc, item) => acc + parsePrecoBR(item.preco), 0)
+          };
+
+      const nomes = carrinho.map(item => item.produto || item.nome || "Perfume");
+      const codigoCupom = (window.cupomAtivo && totais.desconto > 0) ? window.cupomAtivo.codigo : null;
+
+      if (typeof window.rastrearEvento === "function") {
+        window.rastrearEvento("begin_checkout", { value: totais.total, currency: "BRL" });
+      }
 
       toggleCart();
       const descricao = `Sacola Zeidan: ${nomes.join(", ")}`.slice(0, 200);
-      abrirCheckoutMP(total, descricao, true);
+      abrirCheckoutMP(totais.total, descricao, true, totais.subtotal, codigoCupom);
     };
 
     window.fecharCheckoutMP = async function () {
@@ -446,8 +491,11 @@
       }
     };
 
-    window.abrirCheckoutMP = async function (valor, descricao, veioDoCarrinho) {
-      if (!valor || valor <= 0) {
+    window.abrirCheckoutMP = async function (valorFinal, descricao, veioDoCarrinho, valorSubtotal, codigoCupom) {
+      const valorCobrado = Number(valorFinal || 0);
+      const valorBase = Number(valorSubtotal || valorCobrado);
+
+      if (!valorCobrado || valorCobrado <= 0) {
         alert("Valor do produto inválido.");
         return;
       }
@@ -456,9 +504,11 @@
       const container = document.getElementById("paymentBrick_container");
       const resultado = document.getElementById("mp-resultado");
 
-      document.getElementById("mp-resumo-desc").textContent = descricao;
+      document.getElementById("mp-resumo-desc").textContent = codigoCupom
+        ? `${descricao} (Cupom: ${codigoCupom})`
+        : descricao;
       document.getElementById("mp-resumo-valor").textContent =
-        valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        valorCobrado.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
       resultado.style.display = "none";
       resultado.innerHTML = "";
@@ -474,7 +524,7 @@
 
       paymentBrickController = await bricksBuilder.create("payment", "paymentBrick_container", {
         initialization: {
-          amount: Number(valor.toFixed(2))
+          amount: Number(valorCobrado.toFixed(2))
         },
         customization: {
           paymentMethods: {
@@ -493,7 +543,8 @@
                   method: "POST",
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({
-                    amount: Number(valor.toFixed(2)),
+                    amount: Number(valorBase.toFixed(2)),
+                    cupom: codigoCupom || null,
                     payment_method_id: formData.payment_method_id,
                     payment_type: selectedPaymentMethod,
                     token: formData.token || null,
@@ -507,7 +558,7 @@
 
                 if (!resp.ok) {
                   console.error("Erro Mercado Pago:", data);
-                  exibirErroMP("Não foi possível processar o pagamento. Verifique os dados e tente novamente.");
+                  exibirErroMP(data.error || "Não foi possível processar o pagamento. Verifique os dados e tente novamente.");
                   reject();
                   return;
                 }
@@ -522,6 +573,7 @@
                 if (pixCode) {
                   if (veioDoCarrinho) {
                     carrinho = [];
+                    if (typeof window.removerCupom === "function") window.removerCupom();
                     atualizarCarrinhoUI();
                   }
                   resultado.innerHTML = `
@@ -537,6 +589,7 @@
                 } else if (data.status === "processed" || payment?.status === "processed") {
                   if (veioDoCarrinho) {
                     carrinho = [];
+                    if (typeof window.removerCupom === "function") window.removerCupom();
                     atualizarCarrinhoUI();
                   }
                   resultado.innerHTML = `

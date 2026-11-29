@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categoria | Zeidan Parfum</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=3" />
+  <meta property="og:title" content="Zeidan Parfum | Perfumes Importados & Decants">
+  <meta property="og:description"
+    content="Encontre sua assinatura olfativa. Frascos lacrados e decants originais com envio para todo o Brasil.">
+  <meta property="og:image" content="https://seusite.com/capa-compartilhamento.jpg">
+  <meta property="og:url" content="https://seusite.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="shortcut icon" href="logopequena.png" type="image/x-icon">
+</head>
+
+<body>
+  <!-- CABEÇALHO -->
+  <header class="z-header">
+    <div class="z-header-top">
+      <div class="z-header-top-inner">
+        <button class="z-mobile-menu-btn" type="button" onclick="toggleMobileNav()" aria-label="Abrir menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="index.html" class="z-logo-link">
+          <img src="logo1.png" alt="ZEIDAN PARFUM" class="z-logo-img" />
+        </a>
+
+        <div class="z-search-wrap">
+          <input type="text" id="searchInput" placeholder="Buscar nesta categoria..." autocomplete="off" />
+          <button type="button" class="z-search-btn" aria-label="Buscar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <div id="searchSuggestions" class="search-suggestions"></div>
+        </div>
+
+        <div class="z-header-actions">
+          <button id="cart-btn" class="z-icon-btn" type="button" onclick="toggleCart()" aria-label="Sacola">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobileNavBar" class="z-nav-bar">
+      <div class="z-nav-inner">
+        <a href="index.html" class="nav-link">Início</a>
+        <button id="brandsToggle" class="nav-button" type="button">
+          Marcas <i class="fa-solid fa-chevron-down" style="font-size:10px; margin-left:4px;"></i>
+        </button>
+        <a href="guia.html" class="nav-link">Guia</a>
+        <a href="consultor.html" class="nav-link z-nav-quiz">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Encontre seu Perfume
+        </a>
+        <a href="contato.html" class="nav-link">Contato</a>
+      </div>
+
+      <div class="brand-panel">
+        <div id="brandColumns" class="brand-columns"></div>
+      </div>
+    </nav>
+
+    <div class="z-promo-bar">
+      <strong>PARCELE EM ATÉ 3X SEM JUROS</strong> no cartão • <strong>5% DE DESCONTO NO PIX</strong> • Envio para todo o Brasil
+    </div>
+  </header>
+
+  <!-- TOPO DA CATEGORIA -->
+  <section class="cat-hero">
+    <div class="cat-hero-inner">
+      <div class="cat-breadcrumb">
+        <a href="index.html">Início</a>
+        <span>/</span>
+        <strong id="catBreadcrumb">Perfumes</strong>
+      </div>
+
+      <h1 id="catPageTitle" class="cat-hero-title">Perfumes</h1>
+      <p id="catPageSubtitle" class="cat-hero-sub">Seleção especial Zeidan Parfum</p>
+
+      <div class="cat-switcher">
+        <a href="categoria.html?cat=ARABE" class="cat-switch-btn" data-cat-link="ARABE">Perfumaria Árabe</a>
+        <a href="categoria.html?cat=DESIGNER" class="cat-switch-btn" data-cat-link="DESIGNER">Perfumaria Designer</a>
+        <a href="categoria.html?cat=NICHO" class="cat-switch-btn" data-cat-link="NICHO">Perfumaria de Nicho</a>
+        <button class="category-btn" data-cat="CREMES">Cremes</button>
+        <button class="category-btn" data-cat="SKINCARE">Skincare</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRA DE FILTROS -->
+  <section class="cat-toolbar">
+    <div class="cat-toolbar-inner">
+      <div class="cat-gender-filters">
+        <button type="button" class="category-btn active" data-gender="TODOS">Todos</button>
+        <button type="button" class="category-btn" data-gender="MASCULINO">Masculino</button>
+        <button type="button" class="category-btn" data-gender="FEMININO">Feminino</button>
+        <button type="button" class="category-btn" data-gender="UNISSEX">Unissex</button>
+      </div>
+
+      <div class="cat-select-group">
+        <select id="catBrandFilter" class="cat-select" aria-label="Filtrar por marca">
+          <option value="TODAS">Todas as marcas</option>
+        </select>
+
+        <select id="catSortFilter" class="cat-select" aria-label="Ordenar perfumes">
+          <option value="DESTAQUES">Ordenar: Destaques</option>
+          <option value="MENOR_PRECO">Menor preço</option>
+          <option value="MAIOR_PRECO">Maior preço</option>
+          <option value="AZ">Nome (A - Z)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- VITRINE DA CATEGORIA -->
+  <main id="produtos">
+    <div id="categoriaGrid" class="product-grid"></div>
+  </main>
+
+  <!-- CARRINHO LATERAL (SACOLA) -->
+  <div id="cart-modal" class="cart-modal-overlay" onclick="if(event.target === this) toggleCart()">
+    <div class="cart-modal-content">
+      <div class="cart-header">
+        <h3>Sua Sacola</h3>
+        <button class="close-cart" type="button" onclick="toggleCart()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="cart-items" class="cart-items-container"></div>
+      <div style="border-top:1px solid #e5e7eb; padding-top:14px; margin-top:12px;">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:16px; margin-bottom:10px;">
+          <span>Total:</span>
+          <span id="cart-total-value">R$ 0,00</span>
+        </div>
+        <button class="btn-whatsapp-checkout" type="button" onclick="finalizarNoZap()">
+          <i class="fa-brands fa-whatsapp"></i> Finalizar Pedido
+        </button>
+        <button class="btn-continue" type="button" onclick="toggleCart()">Continuar comprando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WIDGET WHATSAPP -->
+  <div class="whatsapp-widget">
+    <div class="whatsapp-btn" onclick="toggleZapMenu()">
+      <div class="pulse-ring"></div>
+      <i class="fa-brands fa-whatsapp"></i>
+    </div>
+    <div id="zapMenu" class="whatsapp-menu">
+      <div class="zap-header">
+        <div class="zap-profile"><img src="logopequena.png" alt="Zeidan"></div>
+        <div class="zap-info">
+          <strong>Zeidan Parfum</strong>
+          <span>Atendimento online</span>
+        </div>
+        <button class="zap-close" type="button" onclick="toggleZapMenu()">&times;</button>
+      </div>
+      <div class="zap-body">
+        <p class="zap-welcome">Olá! Como podemos te ajudar hoje?</p>
+        <a href="https://wa.me/5531991668430?text=Ol%C3%A1!%20Quero%20tirar%20uma%20d%C3%BAvida%20sobre%20perfumes." target="_blank" rel="noopener noreferrer" class="zap-option">
+          <div class="zap-icon"><i class="fa-brands fa-whatsapp"></i></div>
+          <div class="zap-text">
+            <strong>Falar com um consultor</strong>
+            <span>Encomendas e dúvidas</span>
+          </div>
+          <span class="zap-arrow">›</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="https://instagram.com/zeidanparfum" target="_blank" class="footer-instagram">
+        <img src="instagram.png" alt="Instagram" class="footer-instagram-img">
+      </a>
+
+      <div class="footer-columns">
+        <div class="footer-column">
+          <h4 class="footer-title">MENU</h4>
+          <a href="index.html" class="footer-link">Início</a>
+          <a href="guia.html" class="footer-link">Guia</a>
+          <a href="consultor.html" class="footer-link">Encontre seu Perfume</a>
+          <a href="contato.html" class="footer-link">Contato</a>
+        </div>
+      </div>
+
+      <div class="payment-bar-container">
+        <div class="payment-text">FORMAS DE PAGAMENTO</div>
+        <div class="payment-icons">
+          <img src="mastercard.png" alt="Mastercard">
+          <img src="visa.png" alt="Visa">
+          <img src="amex.png" alt="Amex">
+          <img src="elo.png" alt="Elo">
+          <img src="pix.png" alt="Pix">
+        </div>
+        <div class="security-badge-css">
+          <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
+          <div class="security-text-css">
+            <span>SITE</span>
+            <strong>100% SEGURO</strong>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-copy">Copyright ZEIDAN PARFUM - 2026. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobileNavBar');
+      if (nav) nav.classList.toggle('mobile-open');
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>
