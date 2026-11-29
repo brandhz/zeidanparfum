@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://sdk.mercadopago.com/js/v2"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home.css" />
   <meta property="og:title" content="Zeidan Parfum | Perfumes Importados & Decants">
   <meta property="og:description"
     content="Encontre sua assinatura olfativa. Frascos lacrados e decants originais com envio para todo o Brasil.">
@@ -16,321 +17,138 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <link rel="shortcut icon" href="logopequena.png" type="image/x-icon">
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
-    @media (max-width: 768px) {
-
-      .benefits-container {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        overflow-x: auto;
-        gap: 15px;
-        padding: 10px 20px;
-        justify-content: flex-start !important;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .benefit-item {
-        flex: 0 0 85%;
-        scroll-snap-align: center;
-        margin-bottom: 0 !important;
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 10px;
-        padding: 20px;
-        border: 1px solid #333;
-      }
-
-      .benefits-container::-webkit-scrollbar {
-        display: none;
-      }
-    }
-
-    /* =========================================
-   ALINHAMENTO DOS CARDS
-   ========================================= */
-
-    .product-card {
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      height: 100% !important;
-    }
-
-    .product-link-text {
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-
-    .product-image-wrap {
-      flex-shrink: 0;
-    }
-
-    .product-actions {
-      margin-top: auto !important;
-      width: 100%;
-    }
-
-    /* =========================================
-   AJUSTES DO HISTÓRICO
-   ========================================= */
-
-    #historico-section {
-      width: 100%;
-      max-width: 1200px !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
-      padding: 10px !important;
-      box-sizing: border-box;
-    }
-
-    #historicoGrid {
-      display: flex !important;
-      flex-wrap: nowrap !important;
-      overflow-x: auto;
-      overflow-y: hidden;
-      gap: 8px;
-      padding: 10px 0 20px 0 !important;
-      align-items: stretch !important;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      justify-content: flex-start !important;
-      padding-right: 0 !important;
-    }
-
-    #historicoGrid .product-card {
-      min-width: 160px;
-      max-width: 180px;
-      height: auto !important;
-      align-self: stretch !important;
-      flex: 0 0 auto;
-      scroll-snap-align: start;
-    }
-
-    #historicoGrid::after {
-      content: "";
-      display: block;
-      min-width: 5px;
-      height: 1px;
-      flex: 0 0 auto;
-    }
-
-    #historicoGrid::-webkit-scrollbar {
-      height: 4px;
-    }
-
-    #historicoGrid::-webkit-scrollbar-track {
-      background: rgba(0, 0, 0, 0.05);
-      border-radius: 10px;
-    }
-
-    #historicoGrid::-webkit-scrollbar-thumb {
-      background: #737373;
-      border-radius: 10px;
-    }
-
-    #historico-section .section-title {
-      padding-left: 0 !important;
-      margin-bottom: 15px;
-    }
-
-    .banner-section {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .banner-text {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      width: 90%;
-      color: #ffffff;
-      z-index: 2;
-      font-style: italic;
-      font-family: 'Montserrat', sans-serif !important
-    }
-
-    .full-width-banner {
-      width: 100%;
-      height: auto;
-      display: block;
-      filter: brightness(0.5);
-    }
-
-    @media (min-width: 1000px) {
-      .full-width-banner {
-        height: 600px !important;
-        width: 100% !important;
-        object-fit: cover !important;
-        object-position: top center;
-      }
-    }
-  </style>
 </head>
 
-<body>
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="top-message">
-        ENTRE EM CONTATO COM A NOSSA EQUIPE PARA ENCOMENDAR O SEU PERFUME
-        <div class="top-message" style="font-weight: 900;">(31) 99166-8430/(31) 97178-9632</div>
+<body class="home-clean">
+
+  <!-- CABEÇALHO CLEAN EM AZUL-MARINHO -->
+  <header class="z-header">
+    <div class="z-header-top">
+      <div class="z-header-top-inner">
+        <button class="z-mobile-menu-btn" type="button" onclick="toggleMobileNav()" aria-label="Abrir menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="index.html" class="z-logo-link">
+          <img src="logo1.png" alt="ZEIDAN PARFUM" class="z-logo-img" />
+        </a>
+
+        <div class="z-search-wrap">
+          <input type="text" id="searchInput" placeholder="Buscar perfume ou marca..." />
+          <button class="z-search-btn" type="button" aria-label="Buscar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+
+        <div class="z-header-actions">
+          <button id="cart-btn" class="z-icon-btn" type="button" onclick="toggleCart()" aria-label="Abrir sacola">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="cart-count">0</span>
+          </button>
+        </div>
       </div>
+    </div>
+
+    <nav id="mobileNavBar" class="z-nav-bar">
+      <div class="z-nav-inner">
+        <button id="homeLink" class="nav-button" type="button">Início</button>
+        <button id="brandsToggle" class="nav-button" type="button">Marcas <i class="fa-solid fa-chevron-down" style="font-size:10px; margin-left:4px;"></i></button>
+        <a href="guia.html" class="nav-link">Guia</a>
+        <a href="consultor.html" class="nav-link z-nav-quiz"><i class="fa-solid fa-wand-magic-sparkles"></i> Encontre seu Perfume</a>
+        <a href="contato.html" class="nav-link">Contato</a>
+      </div>
+
+      <div class="brand-panel" id="brandPanel">
+        <div class="brand-panel-inner">
+          <div id="brandColumns" class="brand-columns"></div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="z-promo-bar">
+      <strong>PARCELE EM ATÉ 3X SEM JUROS</strong> no cartão • <strong>5% DE DESCONTO NO PIX</strong> • Envio para todo o Brasil
     </div>
   </header>
 
-  <section id="topo" class="hero">
-    <div class="hero-inner">
-      <div class="hero-top">
-        <div class="hero-bar">
-
-          <div class="search-wrap">
-            <input type="text" id="searchInput" placeholder="O que você está buscando?" />
-            <button class="search-btn" type="button">🔍</button>
-          </div>
-
-          <nav class="main-nav">
-            <button id="homeLink" class="nav-button" type="button">Início</button>
-            <button id="brandsToggle" class="nav-button" type="button">Marcas</button>
-            <a href="guia.html" class="nav-button nav-link" style="color: #ffffff; text-align: center;">Guia</a>
-
-            <div class="brand-panel" id="brandPanel">
-              <div class="brand-panel-inner">
-                <div class="brand-panel-header"></div>
-                <div id="brandColumns" class="brand-columns"></div>
-              </div>
-            </div>
-
-            <a href="contato.html" class="nav-button nav-link">Contato</a>
-          </nav>
-        </div>
-
-        <div class="quiz-bar-centered">
-          <a href="consultor.html" class="btn-quiz-gold">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            ENCONTRE O SEU PERFUME
-          </a>
-        </div>
-
-        <div class="logo-wrap">
-          <img src="logo1.png" alt="ZEIDAN PARFUM" class="logo" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="benefits-section">
-    <div class="benefits-container">
-
-      <div class="benefit-item">
-        <div class="benefit-icon">
-          <i class="fa-regular fa-credit-card"></i>
-        </div>
-        <div class="benefit-info">
-          <h3>PARCELE SEM JUROS!</h3>
-          <p>Todo o site em até 3x sem juros no cartão.</p>
-        </div>
-      </div>
-
-      <div class="benefit-item">
-        <div class="benefit-icon">
-          <i class="fa-brands fa-pix"></i>
-        </div>
-        <div class="benefit-info">
-          <h3>DESCONTO NO PIX!</h3>
-          <p>Ganhe mais 5% de desconto pagando via Pix.</p>
-        </div>
-      </div>
-
-      <div class="benefit-item">
-        <div class="benefit-icon">
-          <i class="fa-solid fa-shield-halved"></i>
-        </div>
-        <div class="benefit-info">
-          <h3>SITE SEGURO!</h3>
-          <p>Seus dados estão protegidos e criptografados.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="banner-section" style="margin-top: -40px !important; padding-top: 0 !important;">
-    <img src="imagensdeperfume/banner.jpg" alt="Banner Zeidan Parfum" class="full-width-banner">
-
-    <div class="banner-text" style="color: #ffffff; letter-spacing: 0cap;" ;>
-      <img src="logo1.png" alt="Logo Zeidan" class="banner-brand-logo" style="width: 50%;">
-      <p style="font-weight: 400; font-size: 10px;">Sua essência, sua marca.</p>
-    </div>
-  </section>
-
-  </div>
-  </section>
-
   <main id="inicio" class="page-content">
-    <section id="marcas" class="product-section">
-      <div class="section-title">Categorias</div>
-
-    </section>
-
+    <!-- FILTROS DE CATEGORIA -->
     <section class="category-filters">
       <div class="category-inner">
         <button class="category-btn active" data-cat="TODAS">Todos</button>
-
         <button class="category-btn" data-cat="MASCULINO">Masculino</button>
         <button class="category-btn" data-cat="FEMININO">Feminino</button>
         <button class="category-btn" data-cat="UNISSEX">Unissex</button>
-        <div style="width: 100%; height: 5px;"></div>
         <button class="category-btn" data-cat="ARABE">Árabe</button>
         <button class="category-btn" data-cat="DESIGNER">Designer</button>
         <button class="category-btn" data-cat="NICHO">Nicho</button>
       </div>
     </section>
 
+    <!-- VITRINE DE PERFUMES -->
     <section id="produtos" class="product-section">
       <h2 class="section-title">Perfumes</h2>
       <div id="perfumeGrid" class="product-grid"></div>
     </section>
 
-    <section class="banner-section">
-      <img src="imagensdeperfume/banner2.jpg" alt="Banner Zeidan Parfum" class="full-width-banner">
-      <div class="banner-text" style="color: #ffffff; letter-spacing: 0cap;" ;>
-        <img src="logo1.png" alt="Logo Zeidan" class="banner-brand-logo" style="width: 50%;">
-        <p style="font-weight: 400; font-size: 10px;">Para todos os momentos.</p>
+    <!-- BENEFÍCIOS -->
+    <section class="benefits-section">
+      <div class="benefits-container">
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fa-regular fa-credit-card"></i></div>
+          <div class="benefit-info">
+            <h3>PARCELE SEM JUROS!</h3>
+            <p>Todo o site em até 3x sem juros no cartão.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fa-brands fa-pix"></i></div>
+          <div class="benefit-info">
+            <h3>DESCONTO NO PIX!</h3>
+            <p>Ganhe mais 5% de desconto pagando via Pix.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="benefit-info">
+            <h3>SITE SEGURO!</h3>
+            <p>Seus dados estão protegidos e criptografados.</p>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- BANNER -->
+    <section class="z-banner-wrap">
+      <img src="imagensdeperfume/banner2.jpg" alt="Banner Zeidan Parfum" class="full-width-banner">
+      <div class="z-banner-overlay">
+        <img src="logo1.png" alt="Logo Zeidan">
+        <p>Sua essência, sua marca.</p>
+      </div>
+    </section>
+
+    <!-- VISTOS RECENTEMENTE -->
     <section id="historico-section" class="product-section">
-      <h2 class="section-title" style="font-size: 15px; margin-bottom: 20px;">
+      <h2 class="section-title">
         <i class="fa-solid fa-clock-rotate-left"></i> Vistos Recentemente
       </h2>
       <div id="historicoGrid" class="product-grid"></div>
     </section>
   </main>
 
+  <!-- MODAL DE ZOOM -->
   <div id="imageModal" class="image-modal">
     <div class="image-modal-backdrop"></div>
     <div class="image-modal-content">
-      <button id="imageModalClose" class="image-modal-close" type="button">
-        ✕
-      </button>
+      <button id="imageModalClose" class="image-modal-close" type="button">✕</button>
       <img id="imageModalImg" src="" alt="" />
     </div>
   </div>
 
-  <div class="cart-floating-btn" onclick="toggleCart()">
-    <i class="fa-solid fa-cart-shopping"></i>
-    <span id="cart-count">0</span>
-  </div>
-
+  <!-- MODAL LATERAL DA SACOLA -->
   <div id="cart-modal" class="cart-modal-overlay">
     <div class="cart-modal-content">
-
       <div class="cart-header">
         <h3>Minha Sacola</h3>
         <button onclick="toggleCart()" class="close-cart">✕</button>
@@ -346,20 +164,22 @@
           <span style="font-size: 16px; font-weight: 600;">Subtotal:</span>
           <span id="cart-total-value" style="font-size: 18px; font-weight: 800; color: #000;">R$ 0,00</span>
         </div>
-        <button onclick="iniciarCheckoutCarrinho()" class="btn-whatsapp-checkout" style="background: #C5A059; color: #000; margin-bottom: 10px;">
+        <button onclick="iniciarCheckoutCarrinho()" class="btn-whatsapp-checkout" style="background: #041739; color: #fff; margin-bottom: 10px;">
           <i class="fa-solid fa-credit-card"></i> Pagar com Cartão ou Pix
         </button>
         <button onclick="finalizarNoZap()" class="btn-whatsapp-checkout">
-          <i class="fa-brands fa-whatsapp"></i> Finalizar Pedido
+          <i class="fa-brands fa-whatsapp"></i> Finalizar no WhatsApp
         </button>
         <button onclick="toggleCart()" class="btn-continue">Continuar Comprando</button>
       </div>
     </div>
   </div>
+
+  <!-- MODAL CHECKOUT MERCADO PAGO -->
   <div id="mp-checkout-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99999; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box;">
     <div style="background: #fff; color: #111; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 20px; position: relative; box-sizing: border-box;">
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 15px;">
-        <h3 style="margin: 0; font-size: 18px; color: #111;">Finalizar Pagamento</h3>
+        <h3 style="margin: 0; font-size: 18px; color: #111; text-align: left !important;">Finalizar Pagamento</h3>
         <button onclick="fecharCheckoutMP()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #333;">✕</button>
       </div>
 
@@ -372,6 +192,8 @@
       <div id="mp-resultado" style="display: none; text-align: center; padding: 15px 5px;"></div>
     </div>
   </div>
+
+  <!-- WIDGET WHATSAPP -->
   <div class="whatsapp-widget">
     <div class="whatsapp-btn" onclick="toggleZapMenu()">
       <i class="fa-brands fa-whatsapp"></i>
@@ -415,20 +237,8 @@
     </div>
   </div>
 
-  <script>
-    if (history.scrollRestoration) {
-      history.scrollRestoration = 'manual';
-    } else {
-      window.onbeforeunload = function () {
-        window.scrollTo(0, 0);
-      }
-    }
-  </script>
-
-  <script src="script.js"></script>
-
+  <!-- RODAPÉ -->
   <footer class="site-footer">
-
     <div class="footer-inner">
       <a href="https://instagram.com/zeidanparfum" target="_blank" class="footer-instagram">
         <img src="instagram.png" alt="Instagram" class="footer-instagram-img" />
@@ -451,15 +261,13 @@
 
       <div class="reviews-wrapper">
         <div class="reviews-track">
-
           <div class="review-card">
             <div class="review-header">
               <span class="review-name">Gabriel M.</span>
               <span class="review-city">Belo Horizonte, MG</span>
             </div>
             <div class="review-stars">★★★★★</div>
-            <p class="review-text">"O Lattafa Asad é top demais! Fixação monstra, durou o dia todo. Atendimento top no
-              Zap."</p>
+            <p class="review-text">"O Lattafa Asad é top demais! Fixação monstra, durou o dia todo. Atendimento top no Zap."</p>
             <div class="review-verified"><i class="fa-solid fa-check-circle"></i> Compra Verificada</div>
           </div>
 
@@ -469,8 +277,7 @@
               <span class="review-city">Contagem, MG</span>
             </div>
             <div class="review-stars">★★★★★</div>
-            <p class="review-text">"Chegou super rápido e muito bem embalado. O perfume é original mesmo, podem
-              confiar!"</p>
+            <p class="review-text">"Chegou super rápido e muito bem embalado. O perfume é original mesmo, podem confiar!"</p>
             <div class="review-verified"><i class="fa-solid fa-check-circle"></i> Compra Verificada</div>
           </div>
 
@@ -480,8 +287,7 @@
               <span class="review-city">Betim, MG</span>
             </div>
             <div class="review-stars">★★★★★</div>
-            <p class="review-text">"Melhor preço que achei. O site é fácil de encomendar e os meninos me ajudaram a
-              escolher."</p>
+            <p class="review-text">"Melhor preço que achei. O site é fácil de encomendar e os meninos me ajudaram a escolher."</p>
             <div class="review-verified"><i class="fa-solid fa-check-circle"></i> Compra Verificada</div>
           </div>
 
@@ -511,8 +317,7 @@
               <span class="review-city">Belo Horizonte, MG</span>
             </div>
             <div class="review-stars">★★★★★</div>
-            <p class="review-text">"O Lattafa Asad é idêntico ao Sauvage! Fixação monstra, durou o dia todo. Atendimento
-              top no Zap."</p>
+            <p class="review-text">"O Lattafa Asad é idêntico ao Sauvage! Fixação monstra, durou o dia todo. Atendimento top no Zap."</p>
             <div class="review-verified"><i class="fa-solid fa-check-circle"></i> Compra Verificada</div>
           </div>
 
@@ -522,8 +327,7 @@
               <span class="review-city">Contagem, MG</span>
             </div>
             <div class="review-stars">★★★★★</div>
-            <p class="review-text">"Chegou super rápido e muito bem embalado. O perfume é original mesmo, podem
-              confiar!"</p>
+            <p class="review-text">"Chegou super rápido e muito bem embalado. O perfume é original mesmo, podem confiar!"</p>
             <div class="review-verified"><i class="fa-solid fa-check-circle"></i> Compra Verificada</div>
           </div>
 
@@ -533,8 +337,7 @@
               <span class="review-city">Betim, MG</span>
             </div>
             <div class="review-stars">★★★★★</div>
-            <p class="review-text">"Melhor preço que achei. O site é fácil de encomendar e os meninos me ajudaram a
-              escolher."</p>
+            <p class="review-text">"Melhor preço que achei. O site é fácil de encomendar e os meninos me ajudaram a escolher."</p>
             <div class="review-verified"><i class="fa-solid fa-check-circle"></i> Compra Verificada</div>
           </div>
 
@@ -560,10 +363,9 @@
         </div>
       </div>
     </section>
+
     <div class="payment-bar-container">
-
       <div class="payment-text">FORMAS DE PAGAMENTO</div>
-
       <div class="payment-icons">
         <img src="mastercard.png" alt="Mastercard">
         <img src="visa.png" alt="Visa">
@@ -571,122 +373,38 @@
         <img src="elo.png" alt="Elo">
         <img src="pix.png" alt="Pix">
       </div>
-
       <div class="security-badge-css">
-        <div class="lock-icon">
-          <i class="fa-solid fa-lock"></i>
-        </div>
+        <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
         <div class="security-text-css">
           <span>SITE</span>
           <strong>100% SEGURO</strong>
         </div>
       </div>
-
     </div>
 
-    <p class="footer-copy">
-      Copyright ZEIDAN PARFUM - 2025. Todos os direitos reservados.
-    </p>
-
+    <p class="footer-copy">Copyright ZEIDAN PARFUM - 2026. Todos os direitos reservados.</p>
   </footer>
+
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const params = new URLSearchParams(window.location.search);
-      const marcaAlvo = params.get('marca');
-      const campoBusca = document.querySelector('input[type="search"], input[type="text"].search, #searchInput');
-      const botaoBusca = document.querySelector('.search-button, button[type="submit"]');
+    if (history.scrollRestoration) {
+      history.scrollRestoration = 'manual';
+    } else {
+      window.onbeforeunload = function () {
+        window.scrollTo(0, 0);
+      };
+    }
 
-      if (marcaAlvo) {
-        console.log("Filtrando por: " + marcaAlvo);
-
-        const bloqueios = ['.product-detail-content', '#product-detail', '.modal-produto'];
-        bloqueios.forEach(sel => {
-          const el = document.querySelector(sel);
-          if (el) {
-            if (el.parentElement && el.parentElement.tagName === 'DIV') el.parentElement.style.display = 'none';
-            el.style.display = 'none';
-          }
-        });
-
-        setTimeout(() => {
-          if (campoBusca) {
-            campoBusca.value = marcaAlvo;
-            campoBusca.dispatchEvent(new Event('input', { bubbles: true }));
-            campoBusca.dispatchEvent(new KeyboardEvent('keyup', { 'key': 'Enter' })); // Tenta dar Enter
-            if (botaoBusca) botaoBusca.click();
-          }
-        }, 300);
-
-        window.history.replaceState({}, document.title, window.location.pathname);
-      }
-
-      document.body.addEventListener('click', function (e) {
-        const elementoClicado = e.target.closest('a, button, .nav-link, .menu-item');
-
-        if (elementoClicado && campoBusca && elementoClicado !== campoBusca && elementoClicado !== botaoBusca) {
-
-          if (!elementoClicado.closest('.search-box') && !elementoClicado.closest('form')) {
-
-            if (campoBusca.value !== '') {
-              console.log("Limpando a busca para nova navegação...");
-              campoBusca.value = '';
-              campoBusca.dispatchEvent(new Event('input', { bubbles: true }));
-            }
-          }
-        }
-      });
-    });
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobileNavBar');
+      if (nav) nav.classList.toggle('mobile-open');
+    }
   </script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const params = new URLSearchParams(window.location.search);
-      const marcaAlvo = params.get('marca');
-      const campoBusca = document.querySelector('input[type="search"], input[type="text"].search, #searchInput');
-      const botaoBusca = document.querySelector('.search-button, button[type="submit"]');
 
-      if (marcaAlvo) {
-        console.log("Filtrando por: " + marcaAlvo);
+  <script src="script.js"></script>
 
-        const bloqueios = ['.product-detail-content', '#product-detail', '.modal-produto'];
-        bloqueios.forEach(sel => {
-          const el = document.querySelector(sel);
-          if (el) {
-            if (el.parentElement && el.parentElement.tagName === 'DIV') el.parentElement.style.display = 'none';
-            el.style.display = 'none';
-          }
-        });
-
-        setTimeout(() => {
-          if (campoBusca) {
-            campoBusca.value = marcaAlvo;
-            campoBusca.dispatchEvent(new Event('input', { bubbles: true }));
-            campoBusca.dispatchEvent(new KeyboardEvent('keyup', { 'key': 'Enter' })); 
-            if (botaoBusca) botaoBusca.click();
-          }
-        }, 300);
-
-        window.history.replaceState({}, document.title, window.location.pathname);
-      }
-
-      document.body.addEventListener('click', function (e) {
-        const elementoClicado = e.target.closest('a, button, .nav-link, .menu-item');
-
-        if (elementoClicado && campoBusca && elementoClicado !== campoBusca && elementoClicado !== botaoBusca) {
-
-          if (!elementoClicado.closest('.search-box') && !elementoClicado.closest('form')) {
-
-            if (campoBusca.value !== '') {
-              console.log("Limpando a busca para nova navegação...");
-              campoBusca.value = '';
-              campoBusca.dispatchEvent(new Event('input', { bubbles: true }));
-            }
-          }
-        });
-    });
-  </script>
   <script>
     const MP_PUBLIC_KEY = "APP_USR-196e3535-f7fe-401c-8d76-950ae63d4149";
-    const API_MP_URL = "https://zeidanparfum.vercel.app/api/criar-pedido";
+    const API_MP_URL = "https://SEU-DOMINIO.vercel.app/api/criar-pedido";
 
     const mp = new MercadoPago(MP_PUBLIC_KEY, { locale: "pt-BR" });
     let paymentBrickController = null;

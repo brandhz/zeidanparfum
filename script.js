@@ -428,15 +428,15 @@ function renderCards(selectedBrand, searchTerm, category) {
     const heartIcon = isFav ? "fa-solid fa-heart" : "fa-regular fa-heart";
 
     let valorParcela = "0,00";
+    let valorPix = "";
 
     if (p.Preco_Venda) {
-      // Limpa o preço: tira "R$", tira pontos de milhar, troca vírgula por ponto
       let precoLimpo = p.Preco_Venda.toString().replace('R$', '').replace(/\./g, '').replace(',', '.').trim();
       let precoNumero = parseFloat(precoLimpo);
 
-      // Divide por 3, fixa em 2 casas decimais e troca ponto por vírgula de novo
       if (!isNaN(precoNumero)) {
         valorParcela = (precoNumero / 3).toFixed(2).replace('.', ',');
+        valorPix = (precoNumero * 0.95).toFixed(2).replace('.', ',');
       }
     }
 
@@ -455,19 +455,19 @@ function renderCards(selectedBrand, searchTerm, category) {
         <div class="product-meta">
           <span class="product-brand">${p.Marca ?? ""}</span>
           
-          <div style="display:flex; flex-direction:column; gap:2px;">
+          <div class="product-price-block">
               <span class="product-price">${p.Preco_Venda ?? ""}</span>
-              <span style="font-size:11px; color:#888;">3x R$ ${valorParcela}</span>
+              <span class="product-installment">3x de R$ ${valorParcela} sem juros</span>
+              ${valorPix ? `<span class="product-pix">R$ ${valorPix} com Pix</span>` : ""}
           </div>
-
         </div>
       ${detalheHref ? `</a>` : ``}
 
       <div class="product-actions">
-            <button class="product-btn" onclick="window.adicionarAoCarrinho('${marcaSafe}', '${produtoSafe}', '${precoSafe}', this)">
-              Comprar
-            </button>
-          </div>
+        <button class="product-btn" onclick="window.adicionarAoCarrinho('${marcaSafe}', '${produtoSafe}', '${precoSafe}', this)">
+          Comprar
+        </button>
+      </div>
     `;
 
     /* --- AQUI: Animação de Entrada --- */
@@ -557,6 +557,46 @@ function renderizarHistorico() {
           Comprar
         </button>
          </div>
+        `;
+
+        let valorParcela = "0,00";
+    let valorPix = "";
+    if (p.Preco_Venda) {
+      let precoLimpo = p.Preco_Venda.toString().replace('R$', '').replace(/\./g, '').replace(',', '.').trim();
+      let precoNumero = parseFloat(precoLimpo);
+      if (!isNaN(precoNumero)) {
+        valorParcela = (precoNumero / 3).toFixed(2).replace('.', ',');
+        valorPix = (precoNumero * 0.95).toFixed(2).replace('.', ',');
+      }
+    }
+
+    card.innerHTML = `
+          <div class="product-image-wrap">
+              <button class="wishlist-btn ${heartClass}" onclick="toggleFavorito('${produtoSafe}', this)">
+                 <i class="${heartIcon}"></i>
+              </button>
+              <a href="${detalheHref}" class="product-link">
+                 ${p.Imagem ? `<img src="${p.Imagem}" alt="${p.Produto}" class="product-image" />` : ""}
+              </a>
+          </div>
+
+          <a href="${detalheHref}" class="product-link-text">
+            <div class="product-name">${p.Produto}</div>
+            <div class="product-meta">
+              <span class="product-brand">${p.Marca}</span>
+              <div class="product-price-block">
+                <span class="product-price">${p.Preco_Venda}</span>
+                <span class="product-installment">3x de R$ ${valorParcela} sem juros</span>
+                ${valorPix ? `<span class="product-pix">R$ ${valorPix} com Pix</span>` : ""}
+              </div>
+            </div>
+          </a>
+
+          <div class="product-actions">
+            <button class="product-btn" onclick="window.adicionarAoCarrinho('${marcaSafe}', '${produtoSafe}', '${precoSafe}', this)">
+              Comprar
+            </button>
+          </div>
         `;
 
     /* --- AQUI: Animação de Entrada --- */
