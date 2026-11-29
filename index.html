@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zeidan Parfum</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://sdk.mercadopago.com/js/v2"></script>
   <link rel="stylesheet" href="style.css" />
   <meta property="og:title" content="Zeidan Parfum | Perfumes Importados & Decants">
   <meta property="og:description"
@@ -345,11 +346,30 @@
           <span style="font-size: 16px; font-weight: 600;">Subtotal:</span>
           <span id="cart-total-value" style="font-size: 18px; font-weight: 800; color: #000;">R$ 0,00</span>
         </div>
+        <button onclick="iniciarCheckoutCarrinho()" class="btn-whatsapp-checkout" style="background: #C5A059; color: #000; margin-bottom: 10px;">
+          <i class="fa-solid fa-credit-card"></i> Pagar com Cartão ou Pix
+        </button>
         <button onclick="finalizarNoZap()" class="btn-whatsapp-checkout">
           <i class="fa-brands fa-whatsapp"></i> Finalizar Pedido
         </button>
         <button onclick="toggleCart()" class="btn-continue">Continuar Comprando</button>
       </div>
+    </div>
+  </div>
+  <div id="mp-checkout-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99999; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box;">
+    <div style="background: #fff; color: #111; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 20px; position: relative; box-sizing: border-box;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 15px;">
+        <h3 style="margin: 0; font-size: 18px; color: #111;">Finalizar Pagamento</h3>
+        <button onclick="fecharCheckoutMP()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #333;">✕</button>
+      </div>
+
+      <div id="mp-resumo" style="background: #f7f7f7; border-radius: 8px; padding: 12px; margin-bottom: 15px; font-size: 14px;">
+        <div id="mp-resumo-desc" style="color: #444; margin-bottom: 4px;"></div>
+        <div id="mp-resumo-valor" style="font-size: 18px; font-weight: 700; color: #000;"></div>
+      </div>
+
+      <div id="paymentBrick_container"></div>
+      <div id="mp-resultado" style="display: none; text-align: center; padding: 15px 5px;"></div>
     </div>
   </div>
   <div class="whatsapp-widget">
@@ -663,6 +683,182 @@
           }
         });
     });
+  </script>
+  <script>
+    const MP_PUBLIC_KEY = "APP_USR-196e3535-f7fe-401c-8d76-950ae63d4149";
+    const API_MP_URL = "https://zeidanparfum.vercel.app/api/criar-pedido";
+
+    const mp = new MercadoPago(MP_PUBLIC_KEY, { locale: "pt-BR" });
+    let paymentBrickController = null;
+
+    function parsePrecoBR(valorTexto) {
+      if (typeof valorTexto === "number") return valorTexto;
+      const limpo = String(valorTexto || "0")
+        .replace("R$", "")
+        .replace(/\./g, "")
+        .replace(",", ".")
+        .trim();
+      const num = parseFloat(limpo);
+      return isNaN(num) ? 0 : num;
+    }
+
+    window.iniciarCheckoutCarrinho = function () {
+      if (!carrinho || carrinho.length === 0) {
+        alert("Sua sacola está vazia!");
+        return;
+      }
+      let total = 0;
+      const nomes = [];
+      carrinho.forEach(item => {
+        total += parsePrecoBR(item.preco);
+        nomes.push(item.produto || item.nome || "Perfume");
+      });
+
+      toggleCart();
+      const descricao = `Sacola Zeidan: ${nomes.join(", ")}`.slice(0, 200);
+      abrirCheckoutMP(total, descricao, true);
+    };
+
+    window.fecharCheckoutMP = async function () {
+      const modal = document.getElementById("mp-checkout-modal");
+      if (modal) modal.style.display = "none";
+      if (paymentBrickController) {
+        try { await paymentBrickController.unmount(); } catch (e) {}
+        paymentBrickController = null;
+      }
+    };
+
+    window.abrirCheckoutMP = async function (valor, descricao, veioDoCarrinho) {
+      if (!valor || valor <= 0) {
+        alert("Valor do produto inválido.");
+        return;
+      }
+
+      const modal = document.getElementById("mp-checkout-modal");
+      const container = document.getElementById("paymentBrick_container");
+      const resultado = document.getElementById("mp-resultado");
+
+      document.getElementById("mp-resumo-desc").textContent = descricao;
+      document.getElementById("mp-resumo-valor").textContent =
+        valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+      resultado.style.display = "none";
+      resultado.innerHTML = "";
+      container.style.display = "block";
+      modal.style.display = "flex";
+
+      if (paymentBrickController) {
+        try { await paymentBrickController.unmount(); } catch (e) {}
+        paymentBrickController = null;
+      }
+
+      const bricksBuilder = mp.bricks();
+
+      paymentBrickController = await bricksBuilder.create("payment", "paymentBrick_container", {
+        initialization: {
+          amount: Number(valor.toFixed(2))
+        },
+        customization: {
+          paymentMethods: {
+            creditCard: "all",
+            debitCard: "all",
+            bankTransfer: "all",
+            maxInstallments: 3
+          }
+        },
+        callbacks: {
+          onReady: () => {},
+          onSubmit: ({ selectedPaymentMethod, formData }) => {
+            return new Promise(async (resolve, reject) => {
+              try {
+                const resp = await fetch(API_MP_URL, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    amount: Number(valor.toFixed(2)),
+                    payment_method_id: formData.payment_method_id,
+                    payment_type: selectedPaymentMethod,
+                    token: formData.token || null,
+                    installments: formData.installments || null,
+                    payer: formData.payer,
+                    description: descricao
+                  })
+                });
+
+                const data = await resp.json();
+
+                if (!resp.ok) {
+                  console.error("Erro Mercado Pago:", data);
+                  exibirErroMP("Não foi possível processar o pagamento. Verifique os dados e tente novamente.");
+                  reject();
+                  return;
+                }
+
+                resolve();
+                container.style.display = "none";
+
+                const payment = data.transactions?.payments?.[0];
+                const pixCode = payment?.payment_method?.qr_code;
+                const pixBase64 = payment?.payment_method?.qr_code_base64;
+
+                if (pixCode) {
+                  if (veioDoCarrinho) {
+                    carrinho = [];
+                    atualizarCarrinhoUI();
+                  }
+                  resultado.innerHTML = `
+                    <h4 style="margin: 0 0 10px 0; color: #111;">Pix gerado!</h4>
+                    <p style="font-size: 13px; color: #555;">Escaneie o QR Code ou copie o código abaixo para pagar:</p>
+                    ${pixBase64 ? `<img src="data:image/png;base64,${pixBase64}" style="width: 220px; height: 220px; margin: 10px auto; display: block;">` : ""}
+                    <textarea id="pix-copia-cola" readonly style="width: 100%; height: 70px; font-size: 12px; padding: 8px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;">${pixCode}</textarea>
+                    <button onclick="copiarCodigoPix()" style="margin-top: 10px; width: 100%; padding: 12px; background: #2ecc71; color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;">
+                      Copiar código Pix
+                    </button>
+                  `;
+                  resultado.style.display = "block";
+                } else if (data.status === "processed" || payment?.status === "processed") {
+                  if (veioDoCarrinho) {
+                    carrinho = [];
+                    atualizarCarrinhoUI();
+                  }
+                  resultado.innerHTML = `
+                    <i class="fa-solid fa-circle-check" style="font-size: 48px; color: #2ecc71; margin-bottom: 10px;"></i>
+                    <h4 style="margin: 0 0 8px 0; color: #111;">Pagamento aprovado!</h4>
+                    <p style="font-size: 13px; color: #555;">Pedido: <strong>${data.external_reference || data.id}</strong></p>
+                    <button onclick="fecharCheckoutMP()" style="margin-top: 15px; padding: 10px 25px; background: #111; color: #fff; border: none; border-radius: 8px; cursor: pointer;">Fechar</button>
+                  `;
+                  resultado.style.display = "block";
+                } else {
+                  exibirErroMP(`Status do pagamento: ${payment?.status_detail || data.status || "não aprovado"}.`);
+                }
+              } catch (err) {
+                console.error("Erro na requisição:", err);
+                exibirErroMP("Erro de conexão com o servidor de pagamento.");
+                reject();
+              }
+            });
+          },
+          onError: (error) => {
+            console.error("Erro no Brick:", error);
+          }
+        }
+      });
+    };
+
+    function exibirErroMP(mensagem) {
+      const resultado = document.getElementById("mp-resultado");
+      resultado.innerHTML = `
+        <p style="color: #e74c3c; font-weight: 600; margin-bottom: 10px;">${mensagem}</p>
+      `;
+      resultado.style.display = "block";
+    }
+
+    window.copiarCodigoPix = function () {
+      const campo = document.getElementById("pix-copia-cola");
+      if (!campo) return;
+      navigator.clipboard.writeText(campo.value);
+      alert("Código Pix copiado!");
+    };
   </script>
 </body>
 

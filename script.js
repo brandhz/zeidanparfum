@@ -112,6 +112,11 @@ window.adicionarAoCarrinho = function (marca, produto, preco, botao) {
   carrinho.push({ marca, produto, preco });
   atualizarCarrinhoUI();
 
+  const modalCarrinho = document.getElementById('cart-modal');
+  if (modalCarrinho && modalCarrinho.style.display !== 'flex' && window.toggleCart) {
+    window.toggleCart();
+  }
+
   const cartIcon = document.querySelector('.cart-floating-btn i') || document.getElementById('cart-btn');
   if (cartIcon) {
     cartIcon.style.transition = "transform 0.2s, color 0.2s";
@@ -459,10 +464,10 @@ function renderCards(selectedBrand, searchTerm, category) {
       ${detalheHref ? `</a>` : ``}
 
       <div class="product-actions">
-        <button class="product-btn" onclick="window.adicionarAoCarrinho('${marcaSafe}', '${produtoSafe}', '${precoSafe}', this)">
-          Encomende <i class="fa-solid fa-cart-plus"></i>
-        </button>
-      </div>
+            <button class="product-btn" onclick="window.adicionarAoCarrinho('${marcaSafe}', '${produtoSafe}', '${precoSafe}', this)">
+              Comprar
+            </button>
+          </div>
     `;
 
     /* --- AQUI: Animação de Entrada --- */
@@ -548,10 +553,10 @@ function renderizarHistorico() {
           </a>
 
           <div class="product-actions">
-            <button class="product-btn" onclick="window.adicionarAoCarrinho('${marcaSafe}', '${produtoSafe}', '${precoSafe}', this)">
-              Encomende <i class="fa-solid fa-cart-plus"></i>
-            </button>
-          </div>
+        <button class="product-btn" onclick="window.adicionarAoCarrinho('${marcaSafe}', '${produtoSafe}', '${precoSafe}', this)">
+          Comprar
+        </button>
+         </div>
         `;
 
     /* --- AQUI: Animação de Entrada --- */

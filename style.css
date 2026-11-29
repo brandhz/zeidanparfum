@@ -625,12 +625,6 @@ a {
   transform: translateY(-2px);
 }
 
-/* ESCONDER O BOTÃO COMPRAR */
-#btnComprar,
-.btn-comprar,
-button[onclick*="Comprar"] {
-  display: none !important;
-}
 
 /* =========================================
    RESPONSIVIDADE (Celular)
@@ -697,26 +691,6 @@ button[onclick*="Comprar"] {
 .product-detail {
   margin-top: 10px !important;
   padding-top: 0 !important;
-}
-
-/* =========================================
-   SUMIR COM O BOTÃO "COMPRAR" 
-   ========================================= */
-
-.product-detail-actions button:nth-child(2),
-.product-detail-actions a:nth-child(2),
-.product-detail-actions> :nth-child(2) {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  width: 0 !important;
-  height: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-.product-detail-actions {
-  justify-content: flex-start !important;
 }
 
 /* =========================================
