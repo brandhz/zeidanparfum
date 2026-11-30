@@ -48,16 +48,53 @@
     </div>
 
     <nav id="mobileNavBar" class="z-nav-bar">
-      <div class="z-nav-inner">
-        <a href="index.html" class="nav-link">Início</a>
-        <button id="brandsToggle" class="nav-button" type="button">
-          Marcas <i class="fa-solid fa-chevron-down" style="font-size:10px; margin-left:4px;"></i>
-        </button>
-        <a href="guia.html" class="nav-link">Guia</a>
-        <a href="consultor.html" class="nav-link z-nav-quiz">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> Encontre seu Perfume
-        </a>
-        <a href="contato.html" class="nav-link">Contato</a>
+  <div class="z-nav-inner">
+    <button id="homeLink" class="nav-button" type="button">Início</button>
+
+    <button id="categoriesToggle" class="nav-button" type="button">
+      Categorias <i class="fa-solid fa-chevron-down" style="font-size:10px; margin-left:4px;"></i>
+    </button>
+    <div class="category-panel" id="categoryPanel">
+      <div class="category-panel-inner">
+        <a href="categoria.html?cat=ARABE">Perfumaria Árabe</a>
+        <a href="categoria.html?cat=DESIGNER">Perfumaria Designer</a>
+        <a href="categoria.html?cat=NICHO">Perfumaria de Nicho</a>
+        <a href="categoria.html?cat=BODYSPLASH">Body Splash</a>
+        <a href="categoria.html?cat=KITS">Kits de Perfume</a>
+        <a href="categoria.html?cat=TESTER">Tester</a>
+        <a href="categoria.html?cat=CREMES">Cremes</a>
+        <a href="categoria.html?cat=SKINCARE">Skincare</a>
+        <a href="categoria.html?cat=CAPILAR">Tratamento Capilar</a>
+      </div>
+    </div>
+
+    <button id="brandsToggle" class="nav-button" type="button">
+      Marcas <i class="fa-solid fa-chevron-down" style="font-size:10px; margin-left:4px;"></i>
+    </button>
+    <div class="brand-panel" id="brandPanel">
+      <div class="brand-panel-inner">
+        <div id="brandColumns" class="brand-columns"></div>
+      </div>
+    </div>
+
+    <a href="guia.html" class="nav-link">Guia</a>
+    <a href="consultor.html" class="nav-link z-nav-quiz"><i class="fa-solid fa-wand-magic-sparkles"></i> Encontre seu Perfume</a>
+    <a href="contato.html" class="nav-link">Contato</a>
+  </div>
+</nav>
+
+      <div class="category-panel" id="categoryPanel">
+       <div class="category-panel-inner">
+        <a href="categoria.html?cat=ARABE">Perfumaria Árabe</a>
+        <a href="categoria.html?cat=DESIGNER">Perfumaria Designer</a>
+        <a href="categoria.html?cat=NICHO">Perfumaria de Nicho</a>
+        <a href="categoria.html?cat=BODYSPLASH">Body Splash</a>
+        <a href="categoria.html?cat=KITS">Kits de Perfume</a>
+        <a href="categoria.html?cat=TESTER">Tester</a>
+        <a href="categoria.html?cat=CREMES">Cremes</a>
+        <a href="categoria.html?cat=SKINCARE">Skincare</a>
+        <a href="categoria.html?cat=CAPILAR">Tratamento Capilar</a>
+       </div>
       </div>
 
       <div class="brand-panel">
@@ -83,12 +120,16 @@
       <p id="catPageSubtitle" class="cat-hero-sub">Seleção especial Zeidan Parfum</p>
 
       <div class="cat-switcher">
-        <a href="categoria.html?cat=ARABE" class="cat-switch-btn" data-cat-link="ARABE">Perfumaria Árabe</a>
-        <a href="categoria.html?cat=DESIGNER" class="cat-switch-btn" data-cat-link="DESIGNER">Perfumaria Designer</a>
-        <a href="categoria.html?cat=NICHO" class="cat-switch-btn" data-cat-link="NICHO">Perfumaria de Nicho</a>
-        <button class="category-btn" data-cat="CREMES">Cremes</button>
-        <button class="category-btn" data-cat="SKINCARE">Skincare</button>
-      </div>
+  <a href="categoria.html?cat=ARABE" class="cat-switch-btn" data-cat-link="ARABE">Perfumaria Árabe</a>
+  <a href="categoria.html?cat=DESIGNER" class="cat-switch-btn" data-cat-link="DESIGNER">Perfumaria Designer</a>
+  <a href="categoria.html?cat=NICHO" class="cat-switch-btn" data-cat-link="NICHO">Perfumaria de Nicho</a>
+  <a href="categoria.html?cat=BODYSPLASH" class="cat-switch-btn" data-cat-link="BODYSPLASH">Body Splash</a>
+  <a href="categoria.html?cat=KITS" class="cat-switch-btn" data-cat-link="KITS">Kits de Perfume</a>
+  <a href="categoria.html?cat=TESTER" class="cat-switch-btn" data-cat-link="TESTER">Tester</a>
+  <a href="categoria.html?cat=CREMES" class="cat-switch-btn" data-cat-link="CREMES">Cremes</a>
+  <a href="categoria.html?cat=SKINCARE" class="cat-switch-btn" data-cat-link="SKINCARE">Skincare</a>
+  <a href="categoria.html?cat=CAPILAR" class="cat-switch-btn" data-cat-link="CAPILAR">Tratamento Capilar</a>
+</div>
     </div>
   </section>
 

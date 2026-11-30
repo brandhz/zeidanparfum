@@ -31,6 +31,18 @@ const CATEGORIAS_META = {
     titulo: "Perfumaria de Nicho",
     subtitulo: "Fragrâncias exclusivas com matérias-primas raras"
   },
+  BODYSPLASH: {
+    titulo: "Body Splash",
+    subtitulo: "Fragrâncias leves e refrescantes para o dia a dia"
+  },
+  KITS: {
+    titulo: "Kits de Perfume",
+    subtitulo: "Combinações completas perfeitas para presentear"
+  },
+  TESTER: {
+    titulo: "Perfumes Tester",
+    subtitulo: "Fragrâncias originais com o melhor custo-benefício"
+  },
   CREMES: {
     titulo: "Cremes",
     subtitulo: "Hidratação e cuidado corporal"
@@ -38,6 +50,10 @@ const CATEGORIAS_META = {
   SKINCARE: {
     titulo: "Skincare",
     subtitulo: "Cuidados diários para a pele"
+  },
+  CAPILAR: {
+    titulo: "Tratamento Capilar",
+    subtitulo: "Cuidado, brilho e nutrição para os cabelos"
   },
   OUTROS: {
     titulo: "Outros Destaques",
@@ -97,6 +113,10 @@ function classificarGrupoVitrine(p) {
   const catJSON = normalizeCat(p.Categoria || "").trim();
   const brand = normalizeCat(p.Marca || "").trim();
 
+  if (catJSON.includes("KIT")) return "KITS";
+  if (catJSON.includes("TESTER")) return "TESTER";
+  if (catJSON.includes("BODY") || catJSON.includes("SPLASH")) return "BODYSPLASH";
+  if (catJSON.includes("CAPILAR") || catJSON.includes("CABELO") || catJSON.includes("TRATAMENTO")) return "CAPILAR";
   if (catJSON.includes("CREME") || catJSON.includes("HIDRATANTE")) return "CREMES";
   if (catJSON.includes("SKINCARE")) return "SKINCARE";
   if (catJSON.includes("ARABE")) return "ARABE";
@@ -109,7 +129,6 @@ function classificarGrupoVitrine(p) {
 
   return "OUTROS";
 }
-
 /* =====================================================
    LÓGICA DO CARRINHO
    ===================================================== */
@@ -532,7 +551,8 @@ function criarDivisorCategoria(chave, titulo, subtitulo) {
   const el = document.createElement("div");
   el.className = "vitrine-divider";
 
-  const temPagina = ["ARABE", "DESIGNER", "NICHO", "CREMES", "SKINCARE"].includes(chave);  const botaoVerTodos = temPagina
+  const temPagina = ["ARABE", "DESIGNER", "NICHO", "BODYSPLASH", "KITS", "TESTER", "CREMES", "SKINCARE", "CAPILAR"].includes(chave);
+  const botaoVerTodos = temPagina
     ? `<a href="categoria.html?cat=${chave}" class="vitrine-divider-link">Ver todos <i class="fa-solid fa-arrow-right"></i></a>`
     : "";
 
@@ -577,7 +597,7 @@ function criarBannerEncomenda() {
     </div>
     <div class="vitrine-banner-actions">
       <a href="https://wa.me/5531991668430?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20um%20perfume." target="_blank" rel="noopener noreferrer" class="vitrine-btn-zap">
-        <i class="fa-brands fa-whatsapp"></i> Encomendar no Zap
+        <i class="fa-brands fa-whatsapp"></i> Encomendar no WhatsApp
       </a>
       <a href="guia.html" class="vitrine-btn-outline">Guia Olfativo</a>
     </div>
@@ -673,7 +693,7 @@ function renderCards(selectedBrand, searchTerm, category) {
 
     let matchCategory = false;
     if (catFilter === "TODAS") matchCategory = true;
-    else if (["ARABE", "DESIGNER", "NICHO", "CREMES", "SKINCARE"].includes(catFilter)) matchCategory = grupo === catFilter;
+    else if (["ARABE", "DESIGNER", "NICHO", "BODYSPLASH", "KITS", "TESTER", "CREMES", "SKINCARE", "CAPILAR"].includes(catFilter)) matchCategory = grupo === catFilter;
     else matchCategory = genClass === catFilter;
 
     return matchBrand && matchText && matchCategory;
@@ -687,7 +707,7 @@ function renderCards(selectedBrand, searchTerm, category) {
     return;
   }
 
-  const ordemChaves = ["ARABE", "DESIGNER", "NICHO", "CREMES", "SKINCARE", "OUTROS"];
+  const ordemChaves = ["ARABE", "DESIGNER", "NICHO", "BODYSPLASH", "KITS", "TESTER", "CREMES", "SKINCARE", "CAPILAR", "OUTROS"];
   const gruposAtivos = ordemChaves
     .map(chave => {
       const todosDoGrupo = ordenados.filter(p => classificarGrupoVitrine(p) === chave);
@@ -964,16 +984,46 @@ function populateBrandColumns() {
   }
 }
 
+const categoryPanel = document.getElementById("categoryPanel");
+const categoriesToggle = document.getElementById("categoriesToggle");
+
+function openBrandPanel() {
+  closeCategoryPanel();
+  if (brandPanel) brandPanel.classList.add("open");
+}
+function closeBrandPanel() {
+  if (brandPanel) brandPanel.classList.remove("open");
+}
+
+function openCategoryPanel() {
+  closeBrandPanel();
+  if (categoryPanel) categoryPanel.classList.add("open");
+}
+function closeCategoryPanel() {
+  if (categoryPanel) categoryPanel.classList.remove("open");
+}
+
 if (brandsToggle && brandPanel) {
   brandsToggle.addEventListener("click", () => {
-    if (brandPanel.classList.contains("open")) closeBrandPanel(); else openBrandPanel();
+    if (brandPanel.classList.contains("open")) closeBrandPanel();
+    else openBrandPanel();
   });
 }
-function openBrandPanel() { if (brandPanel) brandPanel.classList.add("open"); }
-function closeBrandPanel() { if (brandPanel) brandPanel.classList.remove("open"); }
+
+if (categoriesToggle && categoryPanel) {
+  categoriesToggle.addEventListener("click", () => {
+    if (categoryPanel.classList.contains("open")) closeCategoryPanel();
+    else openCategoryPanel();
+  });
+}
+
 document.addEventListener("click", (e) => {
-  if (!brandPanel || !brandsToggle) return;
-  if (!brandPanel.contains(e.target) && !brandsToggle.contains(e.target)) closeBrandPanel();
+  if (brandPanel && brandsToggle && !brandPanel.contains(e.target) && !brandsToggle.contains(e.target)) {
+    closeBrandPanel();
+  }
+  if (categoryPanel && categoriesToggle && !categoryPanel.contains(e.target) && !categoriesToggle.contains(e.target)) {
+    closeCategoryPanel();
+  }
 });
 
 if (homeLink && perfumeGrid) {
@@ -996,10 +1046,10 @@ if (categoryButtons.length && perfumeGrid) {
       const catNorm = normalizeCat(btn.dataset.cat).trim();
 
       // Árabe, Designer e Nicho abrem a página dedicada com filtros
-      if (["ARABE", "DESIGNER", "NICHO", "CREMES", "SKINCARE"].includes(catNorm)) {
-       window.location.href = `categoria.html?cat=${catNorm}`;
-      return;
-    }
+      if (["ARABE", "DESIGNER", "NICHO", "BODYSPLASH", "KITS", "TESTER", "CREMES", "SKINCARE", "CAPILAR"].includes(catNorm)) {
+  window.location.href = `categoria.html?cat=${catNorm}`;
+  return;
+}
 
       categoryButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");

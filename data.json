@@ -5898,8 +5898,8 @@
         "Descricao": "Bidaya Maktub La Vie é um ambarado‑cítrico compartilhável com pegada frutada, fresca e levemente gourmand, perfeito para dias quentes e uso casual elegante. Abre com cassia, grapefruit, limão e frutas tropicais, trazendo um cítrico vibrante bem suculento com cara de manga/fruit mix madura e energética. No coração, gengibre, noz‑moscada, íris e acordes gourmand dão um toque picante, aromático e levemente cremoso, mantendo a fragrância moderna e confortável. A base de âmbar e cedro entrega um fundo amadeirado quente, suave e polido, com boa versatilidade e performance honesta para um perfume mais fresco. Ele segue a linha olfativa de SHL God of Fire, trazendo as mesmas nuances cítrico‑frutadas com gengibre, porém em uma leitura mais versátil, leve e fácil de usar no dia a dia. Disponível na Zeidan Parfum.",
         "Acordes": "Cítrico, fresco especiado, fresco, frutado, aromático",
         "Sugestoes": [
-            "LUCAS SHL GOD OF FIRE EDP 50 ML",
-            "",
+            "GOD OF FIRE EDP 50 ML",
+            "FRENCH AVENUE VULCAN FEU 100 ML",
             ""
         ],
         "Familia": "Oriental Especiado Compartilhável",
@@ -6922,8 +6922,8 @@
         "Descricao": "Vulcan Feu, da French Avenue, é uma fragrância unissex frutal-oriental que combina frescor brilhante com warmth sensual e fumado. Abre com mango suculento, gengibre vibrante, limão zesty e ruibarbo, evoluindo para um coração floral de jasmim, pimenta rosa, violeta e praline. A base quente reúne tonka bean cremosa, cedarwood, ambergris envolvente e musgo vegetal, deixando um rastro oriental intenso e marcante. É versátil para dia e noite, ideal para quem busca uma fragrância ousada e sofisticada. Disponível na Zeidan Parfum.",
         "Acordes": "Tropical, frutado, doce, cítrico, fresco",
         "Sugestoes": [
-            "LUCAS SHL GOD OF FIRE EDP 50 ML",
-            "FRENCH AVENUE LIQUID BRUN EDP M 100 ML",
+            "GOD OF FIRE EDP 50 ML",
+            "BIDAYA MAKTUB LA VIE EDP 100 ML",
             "XERJOFF ERBA GOLD EDP 100 ML"
         ],
         "Familia": "Floral Compartilhável",
@@ -23035,10 +23035,10 @@
     {
         "Marca": "STÉPHANE HUMBERT LUCAS",
         "ID": "10948",
-        "Produto": "LUCAS SHL GOD OF FIRE EDP 50 ML",
+        "Produto": "GOD OF FIRE EDP 50 ML",
         "Categoria": "Nicho",
         "Custo_Padrao": "R$ 1.900,00",
-        "Preco_Venda": "R$ 2.499,90",
+        "Preco_Venda": "R$ 2.799,90",
         "Imagem": "https://www.perfumestudiomnl.com/cdn/shop/files/A7157F14-9C45-49F7-B7D7-B68DC300CC91.jpg?v=1737112658",
         "Descricao": "God of Fire, da Stéphane Humbert Lucas 777, é uma fragrância unissex frutal-oriental que combina frescor exótico com warmth sensual intenso. Abre com mango suculento, gengibre, bagas vermelhas e limão em um burst tropical vibrante, evoluindo para um coração de cumarina doce, jasmim intoxicante e cedro amadeirado. A base é onde reside o fogo verdadeiro: âmbar dourado quente, oud exótico, nagarmota terrosa e almíscar criam uma experiência envolvente e sensual. Ideal para quem busca uma fragrância ousada e única que não teme se destacar. Disponível na Zeidan Parfum.",
         "Acordes": "Frutado, tropical, doce, cítrico, fresco",
@@ -23056,7 +23056,7 @@
         "Intensidade": "cerca de 7 horas de longevidade com rastro forte",
         "Gênero": "",
         "_index": 663,
-        "Destaque": false,
+        "Destaque": true,
         "Imagem2": "",
         "Imagem3": "",
         "Imagem4": "",
@@ -23067,7 +23067,7 @@
     {
         "Marca": "MAISON FRANCIS KURKDJIAN",
         "ID": "1328",
-        "Produto": "MAISON F. BACCARAT ROUGE 540 EDP 70 ML",
+        "Produto": "BACCARAT ROUGE 540 EDP 70 ML",
         "Categoria": "Nicho",
         "Custo_Padrao": "R$ 2.300,00",
         "Preco_Venda": "R$ 2.899,90",
@@ -23099,7 +23099,7 @@
     {
         "Marca": "MAISON FRANCIS KURKDJIAN",
         "ID": "1329",
-        "Produto": "MAISON F. BACCARAT ROUGE 540 EXTRAIT 50 ML",
+        "Produto": "BACCARAT ROUGE 540 EXTRAIT 50 ML",
         "Categoria": "Nicho",
         "Custo_Padrao": "R$ 3.450,00",
         "Preco_Venda": "R$ 3.999,90",
@@ -23742,7 +23742,7 @@
         "Produto": "SOSPIRO VIBRATO 100 ML",
         "Categoria": "Nicho",
         "Custo_Padrao": "R$ 1.700,00",
-        "Preco_Venda": "R$ 2.299,90",
+        "Preco_Venda": "R$ 1.699,90",
         "Imagem": "https://acdn-us.mitiendanube.com/stores/003/804/568/products/sospiro-vibrato-2-7ead63f092ddcdb47517456033029147-1024-1024.webp",
         "Descricao": "Vibrato, da Sospiro, é uma fragrância unissex que combina frescor cítrico brilhante com warmth floral sofisticado. Abre com bergamota, toranja e gengibre vibrante, evoluindo para um coração de magnólia e jasmim delicados, finalizando com uma base amadeirada de cedro, âmbar, almíscar e patchouli que entrega profundidade e complexidade. Versátil com excelente longevidade, funciona bem em climas quentes e ocasiões diurnas sofisticadas. Disponível na Zeidan Parfum.",
         "Acordes": "Cítrico, fresco especiado, atalcado, amadeirado, verde",
@@ -23760,7 +23760,7 @@
         "Intensidade": "",
         "Gênero": "Unissex",
         "_index": 685,
-        "Destaque": false,
+        "Destaque": true,
         "Imagem2": "",
         "Imagem3": "",
         "Imagem4": "",
@@ -23870,7 +23870,7 @@
         "Produto": "XERJOFF ERBA PURA EDP 100 ML",
         "Categoria": "Nicho",
         "Custo_Padrao": "R$ 1.400,00",
-        "Preco_Venda": "R$ 1.949,90",
+        "Preco_Venda": "R$ 1.549,90",
         "Imagem": "https://acdn-us.mitiendanube.com/stores/003/804/568/products/erba-pura-edp-2-08d1e9494aff6c1ca217401778110653-1024-1024.webp",
         "Descricao": "Erba Pura, da Xerjoff, é uma fragrância âmbar-frutal unissex luxuosa que captura a energia vibrante e o charme do Mediterrâneo ao pôr do sol. Abre com laranja siciliana suculenta, limão siciliano e bergamota da Calábria em um burst cítrico radiante e fresco, evoluindo para um coração de frutas mediterrâneas tropicais (incluindo notas de pera, groselha preta e frutas tropicais) que trazem doçura alegre e exuberante. A base cremosa e sensual combina almíscar branco fluffy, baunilha de Madagascar rica e âmbar quente, criando um rastro envolvente, sonhador e profundamente viciante. Versátil e contemporâneo, é ideal para quem busca uma fragrância luxuosa, alegre e sofisticada que equilibra frescor frutal com warmth sensual. Disponível na Zeidan Parfum.",
         "Acordes": "Cítrico, frutado, doce, almíscarado, atalcado",
@@ -23952,6 +23952,17 @@
         "Imagem2": "imagensdeperfume/exosome2000.webp",
         "Imagem3": "imagensdeperfume/exosome20001.webp",
         "Imagem4": "imagensdeperfume/exosome20004.webp",
+        "Descricao": "O Medicube One Day Exosome Shot Pore Ampoule 2000 é a versão da linha, focada em minimizar poros, controlar a oleosidade e alisar a textura da pele. Sua fórmula combina microagulhas (espículas) e 2.000 ppm de Lacto Exosome para acelerar a renovação celular, junto com AHA, BHA e PHA (esfoliação suave), Niacinamida e Pantenol para acalmar e fortalecer a barreira cutânea. Ele deve ser aplicado à noite na pele limpa e seca antes do hidratante, causando uma leve sensação de formigamento normal e sendo ideal para iniciantes nessa tecnologia."
+    },
+    {
+        "id_slug": "bodysplash-victoria-secret-bare-vanilla",
+        "Produto": "Body Splash Victoria Secret Bare Vanilla 250 ml",
+        "Marca": "Victoria Secret",
+        "Categoria": "Bodysplash",
+        "Gênero": "Unissex",
+        "Preco_Venda": "R$ 189,90",
+        "Imagem": "imagensdeperfume/bsbarevanilla.webp",
+        "Imagem2": "imagensdeperfume/bsbarevanilla1.webp",
         "Descricao": "O Medicube One Day Exosome Shot Pore Ampoule 2000 é a versão da linha, focada em minimizar poros, controlar a oleosidade e alisar a textura da pele. Sua fórmula combina microagulhas (espículas) e 2.000 ppm de Lacto Exosome para acelerar a renovação celular, junto com AHA, BHA e PHA (esfoliação suave), Niacinamida e Pantenol para acalmar e fortalecer a barreira cutânea. Ele deve ser aplicado à noite na pele limpa e seca antes do hidratante, causando uma leve sensação de formigamento normal e sendo ideal para iniciantes nessa tecnologia."
     }
 ]
