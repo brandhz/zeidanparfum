@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Minha Conta | Zeidan Parfum</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="shortcut icon" href="logopequena.png" type="image/x-icon">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --navy-main: #041739;
+      --navy-nav: #09214d;
+      --navy-bar: #122d5e;
+      --navy-hover: #0d2b63;
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
+      --pix-green: #2e8b22;
+      --border-light: #e5e7eb;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* CABEÇALHO */
+    .z-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      box-shadow: 0 2px 12px rgba(4, 23, 57, 0.14);
+    }
+
+    .z-header-top {
+      background-color: var(--navy-main);
+      padding: 14px 20px;
+    }
+
+    .z-header-top-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .z-mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .z-logo-link { display: flex; align-items: center; }
+    .z-logo-img { height: 44px; width: auto; display: block; object-fit: contain; }
+
+    .z-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .z-icon-btn {
+      position: relative;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 21px;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s;
+    }
+
+    .z-icon-btn:hover { opacity: 0.8; }
+
+    .z-nav-bar {
+      background-color: var(--navy-nav);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .z-nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      min-height: 44px;
+    }
+
+    .z-nav-inner .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 12px 4px;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .z-nav-inner .nav-link:hover { color: #ffffff; }
+    .z-nav-quiz { color: #e5c478 !important; font-weight: 700 !important; }
+
+    .z-promo-bar {
+      background-color: var(--navy-bar);
+      color: #ffffff;
+      text-align: center;
+      font-size: 12px;
+      padding: 8px 16px;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a:hover { color: var(--navy-main); }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111827;
+      margin: 0 0 28px 0;
+    }
+
+    /* TELA DE LOGIN / CADASTRO */
+    .auth-wrapper {
+      max-width: 440px;
+      margin: 20px auto 40px;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 28px rgba(4, 23, 57, 0.06);
+      background: #ffffff;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f3f4f6;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .auth-tab.active {
+      background: #ffffff;
+      color: var(--navy-main);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #111827;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus { border-color: var(--navy-main); }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 44px;
+      background: var(--navy-main);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--navy-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover { border-color: var(--navy-main); color: var(--navy-main); }
+
+    .auth-forgot {
+      display: block;
+      margin: 12px auto 0;
+      background: none;
+      border: none;
+      color: var(--navy-main);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .msg-box {
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: none;
+      line-height: 1.4;
+    }
+
+    .msg-box.err { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .msg-box.ok { display: block; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+    /* PAINEL MINHA CONTA (LAYOUT REFERÊNCIA) */
+    .account-grid {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .account-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .info-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .info-block-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111827;
+      margin: 0;
+    }
+
+    .link-action {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 13px;
+      color: #374151;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .link-action:hover { color: var(--navy-main); }
+
+    .info-lines {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #374151;
+    }
+
+    .info-lines strong { color: #111827; }
+
+    /* PEDIDOS (CARDS EXPANSÍVEIS EM 2 COLUNAS) */
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .order-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+
+    .order-card:hover { box-shadow: 0 4px 16px rgba(4, 23, 57, 0.08); }
+
+    .order-card-header {
+      width: 100%;
+      background: #ffffff;
+      border: none;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .order-number {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #111827;
+      text-decoration: underline;
+    }
+
+    .order-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .order-chevron {
+      font-size: 13px;
+      color: #374151;
+      transition: transform 0.2s;
+    }
+
+    .order-card.open .order-chevron { transform: rotate(180deg); }
+
+    .order-card-body {
+      display: none;
+      padding: 0 18px 16px;
+      border-top: 1px solid #f3f4f6;
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .order-card.open .order-card-body { display: block; }
+
+    .order-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: var(--navy-main);
+    }
+
+    .status-badge.pago { background: #dcfce7; color: #166534; }
+    .status-badge.enviado { background: #dbeafe; color: #1e40af; }
+    .status-badge.cancelado { background: #fee2e2; color: #991b1b; }
+
+    .order-tracking {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .order-items-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .order-items-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .order-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 14px;
+      color: #111827;
+      padding-top: 4px;
+    }
+
+    .empty-state {
+      border: 1px dashed #d1d5db;
+      border-radius: 12px;
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* FAVORITOS NA CONTA */
+    .account-favs-section {
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .account-favs-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 16px 0;
+    }
+
+    .favs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .fav-card {
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .fav-card-remove {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      color: #e11d48;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .fav-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .fav-card-brand {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .fav-card-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #111827;
+      margin: 4px 0 6px;
+      line-height: 1.3;
+    }
+
+    .fav-card-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy-main);
+      margin-top: auto;
+    }
+
+    /* MODAIS DE EDIÇÃO */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 9500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 { margin: 0; font-size: 17px; color: #111827; }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #374151;
+    }
+
+    .address-list-item {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .address-list-item.principal {
+      border-color: var(--navy-main);
+      background: #f8fafc;
+    }
+
+    .address-item-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* RODAPÉ */
+    .site-footer {
+      background-color: var(--navy-main);
+      color: #ffffff;
+      padding: 36px 20px 26px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-copy {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 11.5px;
+      margin: 0;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      .z-header-top { padding: 12px 14px; }
+      .z-header-top-inner {
+        display: grid;
+        grid-template-columns: 76px 1fr 76px;
+        gap: 8px;
+      }
+      .z-mobile-menu-btn { display: flex; align-items: center; }
+      .z-logo-link { justify-content: center; }
+      .z-logo-img { height: 34px; }
+      .z-header-actions { justify-content: flex-end; gap: 6px; }
+      .z-nav-bar { display: none; }
+      .z-nav-bar.mobile-open { display: block; }
+      .z-nav-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 14px;
+      }
+      .z-nav-inner .nav-link {
+        padding: 12px 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .account-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .orders-grid {
+        grid-template-columns: 1fr;
+      }
+      .page-title { font-size: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- CABEÇALHO -->
+  <header class="z-header">
+    <div class="z-header-top">
+      <div class="z-header-top-inner">
+        <button class="z-mobile-menu-btn" type="button" onclick="toggleMobileNav()" aria-label="Abrir menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="index.html" class="z-logo-link">
+          <img src="logo1.png" alt="ZEIDAN PARFUM" class="z-logo-img" />
+        </a>
+
+        <div class="z-header-actions">
+          <a href="index.html" class="z-icon-btn" aria-label="Ir para a vitrine" title="Voltar para a loja">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobileNavBar" class="z-nav-bar">
+      <div class="z-nav-inner">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="categoria.html?cat=ARABE" class="nav-link">Perfumaria Árabe</a>
+        <a href="categoria.html?cat=DESIGNER" class="nav-link">Designer</a>
+        <a href="categoria.html?cat=NICHO" class="nav-link">Nicho</a>
+        <a href="guia.html" class="nav-link">Guia</a>
+        <a href="consultor.html" class="nav-link z-nav-quiz"><i class="fa-solid fa-wand-magic-sparkles"></i> Encontre seu Perfume</a>
+        <a href="contato.html" class="nav-link">Contato</a>
+      </div>
+    </nav>
+
+    <div class="z-promo-bar">
+      <strong>PARCELE EM ATÉ 3X SEM JUROS</strong> no cartão • <strong>5% DE DESCONTO NO PIX</strong> • Envio para todo o Brasil
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="index.html">Início</a>
+      <span>›</span>
+      <span>Minha Conta</span>
+    </div>
+
+    <h1 class="page-title">Minha conta</h1>
+
+    <!-- CARREGANDO -->
+    <div id="view-loading" style="padding: 40px 0; text-align: center; color: #6b7280;">
+      Carregando sua conta...
+    </div>
+
+    <!-- TELA DESLOGADO (LOGIN / CADASTRO) -->
+    <section id="view-auth" class="auth-wrapper" style="display: none;">
+      <div class="auth-tabs">
+        <button id="tab-login" type="button" class="auth-tab active" onclick="trocarAbaAuth('login')">Entrar</button>
+        <button id="tab-cadastro" type="button" class="auth-tab" onclick="trocarAbaAuth('cadastro')">Criar conta</button>
+      </div>
+
+      <div id="auth-msg" class="msg-box"></div>
+
+      <!-- FORM LOGIN -->
+      <form id="form-login" onsubmit="fazerLogin(event)">
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" required placeholder="seuemail@exemplo.com">
+        </div>
+        <div class="form-group">
+          <label for="login-senha">Senha</label>
+          <input id="login-senha" type="password" required placeholder="Sua senha">
+        </div>
+        <button id="btn-login" type="submit" class="btn-primary">Entrar</button>
+        <button type="button" class="auth-forgot" onclick="recuperarSenha()">Esqueci minha senha</button>
+      </form>
+
+      <!-- FORM CADASTRO -->
+      <form id="form-cadastro" style="display: none;" onsubmit="fazerCadastro(event)">
+        <div class="form-group">
+          <label for="cad-nome">Nome completo</label>
+          <input id="cad-nome" type="text" required placeholder="Seu nome completo">
+        </div>
+        <div class="form-group">
+          <label for="cad-email">E-mail</label>
+          <input id="cad-email" type="email" required placeholder="seuemail@exemplo.com">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cad-cpf">CPF</label>
+            <input id="cad-cpf" type="text" placeholder="000.000.000-00" maxlength="14">
+          </div>
+          <div class="form-group">
+            <label for="cad-tel">WhatsApp / Telefone</label>
+            <input id="cad-tel" type="text" placeholder="(31) 99999-9999" maxlength="16">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cad-senha">Senha (mínimo 6 caracteres)</label>
+          <input id="cad-senha" type="password" required minlength="6" placeholder="Crie uma senha">
+        </div>
+        <button id="btn-cadastro" type="submit" class="btn-primary">Criar minha conta</button>
+      </form>
+    </section>
+
+    <!-- TELA LOGADO (MINHA CONTA) -->
+    <section id="view-dashboard" style="display: none;">
+      <div class="account-grid">
+        <!-- COLUNA ESQUERDA: DADOS PESSOAIS + ENDEREÇOS -->
+        <aside class="account-sidebar">
+          <div>
+            <div class="info-block-header">
+              <h2>Dados Pessoais</h2>
+              <button type="button" class="link-action" onclick="abrirModalPerfil()">Editar</button>
+            </div>
+            <div id="box-dados-pessoais" class="info-lines"></div>
+          </div>
+
+          <div>
+            <div class="info-block-header">
+              <h2>Meus Endereços</h2>
+              <button type="button" class="link-action" onclick="abrirModalEndereco()">Editar</button>
+            </div>
+            <div id="box-endereco-principal" class="info-lines"></div>
+            <button type="button" class="link-action" style="margin-top: 8px;" onclick="abrirModalOutrosEnderecos()">Outros endereços</button>
+          </div>
+        </aside>
+
+        <!-- COLUNA DIREITA: PEDIDOS -->
+        <div>
+          <div id="lista-pedidos" class="orders-grid"></div>
+        </div>
+      </div>
+
+      <!-- FAVORITOS DA CONTA -->
+      <div class="account-favs-section">
+        <h2>Meus Favoritos</h2>
+        <div id="lista-favoritos-conta" class="favs-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL EDITAR DADOS PESSOAIS -->
+  <div id="modal-perfil" class="modal-overlay" onclick="if(event.target === this) fecharModal('modal-perfil')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Editar Dados Pessoais</h3>
+        <button type="button" class="modal-close" onclick="fecharModal('modal-perfil')">✕</button>
+      </div>
+      <div id="perfil-msg" class="msg-box"></div>
+      <form onsubmit="salvarPerfil(event)">
+        <div class="form-group">
+          <label for="edit-nome">Nome completo</label>
+          <input id="edit-nome" type="text" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-cpf">CPF</label>
+          <input id="edit-cpf" type="text" placeholder="000.000.000-00" maxlength="14">
+        </div>
+        <div class="form-group">
+          <label for="edit-tel">Telefone / WhatsApp</label>
+          <input id="edit-tel" type="text" placeholder="(31) 99999-9999" maxlength="16">
+        </div>
+        <button id="btn-salvar-perfil" type="submit" class="btn-primary">Salvar alterações</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ADICIONAR / EDITAR ENDEREÇO -->
+  <div id="modal-endereco" class="modal-overlay" onclick="if(event.target === this) fecharModal('modal-endereco')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="titulo-modal-endereco">Endereço de Entrega</h3>
+        <button type="button" class="modal-close" onclick="fecharModal('modal-endereco')">✕</button>
+      </div>
+      <div id="endereco-msg" class="msg-box"></div>
+      <form onsubmit="salvarEndereco(event)">
+        <input id="end-id" type="hidden">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="end-cep">CEP</label>
+            <input id="end-cep" type="text" required placeholder="00000-000" maxlength="9" onblur="buscarViaCep()">
+          </div>
+          <div class="form-group">
+            <label for="end-numero">Número</label>
+            <input id="end-numero" type="text" required placeholder="Ex: 123">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="end-rua">Rua / Avenida</label>
+          <input id="end-rua" type="text" required placeholder="Nome da rua">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="end-comp">Complemento</label>
+            <input id="end-comp" type="text" placeholder="Apto, bloco...">
+          </div>
+          <div class="form-group">
+            <label for="end-bairro">Bairro</label>
+            <input id="end-bairro" type="text" required placeholder="Bairro">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="end-cidade">Cidade</label>
+            <input id="end-cidade" type="text" required placeholder="Cidade">
+          </div>
+          <div class="form-group">
+            <label for="end-estado">Estado (UF)</label>
+            <input id="end-estado" type="text" required maxlength="2" placeholder="MG" style="text-transform: uppercase;">
+          </div>
+        </div>
+        <button id="btn-salvar-endereco" type="submit" class="btn-primary">Salvar endereço</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL OUTROS ENDEREÇOS -->
+  <div id="modal-lista-enderecos" class="modal-overlay" onclick="if(event.target === this) fecharModal('modal-lista-enderecos')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Meus Endereços</h3>
+        <button type="button" class="modal-close" onclick="fecharModal('modal-lista-enderecos')">✕</button>
+      </div>
+      <div id="lista-todos-enderecos"></div>
+      <button type="button" class="btn-primary" style="margin-top: 10px;" onclick="fecharModal('modal-lista-enderecos'); abrirModalEndereco(null, true);">
+        + Adicionar novo endereço
+      </button>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <p class="footer-copy">Copyright ZEIDAN PARFUM - 2026. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+
+  <script>
+    let enderecosCache = [];
+    let catalogoCache = null;
+
+    function toggleMobileNav() {
+      const nav = document.getElementById("mobileNavBar");
+      if (nav) nav.classList.toggle("mobile-open");
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function mostrarMsg(id, texto, tipo) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!texto) {
+        el.className = "msg-box";
+        el.textContent = "";
+        return;
+      }
+      el.className = `msg-box ${tipo}`;
+      el.textContent = texto;
+    }
+
+    function trocarAbaAuth(aba) {
+      mostrarMsg("auth-msg", "");
+      const isLogin = aba === "login";
+      document.getElementById("tab-login").classList.toggle("active", isLogin);
+      document.getElementById("tab-cadastro").classList.toggle("active", !isLogin);
+      document.getElementById("form-login").style.display = isLogin ? "block" : "none";
+      document.getElementById("form-cadastro").style.display = isLogin ? "none" : "block";
+    }
+
+    function abrirModal(id) {
+      document.getElementById(id)?.classList.add("open");
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id)?.classList.remove("open");
+    }
+
+    async function fazerLogin(e) {
+      e.preventDefault();
+      mostrarMsg("auth-msg", "");
+      const btn = document.getElementById("btn-login");
+      btn.disabled = true;
+      btn.textContent = "Entrando...";
+
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-senha").value;
+
+      const { error } = await window.zeidanSupabase.auth.signInWithPassword({ email, password });
+
+      btn.disabled = false;
+      btn.textContent = "Entrar";
+
+      if (error) {
+        mostrarMsg("auth-msg", "E-mail ou senha incorretos.", "err");
+        return;
+      }
+
+      if (redirecionarAposAuth()) return;
+      await carregarPainelConta();
+    }
+
+    async function fazerCadastro(e) {
+      e.preventDefault();
+      mostrarMsg("auth-msg", "");
+      const btn = document.getElementById("btn-cadastro");
+      btn.disabled = true;
+      btn.textContent = "Criando conta...";
+
+      const nome = document.getElementById("cad-nome").value.trim();
+      const email = document.getElementById("cad-email").value.trim();
+      const cpf = document.getElementById("cad-cpf").value.trim();
+      const telefone = document.getElementById("cad-tel").value.trim();
+      const password = document.getElementById("cad-senha").value;
+
+      const { data, error } = await window.zeidanSupabase.auth.signUp({
+        email,
+        password,
+        options: { data: { nome, cpf, telefone } }
+      });
+
+      btn.disabled = false;
+      btn.textContent = "Criar minha conta";
+
+      if (error) {
+        mostrarMsg("auth-msg", error.message || "Não foi possível criar a conta.", "err");
+        return;
+      }
+
+      if (data.session && data.user) {
+        await window.zeidanSupabase.from("perfis").upsert({
+          id: data.user.id,
+          nome,
+          email,
+          cpf,
+          telefone
+        });
+        if (redirecionarAposAuth()) return;
+        await carregarPainelConta();
+      } else {
+        mostrarMsg("auth-msg", "Conta criada! Verifique seu e-mail para confirmar o cadastro e depois faça login.", "ok");
+        trocarAbaAuth("login");
+      }
+    }
+
+    async function recuperarSenha() {
+      const email = document.getElementById("login-email").value.trim();
+      if (!email) {
+        mostrarMsg("auth-msg", "Digite seu e-mail acima e clique novamente em 'Esqueci minha senha'.", "err");
+        return;
+      }
+      const { error } = await window.zeidanSupabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/conta.html`
+      });
+      if (error) {
+        mostrarMsg("auth-msg", "Não foi possível enviar o link de recuperação.", "err");
+      } else {
+        mostrarMsg("auth-msg", "Link de recuperação enviado para o seu e-mail.", "ok");
+      }
+    }
+
+    async function carregarPainelConta() {
+      document.getElementById("view-loading").style.display = "none";
+      const { data } = await window.zeidanSupabase.auth.getSession();
+      const user = data?.session?.user || null;
+
+      if (!user) {
+        document.getElementById("view-auth").style.display = "block";
+        document.getElementById("view-dashboard").style.display = "none";
+        return;
+      }
+
+      if (new URLSearchParams(window.location.search).get("redirect")) {
+        mostrarMsg("auth-msg", "Entre ou crie sua conta para continuar com o pagamento.", "ok");
+     }
+
+      window.zeidanUser = user;
+      document.getElementById("view-auth").style.display = "none";
+      document.getElementById("view-dashboard").style.display = "block";
+
+      await Promise.all([
+        carregarDadosPessoais(),
+        carregarEnderecos(),
+        carregarPedidos(),
+        carregarFavoritosConta()
+      ]);
+    }
+
+    async function carregarDadosPessoais() {
+      const { data: perfil } = await window.zeidanSupabase
+        .from("perfis")
+        .select("*")
+        .eq("id", window.zeidanUser.id)
+        .maybeSingle();
+
+      window.zeidanPerfil = perfil || {
+        nome: window.zeidanUser.user_metadata?.nome || "",
+        email: window.zeidanUser.email,
+        cpf: "",
+        telefone: ""
+      };
+
+      const p = window.zeidanPerfil;
+      document.getElementById("box-dados-pessoais").innerHTML = `
+        <div><strong>${esc(p.nome || "Nome não informado")}</strong></div>
+        <div>${esc(p.email || window.zeidanUser.email)}</div>
+        <div><strong>CPF:</strong> ${esc(p.cpf || "Não informado")}</div>
+        <div><strong>Telefone:</strong> ${esc(p.telefone || "Não informado")}</div>
+      `;
+    }
+
+    function abrirModalPerfil() {
+      const p = window.zeidanPerfil || {};
+      document.getElementById("edit-nome").value = p.nome || "";
+      document.getElementById("edit-cpf").value = p.cpf || "";
+      document.getElementById("edit-tel").value = p.telefone || "";
+      mostrarMsg("perfil-msg", "");
+      abrirModal("modal-perfil");
+    }
+
+    async function salvarPerfil(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btn-salvar-perfil");
+      btn.disabled = true;
+      btn.textContent = "Salvando...";
+
+      const payload = {
+        id: window.zeidanUser.id,
+        nome: document.getElementById("edit-nome").value.trim(),
+        email: window.zeidanUser.email,
+        cpf: document.getElementById("edit-cpf").value.trim(),
+        telefone: document.getElementById("edit-tel").value.trim()
+      };
+
+      const { error } = await window.zeidanSupabase.from("perfis").upsert(payload);
+      btn.disabled = false;
+      btn.textContent = "Salvar alterações";
+
+      if (error) {
+        mostrarMsg("perfil-msg", "Erro ao salvar dados.", "err");
+        return;
+      }
+
+      await carregarDadosPessoais();
+      fecharModal("modal-perfil");
+    }
+
+    function redirecionarAposAuth() {
+      const destino = new URLSearchParams(window.location.search).get("redirect");
+      if (destino && destino.startsWith(window.location.origin)) {
+        window.location.href = destino;
+        return true;
+      }
+      return false;
+    }
+
+    async function carregarEnderecos() {
+      const { data } = await window.zeidanSupabase
+        .from("enderecos")
+        .select("*")
+        .eq("user_id", window.zeidanUser.id)
+        .order("principal", { ascending: false })
+        .order("created_at", { ascending: false });
+
+      enderecosCache = data || [];
+      const box = document.getElementById("box-endereco-principal");
+
+      if (enderecosCache.length === 0) {
+        box.innerHTML = `<div style="color:#6b7280;">Nenhum endereço cadastrado.</div>`;
+        return;
+      }
+
+      const end = enderecosCache[0];
+      box.innerHTML = `
+        <div>${esc(end.rua)}, ${esc(end.numero)}${end.complemento ? ` - ${esc(end.complemento)}` : ""}</div>
+        <div>${esc(end.bairro)} — ${esc(end.cidade)}, ${esc(end.cep)}</div>
+        <div>${esc(end.estado)}</div>
+        <div>Brasil</div>
+      `;
+    }
+
+    function abrirModalEndereco(enderecoObj = null, forcarNovo = false) {
+      const end = forcarNovo ? null : (enderecoObj || enderecosCache[0] || null);
+      document.getElementById("titulo-modal-endereco").textContent = end ? "Editar Endereço" : "Novo Endereço";
+      document.getElementById("end-id").value = end?.id || "";
+      document.getElementById("end-cep").value = end?.cep || "";
+      document.getElementById("end-rua").value = end?.rua || "";
+      document.getElementById("end-numero").value = end?.numero || "";
+      document.getElementById("end-comp").value = end?.complemento || "";
+      document.getElementById("end-bairro").value = end?.bairro || "";
+      document.getElementById("end-cidade").value = end?.cidade || "";
+      document.getElementById("end-estado").value = end?.estado || "";
+      mostrarMsg("endereco-msg", "");
+      abrirModal("modal-endereco");
+    }
+
+    function abrirModalOutrosEnderecos() {
+      const container = document.getElementById("lista-todos-enderecos");
+      if (enderecosCache.length === 0) {
+        container.innerHTML = `<p style="color:#6b7280; font-size:13.5px;">Você ainda não cadastrou nenhum endereço.</p>`;
+      } else {
+        container.innerHTML = enderecosCache.map(end => `
+          <div class="address-list-item ${end.principal ? "principal" : ""}">
+            <div><strong>${esc(end.rua)}, ${esc(end.numero)}</strong> ${end.principal ? "<span style='color:#2e8b22; font-size:11px;'>(Principal)</span>" : ""}</div>
+            <div>${esc(end.bairro)} — ${esc(end.cidade)}/${esc(end.estado)} • CEP ${esc(end.cep)}</div>
+            <div class="address-item-actions">
+              ${!end.principal ? `<button type="button" class="link-action" onclick="definirEnderecoPrincipal('${end.id}')">Tornar principal</button>` : ""}
+              <button type="button" class="link-action" onclick="editarEnderecoPorId('${end.id}')">Editar</button>
+              <button type="button" class="link-action" style="color:#e11d48;" onclick="excluirEndereco('${end.id}')">Excluir</button>
+            </div>
+          </div>
+        `).join("");
+      }
+      abrirModal("modal-lista-enderecos");
+    }
+
+    function editarEnderecoPorId(id) {
+      const end = enderecosCache.find(item => item.id === id);
+      fecharModal("modal-lista-enderecos");
+      if (end) abrirModalEndereco(end);
+    }
+
+    async function definirEnderecoPrincipal(id) {
+      await window.zeidanSupabase.from("enderecos").update({ principal: false }).eq("user_id", window.zeidanUser.id);
+      await window.zeidanSupabase.from("enderecos").update({ principal: true }).eq("id", id);
+      await carregarEnderecos();
+      abrirModalOutrosEnderecos();
+    }
+
+    async function excluirEndereco(id) {
+      await window.zeidanSupabase.from("enderecos").delete().eq("id", id);
+      await carregarEnderecos();
+      abrirModalOutrosEnderecos();
+    }
+
+    async function buscarViaCep() {
+      const cep = document.getElementById("end-cep").value.replace(/\D/g, "");
+      if (cep.length !== 8) return;
+      try {
+        const resp = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        const dados = await resp.json();
+        if (!dados.erro) {
+          document.getElementById("end-rua").value = dados.logradouro || "";
+          document.getElementById("end-bairro").value = dados.bairro || "";
+          document.getElementById("end-cidade").value = dados.localidade || "";
+          document.getElementById("end-estado").value = dados.uf || "";
+        }
+      } catch (e) {}
+    }
+
+    async function salvarEndereco(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btn-salvar-endereco");
+      btn.disabled = true;
+      btn.textContent = "Salvando...";
+
+      const id = document.getElementById("end-id").value;
+      const payload = {
+        user_id: window.zeidanUser.id,
+        cep: document.getElementById("end-cep").value.trim(),
+        rua: document.getElementById("end-rua").value.trim(),
+        numero: document.getElementById("end-numero").value.trim(),
+        complemento: document.getElementById("end-comp").value.trim(),
+        bairro: document.getElementById("end-bairro").value.trim(),
+        cidade: document.getElementById("end-cidade").value.trim(),
+        estado: document.getElementById("end-estado").value.trim().toUpperCase(),
+        principal: enderecosCache.length === 0 ? true : undefined
+      };
+
+      const res = id
+        ? await window.zeidanSupabase.from("enderecos").update(payload).eq("id", id)
+        : await window.zeidanSupabase.from("enderecos").insert({ ...payload, principal: enderecosCache.length === 0 });
+
+      btn.disabled = false;
+      btn.textContent = "Salvar endereço";
+
+      if (res.error) {
+        mostrarMsg("endereco-msg", "Não foi possível salvar o endereço.", "err");
+        return;
+      }
+
+      await carregarEnderecos();
+      fecharModal("modal-endereco");
+    }
+
+    function classeStatus(status) {
+      const s = String(status || "").toLowerCase();
+      if (s.includes("aprovado") || s.includes("pago") || s.includes("entregue")) return "pago";
+      if (s.includes("enviado") || s.includes("transporte")) return "enviado";
+      if (s.includes("cancelado") || s.includes("recusado")) return "cancelado";
+      return "";
+    }
+
+    async function carregarPedidos() {
+      const container = document.getElementById("lista-pedidos");
+      const { data: pedidos } = await window.zeidanSupabase
+        .from("pedidos")
+        .select("*")
+        .eq("user_id", window.zeidanUser.id)
+        .order("created_at", { ascending: false });
+
+      if (!pedidos || pedidos.length === 0) {
+        container.style.gridTemplateColumns = "1fr";
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="margin: 0 0 12px 0;">Você ainda não fez nenhum pedido.</p>
+            <a href="index.html" class="btn-outline">Explorar perfumes</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.style.gridTemplateColumns = "";
+      container.innerHTML = pedidos.map(ped => {
+        const dataBr = new Date(ped.created_at).toLocaleDateString("pt-BR");
+        const itens = Array.isArray(ped.itens) ? ped.itens : [];
+        const totalFmt = Number(ped.total || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+        return `
+          <div class="order-card" id="order-card-${ped.id}">
+            <button type="button" class="order-card-header" onclick="document.getElementById('order-card-${ped.id}').classList.toggle('open')">
+              <span class="order-number">Pedido: #${ped.id}</span>
+              <span class="order-meta-right">
+                <span>${dataBr}</span>
+                <i class="fa-solid fa-chevron-down order-chevron"></i>
+              </span>
+            </button>
+            <div class="order-card-body">
+              <div class="order-status-row">
+                <span class="status-badge ${classeStatus(ped.status)}">${esc(ped.status || "Aguardando pagamento")}</span>
+                <span style="font-size:12px; color:#6b7280;">${esc(ped.forma_pagamento || "")}</span>
+              </div>
+
+              ${ped.codigo_rastreio ? `
+                <div class="order-tracking">
+                  <div>
+                    <div style="font-size:11px; color:#6b7280;">Código de rastreio</div>
+                    <strong>${esc(ped.codigo_rastreio)}</strong>
+                  </div>
+                  <button type="button" class="btn-outline" style="padding:5px 10px; font-size:11.5px;" onclick="navigator.clipboard.writeText('${esc(ped.codigo_rastreio)}'); this.textContent='Copiado!'">
+                    Copiar
+                  </button>
+                </div>
+              ` : ""}
+
+              <ul class="order-items-list">
+                ${itens.map(item => {
+                  const nome = typeof item === "string" ? item : (item.produto || item.nome || "Perfume");
+                  const preco = typeof item === "object" && item.preco ? esc(item.preco) : "";
+                  return `<li><span>${esc(nome)}</span><strong>${preco}</strong></li>`;
+                }).join("")}
+              </ul>
+
+              ${ped.cupom ? `<div style="font-size:12px; color:#2e8b22; margin-bottom:6px;">Cupom aplicado: <strong>${esc(ped.cupom)}</strong></div>` : ""}
+
+              <div class="order-total-row">
+                <span>Total</span>
+                <span>${totalFmt}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function carregarFavoritosConta() {
+      const container = document.getElementById("lista-favoritos-conta");
+      const nomesFav = await window.zeidanListarFavoritos();
+
+      if (!nomesFav.length) {
+        container.innerHTML = `<p style="color:#6b7280; font-size:13.5px; grid-column: 1 / -1;">Você ainda não salvou perfumes nos favoritos.</p>`;
+        return;
+      }
+
+      if (!catalogoCache) {
+        try {
+          const resp = await fetch("data.json?" + Date.now());
+          catalogoCache = await resp.json();
+        } catch (e) {
+          catalogoCache = [];
+        }
+      }
+
+      container.innerHTML = nomesFav.map(nome => {
+        const prod = catalogoCache.find(p => (p.Produto || "").trim().toUpperCase() === nome.trim().toUpperCase());
+        const href = prod?.id_slug ? `produto.html?id=${prod.id_slug}` : `produto.html?id=${encodeURIComponent(nome)}`;
+        return `
+          <div class="fav-card">
+            <button type="button" class="fav-card-remove" title="Remover favorito" onclick="removerFavConta('${esc(nome).replace(/'/g, "\\'")}')">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <a href="${href}">
+              ${prod?.Imagem ? `<img src="${esc(prod.Imagem)}" alt="${esc(nome)}">` : ""}
+              <div class="fav-card-brand">${esc(prod?.Marca || "")}</div>
+              <div class="fav-card-name">${esc(prod?.Produto || nome)}</div>
+              <div class="fav-card-price">${esc(prod?.Preco_Venda || "")}</div>
+            </a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function removerFavConta(nome) {
+      await window.zeidanRemoverFavorito(nome);
+      await carregarFavoritosConta();
+    }
+
+    window.addEventListener("zeidan:auth-ready", carregarPainelConta);
+  </script>
+</body>
+
+</html>

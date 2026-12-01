@@ -1,0 +1,15 @@
+name: Manter Supabase Ativo
+
+on:
+  schedule:
+    - cron: "0 12 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          curl -f -s "https://pvqgpcltqcuaprkefsqf.supabase.co/rest/v1/perfis?select=id&limit=1" \
+            -H "apikey: sb_publishable_SXhc_XSQ12pqaihhlfzAmQ_hS7wF_vH"

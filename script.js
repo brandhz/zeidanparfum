@@ -391,6 +391,9 @@ window.toggleFavorito = function (nomeProduto, btn) {
     favoritos = favoritos.filter(f => f !== nomeProduto);
     if (btn) btn.classList.remove('active');
     if (icon) { icon.classList.remove('fa-solid'); icon.classList.add('fa-regular'); }
+    if (typeof window.zeidanRemoverFavorito === "function") {
+      window.zeidanRemoverFavorito(nomeProduto);
+    }
   } else {
     favoritos.push(nomeProduto);
     if (btn) btn.classList.add('active');
@@ -399,6 +402,9 @@ window.toggleFavorito = function (nomeProduto, btn) {
       icon.classList.add('fa-solid');
       icon.style.transform = "scale(1.3)";
       setTimeout(() => icon.style.transform = "scale(1)", 200);
+    }
+    if (typeof window.zeidanSalvarFavorito === "function") {
+      window.zeidanSalvarFavorito(nomeProduto);
     }
   }
   localStorage.setItem('zeidanFavoritos', JSON.stringify(favoritos));
@@ -618,6 +624,7 @@ function criarCardProduto(p, favoritos) {
 
   const marcaSafe = (p.Marca || "").replace(/'/g, " ");
   const produtoSafe = (p.Produto || "").replace(/'/g, " ");
+  const produtoAttr = (p.Produto || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   const precoSafe = p.Preco_Venda || "";
 
   const isFav = favoritos.includes(p.Produto);
@@ -635,7 +642,7 @@ function criarCardProduto(p, favoritos) {
 
   card.innerHTML = `
     <div class="product-image-wrap">
-      <button class="wishlist-btn ${heartClass}" onclick="toggleFavorito('${produtoSafe}', this)">
+      <button class="wishlist-btn ${heartClass}" data-produto="${produtoAttr}" onclick="toggleFavorito(this.dataset.produto, this)">
         <i class="${heartIcon}"></i>
       </button>
       ${detalheHref ? `<a href="${detalheHref}" class="product-link">` : `<div class="product-link">`}
@@ -901,6 +908,7 @@ function renderizarHistorico() {
 
     const marcaSafe = (p.Marca || "").replace(/'/g, " ");
     const produtoSafe = (p.Produto || "").replace(/'/g, " ");
+    const produtoAttr = (p.Produto || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");  
     const precoSafe = p.Preco_Venda || "";
 
     let favoritos = JSON.parse(localStorage.getItem('zeidanFavoritos')) || [];
@@ -918,7 +926,7 @@ function renderizarHistorico() {
 
     card.innerHTML = `
       <div class="product-image-wrap">
-        <button class="wishlist-btn ${heartClass}" onclick="toggleFavorito('${produtoSafe}', this)">
+        <button class="wishlist-btn ${heartClass}" data-produto="${produtoAttr}" onclick="toggleFavorito(this.dataset.produto, this)">
           <i class="${heartIcon}"></i>
         </button>
         <a href="${detalheHref}" class="product-link">
@@ -1307,18 +1315,60 @@ window.removerFavoritoDrawer = function (nomeProduto) {
   let favs = JSON.parse(localStorage.getItem('zeidanFavoritos')) || [];
   favs = favs.filter(f => f !== nomeProduto);
   localStorage.setItem('zeidanFavoritos', JSON.stringify(favs));
+  if (typeof window.zeidanRemoverFavorito === "function") {
+    window.zeidanRemoverFavorito(nomeProduto);
+  }
   window.atualizarFavoritosUI();
 
   // Atualiza coração na vitrine se estiver visível
   document.querySelectorAll('.wishlist-btn').forEach(btn => {
-    const onclickStr = btn.getAttribute('onclick') || '';
-    if (onclickStr.includes(nomeProduto)) {
+    if (btn.dataset.produto === nomeProduto) {
       btn.classList.remove('active');
       const icon = btn.querySelector('i');
       if (icon) { icon.classList.remove('fa-solid'); icon.classList.add('fa-regular'); }
     }
   });
 };
+
+window.sincronizarFavoritosConta = async function () {
+  if (!window.zeidanUser || typeof window.zeidanListarFavoritos !== "function") return;
+
+  try {
+    const remotos = await window.zeidanListarFavoritos();
+    const locais = JSON.parse(localStorage.getItem('zeidanFavoritos')) || [];
+
+    // Envia para o Supabase os favoritos que você já tinha marcado no navegador
+    const faltandoNoBanco = locais.filter(nome => !remotos.includes(nome));
+    for (const nome of faltandoNoBanco) {
+      if (typeof window.zeidanSalvarFavorito === "function") {
+        await window.zeidanSalvarFavorito(nome);
+      }
+    }
+
+    // Mantém vitrine, gaveta e conta com a mesma lista
+    const unificados = [...new Set([...remotos, ...locais])];
+    localStorage.setItem('zeidanFavoritos', JSON.stringify(unificados));
+
+    window.atualizarFavoritosUI();
+
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+      const nomeProd = btn.dataset.produto;
+      if (!nomeProd) return;
+      const ativo = unificados.includes(nomeProd);
+      btn.classList.toggle('active', ativo);
+      const icon = btn.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('fa-solid', ativo);
+        icon.classList.toggle('fa-regular', !ativo);
+      }
+    });
+  } catch (e) {
+    console.error("Erro ao sincronizar favoritos:", e);
+  }
+};
+
+window.addEventListener("zeidan:auth-ready", window.sincronizarFavoritosConta);
+if (window.zeidanUser) window.sincronizarFavoritosConta();
 
 window.comprarDosFavoritos = function (marca, produto, preco) {
   window.toggleFavoritosDrawer();
