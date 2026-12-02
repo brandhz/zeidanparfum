@@ -62,9 +62,18 @@ window.zeidanPerfil = null;
       text-decoration: none;
     }
     .z-account-sub:hover { color: #ffffff; text-decoration: underline; }
+    .z-mobile-fav-nav-btn {
+      display: none !important;
+    }
     @media (max-width: 900px) {
       .z-account-text { display: none; }
       .z-account-box { margin-right: 0; }
+      #fav-btn { display: none !important; }
+      .z-mobile-fav-nav-btn {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+      }
     }
   `;
   document.head.appendChild(style);
@@ -336,3 +345,29 @@ window.zeidanExigirLoginModal = function (mensagem) {
     overlay.remove();
   };
 };
+
+(function adicionarFavoritosNoMenuMobile() {
+  function inserir() {
+    if (!document.getElementById("fav-btn")) return;
+    const navInner = document.querySelector(".z-nav-inner");
+    if (!navInner || document.getElementById("z-mobile-fav-nav-btn")) return;
+
+    const btn = document.createElement("button");
+    btn.id = "z-mobile-fav-nav-btn";
+    btn.type = "button";
+    btn.className = "nav-button z-mobile-fav-nav-btn";
+    btn.innerHTML = `<i class="fa-regular fa-heart"></i> Meus Favoritos`;
+    btn.onclick = () => {
+      if (typeof window.toggleMobileNav === "function") window.toggleMobileNav();
+      if (typeof window.toggleFavoritosDrawer === "function") window.toggleFavoritosDrawer();
+    };
+
+    navInner.appendChild(btn);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", inserir);
+  } else {
+    inserir();
+  }
+})();

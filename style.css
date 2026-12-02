@@ -132,7 +132,7 @@ a {
 .z-header-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 }
 
 .z-icon-btn {
@@ -2390,7 +2390,7 @@ a {
   color: rgba(255, 255, 255, 0.85);
   font-size: 12px;
   font-weight: 500;
-  text-transform: uppercase; !important;
+  text-transform: uppercase; important!;
   padding: 8px 12px;
   border-radius: 8px;
   text-align: left;
