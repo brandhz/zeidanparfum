@@ -1629,10 +1629,20 @@
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
 
+      .brand-panel {
+        position: static;
+      }
+
       .brand-columns {
-        grid-template-columns: 1fr 1fr;
-        padding: 16px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 16px;
+        padding: 12px 16px 16px;
+        background: var(--navy-main);
         border-radius: 0;
+        box-shadow: none;
+        border-left: none;
+        border-right: none;
       }
 
       .z-promo-bar {
@@ -1747,7 +1757,7 @@
 
     <nav id="mobileNavBar" class="z-nav-bar">
   <div class="z-nav-inner">
-    <button id="homeLink" class="nav-button" type="button">Início</button>
+    <a href="index.html" class="nav-link">Início</a> 
 
     <button id="categoriesToggle" class="nav-button" type="button">
       Categorias <i class="fa-solid fa-chevron-down" style="font-size:10px; margin-left:4px;"></i>
@@ -1781,26 +1791,6 @@
   </div>
 </nav>
 
-      <div class="category-panel" id="categoryPanel">
-       <div class="category-panel-inner">
-        <a href="categoria.html?cat=ARABE">Perfumaria Árabe</a>
-        <a href="categoria.html?cat=DESIGNER">Perfumaria Designer</a>
-        <a href="categoria.html?cat=NICHO">Perfumaria de Nicho</a>
-        <a href="categoria.html?cat=BODYSPLASH">Body Splash</a>
-        <a href="categoria.html?cat=KITS">Kits de Perfume</a>
-        <a href="categoria.html?cat=TESTER">Tester</a>
-        <a href="categoria.html?cat=CREMES">Cremes</a>
-        <a href="categoria.html?cat=SKINCARE">Skincare</a>
-        <a href="categoria.html?cat=CAPILAR">Tratamento Capilar</a>
-       </div>
-      </div>
-
-      <div class="brand-panel" id="brandPanel">
-        <div class="brand-panel-inner">
-          <div id="brandColumns" class="brand-columns"></div>
-        </div>
-      </div>
-    </nav>
 
     <div class="z-promo-bar">
       <strong>PARCELE EM ATÉ 3X SEM JUROS</strong> no cartão • <strong>5% DE DESCONTO NO PIX</strong> • Envio para todo o Brasil
@@ -2090,21 +2080,7 @@
           <a href="contato.html" class="footer-link">Contato</a>
         </div>
       </div>
-      <div class="payment-bar-container">
-        <div class="payment-text">FORMAS DE PAGAMENTO</div>
-        <div class="payment-icons">
-          <img src="mastercard.png" alt="Mastercard">
-          <img src="visa.png" alt="Visa">
-          <img src="amex.png" alt="Amex">
-          <img src="elo.png" alt="Elo">
-          <img src="pix.png" alt="Pix">
-        </div>
-        <div class="security-badge-css">
-          <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
-          <div class="security-text-css"><span>SITE</span> <strong>100% SEGURO</strong></div>
-        </div>
-      </div>
-      <p class="footer-copy">Copyright ZEIDAN PARFUM - 2026. Todos os direitos reservados.</p>
+            <p class="footer-copy">Copyright ZEIDAN PARFUM - 2026. Todos os direitos reservados.</p>
     </div>
   </footer>
 

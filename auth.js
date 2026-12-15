@@ -371,3 +371,239 @@ window.zeidanExigirLoginModal = function (mensagem) {
     inserir();
   }
 })();
+
+(function iniciarEfeitoFooterDinamico() {
+  function montar() {
+    const footer = document.querySelector("footer.site-footer") || document.querySelector("footer");
+    if (!footer || footer.dataset.fxAtivo === "1") return;
+    footer.dataset.fxAtivo = "1";
+
+    if (!document.getElementById("zeidan-footer-fx-style")) {
+      const style = document.createElement("style");
+      style.id = "zeidan-footer-fx-style";
+      style.textContent = `
+        .z-footer-fx-host {
+          position: relative !important;
+          overflow: hidden !important;
+          background-color: #041739 !important;
+          isolation: isolate;
+        }
+        .z-footer-fx-host > :not(.z-footer-fx-canvas):not(.z-footer-fx-toggle) {
+          position: relative;
+          z-index: 2;
+        }
+        .z-footer-fx-canvas {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 0;
+          pointer-events: none;
+          display: block;
+        }
+        .z-footer-fx-toggle {
+          position: absolute;
+          top: 16px;
+          right: 18px;
+          z-index: 3;
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          border: 1px solid rgba(255, 255, 255, 0.28);
+          background: rgba(4, 23, 57, 0.45);
+          backdrop-filter: blur(4px);
+          color: rgba(255, 255, 255, 0.85);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          padding: 0;
+          transition: background 0.2s, border-color 0.2s, transform 0.2s;
+        }
+        .z-footer-fx-toggle:hover {
+          background: rgba(255, 255, 255, 0.12);
+          border-color: rgba(255, 255, 255, 0.55);
+          transform: scale(1.05);
+        }
+        .z-footer-fx-toggle svg {
+          width: 12px;
+          height: 12px;
+          fill: currentColor;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    footer.classList.add("z-footer-fx-host");
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "z-footer-fx-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    footer.insertBefore(canvas, footer.firstChild);
+
+    const ICON_PAUSE = `<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx="0.8"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="0.8"/></svg>`;
+    const ICON_PLAY = `<svg viewBox="0 0 12 12"><path d="M3 1.8l7.5 4.2L3 10.2z"/></svg>`;
+
+    const btnToggle = document.createElement("button");
+    btnToggle.type = "button";
+    btnToggle.className = "z-footer-fx-toggle";
+    btnToggle.setAttribute("aria-label", "Pausar animação do rodapé");
+    btnToggle.title = "Pausar animação";
+    btnToggle.innerHTML = ICON_PAUSE;
+    footer.appendChild(btnToggle);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let largura = 0;
+    let altura = 0;
+    let pausadoManual = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let visivelNaTela = true;
+    let rafId = null;
+    let tempo = 0;
+
+    if (pausadoManual) {
+      btnToggle.innerHTML = ICON_PLAY;
+      btnToggle.title = "Retomar animação";
+    }
+
+    // Névoas suaves de fundo
+    const nevoas = [
+      { rx: 0.22, ry: 0.45, raio: 0.42, velX: 0.00035, velY: 0.00022, fase: 0.4, cor: "rgba(28, 72, 148, 0.8)" },
+      { rx: 0.65, ry: 0.55, raio: 0.46, velX: -0.00028, velY: 0.00018, fase: 2.1, cor: "rgba(19, 54, 118, 0.7)" },
+      { rx: 0.42, ry: 0.30, raio: 0.32, velX: 0.00022, velY: -0.00025, fase: 4.0, cor: "rgba(229, 196, 120, 0.2)" }
+    ];
+
+    // Partículas flutuantes
+    const particulas = Array.from({ length: 34 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.7 + Math.random() * 1.5,
+      vy: 0.00012 + Math.random() * 0.00028,
+      vx: (Math.random() - 0.5) * 0.00012,
+      alpha: 0.18 + Math.random() * 0.45,
+      fase: Math.random() * Math.PI * 2,
+      dourada: Math.random() < 0.3
+    }));
+
+    function redimensionar() {
+      const rect = footer.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      largura = Math.max(1, rect.width);
+      altura = Math.max(1, rect.height);
+      canvas.width = Math.round(largura * dpr);
+      canvas.height = Math.round(altura * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      desenharFrame();
+    }
+
+    function desenharArcoLuz(deslocX, curva, larguraLinha, opacidade) {
+      const grad = ctx.createLinearGradient(deslocX - 40, 0, deslocX + 120, altura);
+      grad.addColorStop(0, "rgba(255, 255, 255, 0)");
+      grad.addColorStop(0.5, `rgba(210, 228, 255, ${opacidade})`);
+      grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(deslocX + 110, -20);
+      ctx.quadraticCurveTo(deslocX - curva, altura * 0.5, deslocX - 60, altura + 20);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = larguraLinha;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function desenharFrame() {
+      // Base azul-marinho profunda
+      const bg = ctx.createLinearGradient(0, 0, largura, altura);
+      bg.addColorStop(0, "#03122c");
+      bg.addColorStop(0.5, "#041739");
+      bg.addColorStop(1, "#061d46");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, largura, altura);
+
+      // Névoa volumétrica lenta
+      nevoas.forEach((n) => {
+        const cx = largura * (n.rx + Math.sin(tempo * n.velX * 60 + n.fase) * 0.08);
+        const cy = altura * (n.ry + Math.cos(tempo * n.velY * 60 + n.fase) * 0.12);
+        const r = Math.max(largura, altura) * n.raio;
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        grad.addColorStop(0, n.cor);
+        grad.addColorStop(1, "rgba(4, 23, 57, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, largura, altura);
+      });
+
+      // Feixes curvos sutis (reflexo de vidro/névoa)
+      const drift1 = Math.sin(tempo * 0.006) * 28;
+      const drift2 = Math.cos(tempo * 0.0045) * 34;
+      desenharArcoLuz(largura * 0.12 + drift1, 35, 1.4, 0.14);
+      desenharArcoLuz(largura * 0.28 - drift2 * 0.6, 55, 1.0, 0.09);
+      desenharArcoLuz(largura * 0.39 + drift2, 48, 2.2, 0.11);
+
+      // Partículas suaves
+      particulas.forEach((p) => {
+        if (!pausadoManual && visivelNaTela) {
+          p.y -= p.vy;
+          p.x += p.vx;
+          if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+          if (p.x < -0.05) p.x = 1.05;
+          if (p.x > 1.05) p.x = -0.05;
+        }
+        const brilho = p.alpha * (0.65 + 0.35 * Math.sin(tempo * 0.03 + p.fase));
+        ctx.beginPath();
+        ctx.arc(p.x * largura, p.y * altura, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.dourada
+          ? `rgba(229, 196, 120, ${brilho})`
+          : `rgba(220, 235, 255, ${brilho})`;
+        ctx.fill();
+      });
+    }
+
+    function loop() {
+      if (pausadoManual || !visivelNaTela) {
+        rafId = null;
+        return;
+      }
+      tempo += 1;
+      desenharFrame();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function iniciarLoop() {
+      if (!rafId && !pausadoManual && visivelNaTela) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    btnToggle.addEventListener("click", () => {
+      pausadoManual = !pausadoManual;
+      btnToggle.innerHTML = pausadoManual ? ICON_PLAY : ICON_PAUSE;
+      btnToggle.setAttribute("aria-label", pausadoManual ? "Retomar animação do rodapé" : "Pausar animação do rodapé");
+      btnToggle.title = pausadoManual ? "Retomar animação" : "Pausar animação";
+      if (!pausadoManual) iniciarLoop();
+    });
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(redimensionar).observe(footer);
+    } else {
+      window.addEventListener("resize", redimensionar);
+    }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visivelNaTela = entries[0].isIntersecting;
+        if (visivelNaTela) iniciarLoop();
+      }, { threshold: 0.01 }).observe(footer);
+    }
+
+    redimensionar();
+    iniciarLoop();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", montar);
+  } else {
+    montar();
+  }
+})();
