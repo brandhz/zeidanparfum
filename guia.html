@@ -155,273 +155,489 @@
     }
 
     /* =====================================================
-       HERO DO GUIA OLFATIVO
+       GUIA OLFATIVO — TEMA AZUL-MARINHO & DOURADO
        ===================================================== */
+    body {
+      background-color: #030c1f;
+      color: #f6f8fc;
+    }
+
+    .guide-main {
+      background: radial-gradient(circle at 50% 0%, #0b2049 0%, #04122d 40%, #020a1a 100%);
+      padding-bottom: 72px;
+    }
+
+    .guide-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HERO */
     .guide-hero {
       text-align: center;
-      padding: 56px 20px 52px;
-      background: linear-gradient(135deg, #041739 0%, #0d2b63 100%);
-      color: #ffffff;
+      padding: 64px 20px 52px;
+      border-bottom: 1px solid rgba(212, 180, 117, 0.14);
     }
 
     .guide-badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(212, 180, 117, 0.12);
+      border: 1px solid rgba(212, 180, 117, 0.32);
       color: #e5c478;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      padding: 6px 14px;
+      letter-spacing: 0.14em;
+      padding: 6px 16px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .guide-title {
-      font-size: 34px;
+      font-size: clamp(28px, 4vw, 42px);
       font-weight: 800;
       color: #ffffff;
       margin: 0 0 8px 0;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: -0.02em;
     }
 
     .guide-subtitle-pre {
-      font-size: 15px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
+      font-size: 13px;
+      font-weight: 700;
+      color: #e5c478;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
       margin: 0 0 14px 0;
     }
 
     .guide-subtitle {
-      color: rgba(255, 255, 255, 0.78);
-      max-width: 600px;
+      color: rgba(226, 234, 248, 0.76);
+      max-width: 580px;
       margin: 0 auto;
       font-size: 15px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    /* =====================================================
-       PIRÂMIDE OLFATIVA
-       ===================================================== */
+    /* TÍTULOS DE SEÇÃO */
+    .guide-block {
+      padding-top: 64px;
+    }
+
+    .section-kicker {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d4b475;
+      margin: 0 0 8px 0;
+    }
+
     .section-heading {
       text-align: center;
-      color: #111827;
-      font-size: 22px;
+      color: #ffffff;
+      font-size: clamp(22px, 2.6vw, 28px);
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin: 0 0 8px 0;
+      margin: 0 0 10px 0;
+      letter-spacing: -0.01em;
     }
 
     .section-sub {
       text-align: center;
-      color: var(--text-muted);
+      color: rgba(226, 234, 248, 0.7);
       font-size: 14.5px;
-      margin: 0 auto 32px;
+      margin: 0 auto 36px;
       max-width: 560px;
-    }
-
-    .pyramid-section {
-      padding: 56px 20px;
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    .pyramid-container {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .pyramid-level {
-      padding: 26px 28px;
-      border-radius: 14px;
-      text-align: left;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      border: 1px solid var(--border-light);
-    }
-
-    .pyramid-level:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(4, 23, 57, 0.08);
-    }
-
-    .level-top {
-      background: #f8fafc;
-      border-left: 5px solid #93c5fd;
-      color: var(--text-dark);
-    }
-
-    .level-heart {
-      background: #eff4fb;
-      border-left: 5px solid #1e4b8f;
-      color: var(--text-dark);
-    }
-
-    .level-base {
-      background: var(--navy-main);
-      border: 1px solid var(--navy-main);
-      border-left: 5px solid #e5c478;
-      color: #ffffff;
-    }
-
-    .level-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .level-title {
-      font-weight: 800;
-      font-size: 16px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--navy-main);
-    }
-
-    .level-base .level-title {
-      color: #ffffff;
-    }
-
-    .level-time {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(4, 23, 57, 0.08);
-      color: var(--navy-main);
-      display: inline-block;
-    }
-
-    .level-base .level-time {
-      background: rgba(255, 255, 255, 0.14);
-      color: #e5c478;
-    }
-
-    .level-desc {
-      font-size: 14.5px;
-      line-height: 1.6;
-      margin: 0;
-      color: #374151;
-    }
-
-    .level-base .level-desc {
-      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.55;
     }
 
     /* =====================================================
-       FAMÍLIAS OLFATIVAS
+       1. PIRÂMIDE OLFATIVA INTERATIVA
        ===================================================== */
-    .families-section {
-      padding: 56px 20px 64px;
-      background-color: var(--bg-soft);
-      border-top: 1px solid var(--border-light);
-    }
-
-    .families-grid {
+    .pyramid-stage {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 180, 117, 0.24);
+      border-radius: 22px;
+      padding: 36px 40px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      max-width: 1180px;
-      margin: 0 auto;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
     }
 
-    .family-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 26px;
+    .pyramid-timeline {
       display: flex;
       flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      gap: 14px;
     }
 
-    .family-card:hover {
-      border-color: var(--navy-main);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(4, 23, 57, 0.08);
-    }
-
-    .family-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(4, 23, 57, 0.07);
-      color: var(--navy-main);
+    .pyramid-step-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: #f6f8fc;
+      transition: all 0.22s ease;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .family-name {
-      font-size: 17px;
+    .pyramid-step-btn:hover {
+      border-color: rgba(212, 180, 117, 0.45);
+      background: rgba(212, 180, 117, 0.07);
+    }
+
+    .pyramid-step-btn.active {
+      background: rgba(212, 180, 117, 0.13);
+      border-color: rgba(212, 180, 117, 0.45);
+      border-left-color: #e5c478;
+    }
+
+    .pyramid-step-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .pyramid-step-sub {
+      display: block;
+      font-size: 12px;
+      color: rgba(226, 234, 248, 0.65);
+      margin-top: 3px;
+    }
+
+    .pyramid-step-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e5c478;
+      background: rgba(212, 180, 117, 0.12);
+      border: 1px solid rgba(212, 180, 117, 0.26);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pyramid-panel {
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      padding-left: 36px;
+      animation: fadeGuia 0.3s ease;
+    }
+
+    @keyframes fadeGuia {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pyramid-panel-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e5c478;
+      margin: 0 0 8px 0;
+    }
+
+    .pyramid-panel-title {
+      font-size: 24px;
       font-weight: 800;
-      color: #111827;
-      margin: 0 0 10px 0;
-      text-align: left;
+      color: #ffffff;
+      margin: 0 0 12px 0;
     }
 
-    .family-desc {
-      color: #4b5563;
-      font-size: 14px;
-      line-height: 1.6;
-      margin: 0 0 18px 0;
-      flex: 1;
+    .pyramid-panel-desc {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(226, 234, 248, 0.8);
+      margin: 0 0 20px 0;
+    }
+
+    .pyramid-panel-notes-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(226, 234, 248, 0.55);
+      margin-bottom: 10px;
     }
 
     .notes-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
     }
 
     .note-tag {
       display: inline-block;
-      background: rgba(4, 23, 57, 0.06);
-      color: var(--navy-main);
-      border: 1px solid rgba(4, 23, 57, 0.14);
-      padding: 4px 11px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #f6f8fc;
+      border: 1px solid rgba(212, 180, 117, 0.28);
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
     }
 
-    /* Botão CTA */
-    .back-btn-container {
-      text-align: center;
-      margin-top: 44px;
+    /* =====================================================
+       2. COMPARATIVO DE CONCENTRAÇÕES
+       ===================================================== */
+    .conc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
     }
 
-    .btn-cta-navy {
+    .conc-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 180, 117, 0.2);
+      border-radius: 16px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .conc-sigla {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e5c478;
+    }
+
+    .conc-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .conc-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 4px 0;
+    }
+
+    .conc-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #b89146 0%, #f0d592 100%);
+      border-radius: 999px;
+    }
+
+    .conc-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(246, 248, 252, 0.9);
+    }
+
+    .conc-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(226, 234, 248, 0.7);
+      margin: 4px 0 0 0;
+    }
+
+    /* =====================================================
+       3. FAMÍLIAS OLFATIVAS CONECTADAS AO CONSULTOR
+       ===================================================== */
+    .families-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .family-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 180, 117, 0.22);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .family-card:hover {
+      border-color: #e5c478;
+      background: rgba(212, 180, 117, 0.07);
+      transform: translateY(-4px);
+    }
+
+    .family-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .family-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(212, 180, 117, 0.12);
+      border: 1px solid rgba(212, 180, 117, 0.3);
+      color: #e5c478;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .family-occasion {
+      font-size: 11px;
+      font-weight: 700;
+      color: #f5dfb0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .family-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 10px 0;
+    }
+
+    .family-desc {
+      color: rgba(226, 234, 248, 0.74);
+      font-size: 13.5px;
+      line-height: 1.6;
+      margin: 0 0 18px 0;
+      flex: 1;
+    }
+
+    .family-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e5c478;
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+
+    .family-link:hover {
+      gap: 10px;
+      color: #f7e4b8;
+    }
+
+    /* =====================================================
+       4. GUIA RÁPIDO DE APLICAÇÃO E CONSERVAÇÃO
+       ===================================================== */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .tip-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 22px 20px;
+    }
+
+    .tip-card i {
+      font-size: 20px;
+      color: #e5c478;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .tip-card h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 8px 0;
+    }
+
+    .tip-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(226, 234, 248, 0.72);
+      margin: 0;
+    }
+
+    /* CTA FINAL */
+    .back-btn-container {
+      text-align: center;
+      margin-top: 52px;
+    }
+
+    .btn-cta-gold {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: var(--navy-main);
-      color: #ffffff;
+      background: linear-gradient(135deg, #e5c478 0%, #c8a256 100%);
+      color: #041739;
       padding: 15px 34px;
       border-radius: 999px;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-      box-shadow: 0 6px 18px rgba(4, 23, 57, 0.2);
+      transition: filter 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
     }
 
-    .btn-cta-navy:hover {
-      background: var(--navy-hover);
+    .btn-cta-gold:hover {
+      filter: brightness(1.08);
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(4, 23, 57, 0.28);
+    }
+
+    @media (max-width: 960px) {
+      .pyramid-stage {
+        grid-template-columns: 1fr;
+        padding: 26px 22px;
+        gap: 24px;
+      }
+
+      .pyramid-panel {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-left: 0;
+        padding-top: 22px;
+      }
+
+      .conc-grid,
+      .tips-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .families-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .conc-grid,
+      .families-grid,
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-cta-gold {
+        width: 100%;
+      }
     }
 
     /* =====================================================
@@ -680,162 +896,246 @@
     </div>
   </header>
 
-  <!-- HERO -->
+ 
+
+  <main class="guide-main">
+
+     <!-- HERO -->
   <section class="guide-hero">
     <span class="guide-badge">Perfumaria Descomplicada</span>
     <h1 class="guide-title">Guia Olfativo</h1>
     <h2 class="guide-subtitle-pre">Entenda o seu perfume</h2>
     <p class="guide-subtitle">
-      Você sabe por que alguns perfumes duram mais? Ou por que perfumes doces são melhores no frio?
-      Descubra os segredos da perfumaria.
+      Descubra por que alguns perfumes fixam mais, como a fragrância evolui na pele e qual família olfativa combina com o seu estilo.
     </p>
   </section>
 
-  <!-- PIRÂMIDE OLFATIVA -->
-  <section class="pyramid-section">
-    <h2 class="section-heading">A Pirâmide Olfativa</h2>
-    <p class="section-sub">Como o perfume evolui na sua pele ao longo do tempo.</p>
+    <div class="guide-container">
 
-    <div class="pyramid-container">
-      <div class="pyramid-level level-top">
-        <div class="level-header">
-          <div class="level-title">1. Notas de Topo (Saída)</div>
-          <span class="level-time">⏱️ Primeiros 15 a 30 minutos</span>
-        </div>
-        <p class="level-desc">
-          É a primeira impressão. Geralmente são notas frescas, cítricas e voláteis que evaporam rápido.
-          É o cheiro que você sente assim que borrifa.
-        </p>
-      </div>
+      <!-- 1. PIRÂMIDE OLFATIVA INTERATIVA -->
+      <section class="guide-block">
+        <p class="section-kicker">EVOLUÇÃO NA PELE</p>
+        <h2 class="section-heading">A Pirâmide Olfativa</h2>
+        <p class="section-sub">Clique em cada fase para entender como o perfume muda do primeiro spray até o rastro final.</p>
 
-      <div class="pyramid-level level-heart">
-        <div class="level-header">
-          <div class="level-title">2. Notas de Coração (Corpo)</div>
-          <span class="level-time">⏱️ Dura de 2 a 4 horas</span>
-        </div>
-        <p class="level-desc">
-          É a alma do perfume. Aparecem depois que o frescor inicial passa.
-          Geralmente são flores, especiarias leves ou frutas mais densas.
-        </p>
-      </div>
+        <div class="pyramid-stage">
+          <div class="pyramid-timeline">
+            <button type="button" class="pyramid-step-btn active" onclick="selecionarFaseGuia('topo', this)">
+              <div>
+                <span class="pyramid-step-title">1. Notas de Topo (Saída)</span>
+                <span class="pyramid-step-sub">A primeira impressão ao borrifar</span>
+              </div>
+              <span class="pyramid-step-time">0 – 30 min</span>
+            </button>
 
-      <div class="pyramid-level level-base">
-        <div class="level-header">
-          <div class="level-title">3. Notas de Fundo (Base)</div>
-          <span class="level-time">⏱️ Dura de 5 até 12 horas+</span>
+            <button type="button" class="pyramid-step-btn" onclick="selecionarFaseGuia('coracao', this)">
+              <div>
+                <span class="pyramid-step-title">2. Notas de Coração (Corpo)</span>
+                <span class="pyramid-step-sub">A personalidade central do perfume</span>
+              </div>
+              <span class="pyramid-step-time">2 – 4 horas</span>
+            </button>
+
+            <button type="button" class="pyramid-step-btn" onclick="selecionarFaseGuia('fundo', this)">
+              <div>
+                <span class="pyramid-step-title">3. Notas de Fundo (Base)</span>
+                <span class="pyramid-step-sub">Fixação, profundidade e rastro</span>
+              </div>
+              <span class="pyramid-step-time">5 – 12h+</span>
+            </button>
+          </div>
+
+          <div id="pyramid-panel" class="pyramid-panel"></div>
         </div>
-        <p class="level-desc">
-          É o que fixa e deixa rastro. São notas pesadas e oleosas que grudam na pele,
-          como madeiras, baunilha, âmbar, couro e almíscar.
-        </p>
-      </div>
+      </section>
+
+      <!-- 2. COMPARATIVO DE CONCENTRAÇÕES -->
+      <section class="guide-block">
+        <p class="section-kicker">FIXAÇÃO &amp; PROJEÇÃO</p>
+        <h2 class="section-heading">Entenda as Concentrações</h2>
+        <p class="section-sub">Quanto maior a porcentagem de óleos essenciais, mais tempo a fragrância tende a permanecer na pele.</p>
+
+        <div class="conc-grid">
+          <div class="conc-card">
+            <span class="conc-sigla">EDT</span>
+            <h3 class="conc-name">Eau de Toilette</h3>
+            <div class="conc-bar-track"><div class="conc-bar-fill" style="width: 35%;"></div></div>
+            <div class="conc-meta"><span>5% a 15%</span><span>4 a 6h</span></div>
+            <p class="conc-desc">Mais leve e expansivo na saída. Ótimo para o dia a dia, calor e ambientes fechados.</p>
+          </div>
+
+          <div class="conc-card">
+            <span class="conc-sigla">EDP</span>
+            <h3 class="conc-name">Eau de Parfum</h3>
+            <div class="conc-bar-track"><div class="conc-bar-fill" style="width: 65%;"></div></div>
+            <div class="conc-meta"><span>15% a 20%</span><span>7 a 10h</span></div>
+            <p class="conc-desc">Equilíbrio ideal entre projeção e durabilidade. Versátil para trabalho, jantares e eventos.</p>
+          </div>
+
+          <div class="conc-card">
+            <span class="conc-sigla">PARFUM</span>
+            <h3 class="conc-name">Parfum</h3>
+            <div class="conc-bar-track"><div class="conc-bar-fill" style="width: 85%;"></div></div>
+            <div class="conc-meta"><span>20% a 30%</span><span>10 a 12h+</span></div>
+            <p class="conc-desc">Mais denso, encorpado e rente à pele no final, com evolução longa e sofisticada.</p>
+          </div>
+
+          <div class="conc-card">
+            <span class="conc-sigla">EXTRAIT</span>
+            <h3 class="conc-name">Extrait de Parfum</h3>
+            <div class="conc-bar-track"><div class="conc-bar-fill" style="width: 100%;"></div></div>
+            <div class="conc-meta"><span>30% a 40%</span><span>12h+</span></div>
+            <p class="conc-desc">Máxima concentração da perfumaria. Poucas borrifadas bastam para marcar presença o dia inteiro.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FAMÍLIAS OLFATIVAS -->
+      <section class="guide-block">
+        <p class="section-kicker">ASSINATURA OLFATIVA</p>
+        <h2 class="section-heading">Famílias &amp; Notas</h2>
+        <p class="section-sub">Explore cada família e veja recomendações prontas no nosso Consultor Olfativo.</p>
+
+        <div class="families-grid">
+          <div class="family-card">
+            <div class="family-top">
+              <div class="family-icon"><i class="fa-regular fa-sun"></i></div>
+              <span class="family-occasion">Calor • Dia a dia</span>
+            </div>
+            <h3 class="family-name">Cítricos &amp; Frescos</h3>
+            <p class="family-desc">Energia pura e sensação de limpeza. Ideais para dias quentes, academia e rotina diurna.</p>
+            <div class="notes-wrap">
+              <span class="note-tag">Limão Siciliano</span>
+              <span class="note-tag">Bergamota</span>
+              <span class="note-tag">Notas Oceânicas</span>
+            </div>
+            <a href="consultor.html?f=CITRICO" class="family-link">Ver perfumes frescos <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+          <div class="family-card">
+            <div class="family-top">
+              <div class="family-icon"><i class="fa-solid fa-tree"></i></div>
+              <span class="family-occasion">Trabalho • Formal</span>
+            </div>
+            <h3 class="family-name">Amadeirados</h3>
+            <p class="family-desc">Elegância clássica que passa seriedade, confiança e presença sem exageros.</p>
+            <div class="notes-wrap">
+              <span class="note-tag">Cedro</span>
+              <span class="note-tag">Sândalo</span>
+              <span class="note-tag">Vetiver</span>
+              <span class="note-tag">Oud</span>
+            </div>
+            <a href="consultor.html?f=AMADEIRADO" class="family-link">Ver perfumes amadeirados <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+          <div class="family-card">
+            <div class="family-top">
+              <div class="family-icon"><i class="fa-solid fa-fire"></i></div>
+              <span class="family-occasion">Noite • Frio</span>
+            </div>
+            <h3 class="family-name">Orientais (Doces)</h3>
+            <p class="family-desc">Quentes, envolventes e com alta fixação. Feitos para encontros, festas e climas amenos.</p>
+            <div class="notes-wrap">
+              <span class="note-tag">Baunilha</span>
+              <span class="note-tag">Fava Tonka</span>
+              <span class="note-tag">Âmbar</span>
+              <span class="note-tag">Canela</span>
+            </div>
+            <a href="consultor.html?f=ORIENTAL" class="family-link">Ver perfumes doces <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+          <div class="family-card">
+            <div class="family-top">
+              <div class="family-icon"><i class="fa-solid fa-leaf"></i></div>
+              <span class="family-occasion">Versátil • Assinatura</span>
+            </div>
+            <h3 class="family-name">Aromáticos (Fougère)</h3>
+            <p class="family-desc">Mistura equilibrada de ervas e frescor. O estilo coringa que funciona em qualquer ocasião.</p>
+            <div class="notes-wrap">
+              <span class="note-tag">Lavanda</span>
+              <span class="note-tag">Hortelã</span>
+              <span class="note-tag">Sálvia</span>
+              <span class="note-tag">Alecrim</span>
+            </div>
+            <a href="consultor.html?f=AROMATICO" class="family-link">Ver perfumes aromáticos <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+          <div class="family-card">
+            <div class="family-top">
+              <div class="family-icon"><i class="fa-solid fa-spa"></i></div>
+              <span class="family-occasion">Elegante • Eventos</span>
+            </div>
+            <h3 class="family-name">Florais</h3>
+            <p class="family-desc">Do romântico ao sensual. Presentes tanto em femininos marcantes quanto em árabes compartilháveis.</p>
+            <div class="notes-wrap">
+              <span class="note-tag">Jasmim</span>
+              <span class="note-tag">Rosa</span>
+              <span class="note-tag">Flor de Laranjeira</span>
+              <span class="note-tag">Íris</span>
+            </div>
+            <a href="consultor.html?f=FLORAL" class="family-link">Ver perfumes florais <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+          <div class="family-card">
+            <div class="family-top">
+              <div class="family-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <span class="family-occasion">Noturno • Intenso</span>
+            </div>
+            <h3 class="family-name">Couro</h3>
+            <p class="family-desc">Notas secas, esfumaçadas e luxuosas. Perfumes de personalidade forte para quem quer se destacar.</p>
+            <div class="notes-wrap">
+              <span class="note-tag">Couro</span>
+              <span class="note-tag">Camurça</span>
+              <span class="note-tag">Tabaco</span>
+              <span class="note-tag">Bétula</span>
+            </div>
+            <a href="consultor.html?f=COURO" class="family-link">Ver perfumes de couro <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. APLICAÇÃO E CONSERVAÇÃO -->
+      <section class="guide-block">
+        <p class="section-kicker">CUIDADOS ESSENCIAIS</p>
+        <h2 class="section-heading">Como Fazer seu Perfume Render Mais</h2>
+        <p class="section-sub">Quatro hábitos simples que preservam o frasco e melhoram a performance na pele.</p>
+
+        <div class="tips-grid">
+          <div class="tip-card">
+            <i class="fa-solid fa-droplet"></i>
+            <h4>Hidrate a pele antes</h4>
+            <p>Pele seca absorve e evapora a fragrância mais rápido. Um hidratante neutro antes das borrifadas prolonga a fixação.</p>
+          </div>
+
+          <div class="tip-card">
+            <i class="fa-solid fa-hand-sparkles"></i>
+            <h4>Não esfregue os pulsos</h4>
+            <p>O atrito aquece a pele e quebra as notas de saída antes da hora, alterando a evolução natural do perfume.</p>
+          </div>
+
+          <div class="tip-card">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h4>Pontos de pulsação</h4>
+            <p>Aplique atrás das orelhas, laterais do pescoço, nuca e dobras dos braços — onde o calor corporal difunde o aroma.</p>
+          </div>
+
+          <div class="tip-card">
+            <i class="fa-solid fa-box-archive"></i>
+            <h4>Longe do banheiro</h4>
+            <p>Luz solar, calor e umidade oxidam o líquido. Guarde o frasco em local fresco, seco e de preferência na caixa.</p>
+          </div>
+        </div>
+
+        <div class="back-btn-container">
+          <a href="consultor.html" class="btn-cta-gold">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Descobrir meu perfume ideal
+          </a>
+        </div>
+      </section>
+
     </div>
-  </section>
-
-  <!-- FAMÍLIAS & NOTAS -->
-  <section class="families-section">
-    <h2 class="section-heading">Guia de Famílias &amp; Notas</h2>
-    <p class="section-sub">Descubra qual combina com sua personalidade.</p>
-
-    <div class="families-grid">
-      <div class="family-card">
-        <div class="family-icon"><i class="fa-regular fa-sun"></i></div>
-        <h3 class="family-name">Cítricos &amp; Frescos</h3>
-        <p class="family-desc">
-          Energia pura. São perfumes leves, ideais para o calor, academia ou trabalho.
-          Trazem sensação de limpeza e banho tomado.
-        </p>
-        <div class="notes-wrap">
-          <span class="note-tag">Limão Siciliano</span>
-          <span class="note-tag">Bergamota</span>
-          <span class="note-tag">Laranja</span>
-          <span class="note-tag">Notas Oceânicas</span>
-        </div>
-      </div>
-
-      <div class="family-card">
-        <div class="family-icon"><i class="fa-solid fa-tree"></i></div>
-        <h3 class="family-name">Amadeirados</h3>
-        <p class="family-desc">
-          Sinônimo de elegância e masculinidade clássica. Passam seriedade, confiança e maturidade.
-          Perfeitos para escritório ou encontros formais.
-        </p>
-        <div class="notes-wrap">
-          <span class="note-tag">Cedro</span>
-          <span class="note-tag">Sândalo</span>
-          <span class="note-tag">Vetiver</span>
-          <span class="note-tag">Oud</span>
-        </div>
-      </div>
-
-      <div class="family-card">
-        <div class="family-icon"><i class="fa-solid fa-fire"></i></div>
-        <h3 class="family-name">Orientais (Doces)</h3>
-        <p class="family-desc">
-          Sedução e mistério. São perfumes quentes, intensos e com alta fixação.
-          Ideais para a noite, encontros românticos e dias frios.
-        </p>
-        <div class="notes-wrap">
-          <span class="note-tag">Baunilha</span>
-          <span class="note-tag">Fava Tonka</span>
-          <span class="note-tag">Âmbar</span>
-          <span class="note-tag">Canela</span>
-        </div>
-      </div>
-
-      <div class="family-card">
-        <div class="family-icon"><i class="fa-solid fa-leaf"></i></div>
-        <h3 class="family-name">Aromáticos (Fougère)</h3>
-        <p class="family-desc">
-          O clássico "cheiro de homem". Uma mistura de ervas e frescor que agrada todo mundo.
-          É o tipo de perfume "coringa" que serve para tudo.
-        </p>
-        <div class="notes-wrap">
-          <span class="note-tag">Lavanda</span>
-          <span class="note-tag">Hortelã</span>
-          <span class="note-tag">Sálvia</span>
-          <span class="note-tag">Alecrim</span>
-        </div>
-      </div>
-
-      <div class="family-card">
-        <div class="family-icon"><i class="fa-solid fa-spa"></i></div>
-        <h3 class="family-name">Florais</h3>
-        <p class="family-desc">
-          Podem ser românticos (rosas) ou sensuais (jasmim). Não são exclusivos femininos!
-          Muitos perfumes árabes masculinos usam rosas negras para dar luxo.
-        </p>
-        <div class="notes-wrap">
-          <span class="note-tag">Jasmim</span>
-          <span class="note-tag">Rosa</span>
-          <span class="note-tag">Flor de Laranjeira</span>
-          <span class="note-tag">Íris</span>
-        </div>
-      </div>
-
-      <div class="family-card">
-        <div class="family-icon"><i class="fa-solid fa-briefcase"></i></div>
-        <h3 class="family-name">Couro</h3>
-        <p class="family-desc">
-          Notas secas que lembram jaqueta de couro, fumaça ou o interior de um carro de luxo.
-          São perfumes de personalidade muito forte e marcante.
-        </p>
-        <div class="notes-wrap">
-          <span class="note-tag">Couro</span>
-          <span class="note-tag">Camurça</span>
-          <span class="note-tag">Tabaco</span>
-          <span class="note-tag">Bétula</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="back-btn-container">
-      <a href="consultor.html" class="btn-cta-navy">
-        <i class="fa-solid fa-wand-magic-sparkles"></i>
-        Descobrir meu perfume ideal
-      </a>
-    </div>
-  </section>
+  </main>
 
   <!-- RODAPÉ -->
   <footer class="site-footer">
@@ -851,20 +1151,7 @@
           <a href="contato.html" class="footer-link">Contato</a>
         </div>
       </div>
-      <div class="payment-bar-container">
-        <div class="payment-text">FORMAS DE PAGAMENTO</div>
-        <div class="payment-icons">
-          <img src="mastercard.png" alt="Mastercard">
-          <img src="visa.png" alt="Visa">
-          <img src="amex.png" alt="Amex">
-          <img src="elo.png" alt="Elo">
-          <img src="pix.png" alt="Pix">
-        </div>
-        <div class="security-badge-css">
-          <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
-          <div class="security-text-css"><span>SITE</span> <strong>100% SEGURO</strong></div>
-        </div>
-      </div>
+
       <p class="footer-copy">Copyright ZEIDAN PARFUM - 2026. Todos os direitos reservados.</p>
     </div>
   </footer>
@@ -874,6 +1161,48 @@
       const nav = document.getElementById('mobileNavBar');
       if (nav) nav.classList.toggle('mobile-open');
     }
+
+    const FASES_GUIA = {
+      topo: {
+        kicker: 'PRIMEIROS 15 A 30 MINUTOS',
+        titulo: 'Saída • A primeira impressão',
+        desc: 'É o cheiro que você sente assim que borrifa. Composto por moléculas leves e voláteis que chamam atenção de imediato e preparam o terreno para o corpo da fragrância.',
+        notas: ['Bergamota', 'Limão Siciliano', 'Hortelã', 'Maçã Verde', 'Lavanda', 'Pimenta Rosa']
+      },
+      coracao: {
+        kicker: 'DE 2 A 4 HORAS NA PELE',
+        titulo: 'Coração • A alma do perfume',
+        desc: 'Aparece quando o frescor inicial acalma. É a fase que define a identidade real do perfume — por isso vale sempre esperar 20 minutos antes de julgar uma fragrância.',
+        notas: ['Jasmim', 'Rosa', 'Canela', 'Cardamomo', 'Íris', 'Gerânio']
+      },
+      fundo: {
+        kicker: 'DE 5 ATÉ 12 HORAS+',
+        titulo: 'Fundo • Fixação e rastro',
+        desc: 'São as moléculas mais densas e oleosas que grudam na pele e na roupa. É o que garante longevidade e o rastro marcante que fica no ar.',
+        notas: ['Baunilha', 'Âmbar', 'Oud', 'Cedro', 'Sândalo', 'Couro', 'Fava Tonka', 'Almíscar']
+      }
+    };
+
+    function selecionarFaseGuia(fase, btnEl) {
+      document.querySelectorAll('.pyramid-step-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const dados = FASES_GUIA[fase] || FASES_GUIA.topo;
+      const panel = document.getElementById('pyramid-panel');
+      if (!panel) return;
+
+      panel.innerHTML = `
+        <p class="pyramid-panel-kicker">${dados.kicker}</p>
+        <h3 class="pyramid-panel-title">${dados.titulo}</h3>
+        <p class="pyramid-panel-desc">${dados.desc}</p>
+        <span class="pyramid-panel-notes-label">Exemplos comuns nessa fase</span>
+        <div class="notes-wrap">
+          ${dados.notas.map(n => `<span class="note-tag">${n}</span>`).join('')}
+        </div>
+      `;
+    }
+
+    selecionarFaseGuia('topo', document.querySelector('.pyramid-step-btn'));
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth.js"></script>

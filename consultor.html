@@ -156,100 +156,157 @@
     }
 
     /* =====================================================
-       ÁREA DO CONSULTOR / QUIZ
+       CONSULTOR OLFATIVO — PALCO INTERATIVO (ESTILO ANATOMIA)
        ===================================================== */
     .quiz-section {
-      min-height: calc(100vh - 220px);
+      min-height: calc(100vh - 200px);
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 48px 20px;
-      background: var(--bg-soft);
+      padding: 40px 20px 60px;
+      background: radial-gradient(circle at 50% 0%, #0b2049 0%, #04122d 55%, #020a1a 100%);
     }
 
-    .quiz-container {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 20px;
-      padding: 42px 36px;
-      max-width: 660px;
+    .quiz-stage {
       width: 100%;
-      text-align: center;
-      box-shadow: 0 12px 36px rgba(4, 23, 57, 0.07);
+      max-width: 1180px;
+      background: radial-gradient(circle at 22% 55%, #0d2658 0%, #061533 52%, #030c1f 100%);
+      border: 1px solid rgba(212, 180, 117, 0.24);
+      border-radius: 24px;
+      padding: 40px 44px;
+      color: #f6f8fc;
+      box-shadow: 0 24px 60px rgba(4, 23, 57, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-stage-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d4b475;
+      margin: 0 0 6px 0;
+    }
+
+    .quiz-stage-title {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: -0.02em;
     }
 
     .quiz-step {
       display: none;
-      animation: fadeIn 0.35s ease;
+      animation: fadeStage 0.35s ease;
     }
 
     .quiz-step.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @keyframes fadeStage {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .quiz-icon-badge {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: rgba(4, 23, 57, 0.06);
-      color: var(--navy-main);
-      display: inline-flex;
+    /* Layout 2 colunas durante o quiz */
+    .quiz-split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 44px;
       align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      margin-bottom: 18px;
+      min-height: 360px;
     }
 
-    .quiz-icon-badge.success {
-      background: #dcfce7;
-      color: var(--pix-green);
-    }
-
-    .quiz-step-label {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--navy-main);
-      background: rgba(4, 23, 57, 0.07);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .quiz-title {
-      color: #111827;
-      font-size: 28px;
-      font-weight: 800;
-      margin: 0 0 10px 0;
+    .quiz-left {
+      text-align: left;
     }
 
     .quiz-desc {
-      color: var(--text-muted);
+      color: rgba(226, 234, 248, 0.76);
       font-size: 15px;
       line-height: 1.6;
-      max-width: 460px;
-      margin: 0 auto 30px;
+      margin: 14px 0 26px 0;
+      max-width: 420px;
+    }
+
+    .quiz-progress {
+      width: 100%;
+      max-width: 320px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 18px 0 14px 0;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b89146 0%, #f0d592 100%);
+      transition: width 0.35s ease;
+    }
+
+    .quiz-step-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-back-btn {
+      background: none;
+      border: none;
+      color: rgba(226, 234, 248, 0.7);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+      transition: color 0.2s;
+    }
+
+    .quiz-back-btn:hover {
+      color: #e5c478;
+    }
+
+    .quiz-step-count {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5c478;
     }
 
     .quiz-question {
-      font-size: 22px;
-      font-weight: 800;
-      color: #111827;
-      margin: 0 0 26px 0;
-      line-height: 1.3;
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 18px 0;
+      line-height: 1.25;
+    }
+
+    /* Chips do perfil montado ao vivo */
+    .live-profile-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .live-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #f5dfb0;
+      background: rgba(212, 180, 117, 0.12);
+      border: 1px solid rgba(212, 180, 117, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
     .options-grid {
@@ -263,104 +320,490 @@
     }
 
     .quiz-option {
-      background: #ffffff;
-      border: 1.5px solid #d1d5db;
-      color: var(--text-dark);
-      padding: 22px 16px;
-      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(212, 180, 117, 0.22);
+      color: #f6f8fc;
+      padding: 24px 18px;
+      border-radius: 16px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      align-items: flex-start;
+      text-align: left;
+      gap: 6px;
     }
 
     .quiz-option i {
-      font-size: 24px;
-      color: var(--navy-main);
-      transition: color 0.2s ease;
+      font-size: 20px;
+      color: #e5c478;
+      margin-bottom: 6px;
+      transition: transform 0.2s ease;
     }
 
     .quiz-option span {
       font-size: 12px;
       font-weight: 400;
-      color: var(--text-muted);
-      transition: color 0.2s ease;
+      color: rgba(226, 234, 248, 0.66);
+      line-height: 1.4;
     }
 
     .quiz-option:hover {
-      background: var(--navy-main);
-      color: #ffffff;
-      border-color: var(--navy-main);
+      background: rgba(212, 180, 117, 0.12);
+      border-color: #e5c478;
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(4, 23, 57, 0.16);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
     }
 
-    .quiz-option:hover i,
-    .quiz-option:hover span {
-      color: #ffffff;
+    .quiz-option:hover i {
+      transform: scale(1.1);
     }
 
-    .quiz-option:hover span {
-      opacity: 0.85;
-    }
-
-    /* Botões principais */
-    .btn-primary-navy {
+    /* Botões */
+    .btn-gold {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--navy-main);
-      color: #ffffff;
+      background: #e5c478;
+      color: #041739;
       border: none;
       border-radius: 999px;
-      padding: 14px 32px;
+      padding: 13px 28px;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
+      transition: filter 0.2s, transform 0.15s;
     }
 
-    .btn-primary-navy:hover {
-      background: var(--navy-hover);
+    .btn-gold:hover {
+      filter: brightness(1.08);
       transform: translateY(-1px);
     }
 
-    .btn-secondary-outline {
+    .btn-ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      background: #ffffff;
-      color: var(--navy-main);
-      border: 1.5px solid #d1d5db;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(246, 248, 252, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
-      padding: 12px 28px;
+      padding: 10px 18px;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
     }
 
-    .btn-secondary-outline:hover {
-      border-color: var(--navy-main);
-      background: #f3f6fb;
+    .btn-ghost:hover {
+      border-color: #e5c478;
+      color: #ffffff;
+      background: rgba(212, 180, 117, 0.1);
     }
 
-    /* Resultados */
+    .btn-wa-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: rgba(22, 163, 74, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-wa-pill:hover {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    /* =====================================================
+       TELA DE RESULTADO — ESTILO ANATOMIA DO PERFUME
+       ===================================================== */
+    .result-top-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .result-profile-summary {
+      font-size: 12.5px;
+      color: rgba(226, 234, 248, 0.68);
+      margin: 6px 0 0 0;
+    }
+
+    /* Abas de categoria em linha com sublinhado dourado */
+    .result-cat-tabs {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .result-cat-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .result-cat-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: rgba(226, 234, 248, 0.62);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 10px 2px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .result-cat-tab:hover {
+      color: #ffffff;
+    }
+
+    .result-cat-tab.active {
+      color: #ffffff;
+      border-bottom-color: #e5c478;
+    }
+
+    /* Pílulas seletoras dos perfumes (igual aos cards do topo na Anatomia) */
+    .match-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 28px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 180, 117, 0.35) transparent;
+    }
+
+    .match-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 245px;
+      max-width: 270px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 8px 16px 8px 8px;
+      cursor: pointer;
+      text-align: left;
+      color: #f6f8fc;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .match-pill:hover {
+      border-color: rgba(212, 180, 117, 0.55);
+      background: rgba(212, 180, 117, 0.08);
+    }
+
+    .match-pill.active {
+      border-color: #e5c478;
+      background: rgba(212, 180, 117, 0.14);
+      box-shadow: 0 0 0 1px rgba(229, 196, 120, 0.25);
+    }
+
+    .match-pill-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 4px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .match-pill-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .match-pill-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .match-pill-sub {
+      display: block;
+      font-size: 11px;
+      color: rgba(226, 234, 248, 0.68);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .match-pill-more {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(212, 180, 117, 0.45);
+      color: #e5c478;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .match-pill-more:hover {
+      background: rgba(212, 180, 117, 0.12);
+    }
+
+    /* Palco principal do perfume selecionado */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .showcase-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      position: relative;
+    }
+
+    .showcase-arch {
+      position: relative;
+      width: 240px;
+      height: 295px;
+      border-radius: 999px 999px 20px 20px;
+      border: 1.5px solid rgba(212, 180, 117, 0.55);
+      background: radial-gradient(circle at 50% 42%, #ffffff 58%, #f1ede4 100%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 0 28px rgba(4, 23, 57, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 22px 22px;
+      flex-shrink: 0;
+    }
+
+    .showcase-arch::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 999px 999px 26px 26px;
+      border: 1px solid rgba(212, 180, 117, 0.18);
+      pointer-events: none;
+    }
+
+    .showcase-match-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e5c478;
+      color: #041739;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .showcase-img-frame {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .showcase-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    /* Seletor interativo Saída / Coração / Fundo */
+    .pyramid-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pyramid-btn {
+      background: none;
+      border: none;
+      border-left: 2px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 0 4px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .pyramid-btn strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.45);
+      transition: color 0.2s;
+    }
+
+    .pyramid-btn span {
+      display: block;
+      font-size: 11.5px;
+      color: rgba(226, 234, 248, 0.4);
+      margin-top: 2px;
+    }
+
+    .pyramid-btn:hover strong {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .pyramid-btn.active {
+      border-left-color: #e5c478;
+    }
+
+    .pyramid-btn.active strong {
+      color: #ffffff;
+    }
+
+    .pyramid-btn.active span {
+      color: #e5c478;
+    }
+
+    /* Coluna direita de detalhes */
+    .showcase-details {
+      text-align: left;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      padding-left: 34px;
+    }
+
+    .showcase-acordes {
+      font-size: 12.5px;
+      color: #e5c478;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+    }
+
+    .showcase-layer-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 6px 0;
+      line-height: 1.2;
+    }
+
+    .showcase-product-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(226, 234, 248, 0.78);
+      margin: 0 0 14px 0;
+    }
+
+    .showcase-notes-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 22px 0;
+    }
+
+    .note-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f6f8fc;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .showcase-footer-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .showcase-meta-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(226, 234, 248, 0.55);
+      margin-bottom: 4px;
+    }
+
+    .showcase-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .showcase-pix {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4ade80;
+      margin-top: 2px;
+    }
+
+    .no-match-msg {
+      display: none;
+      color: #f5dfb0;
+      font-size: 13.5px;
+      margin: 0 0 16px 0;
+      text-align: left;
+    }
+
     .loading-state {
-      color: var(--navy-main);
-      padding: 36px 16px;
+      color: #e5c478;
+      padding: 60px 16px;
+      text-align: center;
       font-size: 16px;
       font-weight: 600;
     }
@@ -371,122 +814,77 @@
       display: block;
     }
 
-    .result-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 20px;
-    }
-
-    .result-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 14px 16px;
+    .result-bottom-actions {
       display: flex;
       align-items: center;
-      gap: 16px;
-      text-align: left;
-      color: var(--text-dark);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .result-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--navy-main);
-      box-shadow: 0 8px 22px rgba(4, 23, 57, 0.08);
-    }
-
-    .result-img {
-      width: 78px;
-      height: 78px;
-      object-fit: contain;
-      flex-shrink: 0;
-      background: #ffffff;
-      border-radius: 8px;
-    }
-
-    .result-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-    }
-
-    .match-tag {
-      background: #dcfce7;
-      color: #166534;
-      font-size: 10.5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .match-tag.fallback {
-      background: rgba(4, 23, 57, 0.08);
-      color: var(--navy-main);
-    }
-
-    .result-info h4 {
-      margin: 2px 0 0 0;
-      font-size: 15px;
-      font-weight: 700;
-      color: #111827;
-      line-height: 1.3;
-    }
-
-    .result-brand {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin: 0;
-    }
-
-    .result-price-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    .result-price {
-      font-size: 15px;
-      font-weight: 800;
-      color: #111827;
-    }
-
-    .result-pix {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--pix-green);
-    }
-
-    .result-arrow {
-      color: #9ca3af;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-
-    .no-match-msg {
-      display: none;
-      color: var(--text-muted);
-      font-size: 14px;
-      margin: 0 0 16px 0;
-    }
-
-    .result-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
       margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .result-bottom-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .quiz-stage {
+        padding: 26px 20px;
+        border-radius: 18px;
+      }
+
+      .quiz-split,
+      .showcase-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .showcase-visual {
+        flex-direction: column;
+      }
+
+      .pyramid-nav {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+      }
+
+      .pyramid-btn {
+        border-left: none;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+        padding: 6px 8px;
+        text-align: center;
+      }
+
+      .pyramid-btn.active {
+        border-bottom-color: #e5c478;
+      }
+
+      .showcase-details {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-left: 0;
+        padding-top: 22px;
+      }
+
+      .options-grid,
+      .options-grid.cols-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .result-bottom-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .result-bottom-left {
+        flex-direction: column;
+      }
     }
 
     /* =====================================================
@@ -709,6 +1107,12 @@
         flex-direction: column;
         gap: 14px;
       }
+
+      .result-actions .btn-primary-navy,
+      .result-actions .btn-secondary-outline,
+      .result-actions .btn-whatsapp-consultor {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -745,105 +1149,198 @@
 
   <main>
     <section class="quiz-section">
-      <div class="quiz-container">
+      <div class="quiz-stage">
 
         <!-- INÍCIO -->
         <div id="step-0" class="quiz-step active">
-          <div class="quiz-icon-badge">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <div class="quiz-split">
+            <div class="quiz-left">
+              <p class="quiz-stage-kicker">CURADORIA OLFATIVA</p>
+              <h1 class="quiz-stage-title">Consultor Olfativo</h1>
+              <p class="quiz-desc">
+                Responda 4 perguntas rápidas e explore os perfumes do nosso catálogo que mais combinam com a sua assinatura.
+              </p>
+              <button class="btn-gold" type="button" onclick="nextStep(1)">
+                Começar Curadoria <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+            <div class="showcase-visual">
+              <div class="showcase-arch">
+                <span class="showcase-match-badge">ZEIDAN PARFUM</span>
+                <div class="showcase-img-frame" style="background: rgba(255,255,255,0.04); border-color: rgba(212,180,117,0.3);">
+                  <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 48px; color: #e5c478;"></i>
+                </div>
+              </div>
+            </div>
           </div>
-          <h1 class="quiz-title">Consultor Olfativo</h1>
-          <p class="quiz-desc">
-            Responda 3 perguntas rápidas e encontre os perfumes do nosso catálogo que mais combinam com você.
-          </p>
-          <button class="btn-primary-navy" type="button" onclick="nextStep(1)">
-            Começar Agora
-          </button>
         </div>
 
         <!-- PERGUNTA 1 -->
         <div id="step-1" class="quiz-step">
-          <span class="quiz-step-label">Pergunta 1 de 3</span>
-          <div class="quiz-question">Para quem é o perfume?</div>
-          <div class="options-grid cols-3">
-            <button class="quiz-option" type="button" onclick="selectAnswer('genero', 'MASCULINO', 2)">
-              <i class="fa-solid fa-person"></i>
-              Masculino
-            </button>
-            <button class="quiz-option" type="button" onclick="selectAnswer('genero', 'FEMININO', 2)">
-              <i class="fa-solid fa-person-dress"></i>
-              Feminino
-            </button>
-            <button class="quiz-option" type="button" onclick="selectAnswer('genero', 'UNISSEX', 2)">
-              <i class="fa-solid fa-user-group"></i>
-              Compartilhável
-            </button>
+          <div class="quiz-split">
+            <div class="quiz-left">
+              <p class="quiz-stage-kicker">CURADORIA OLFATIVA</p>
+              <div class="quiz-step-meta">
+                <button class="quiz-back-btn" type="button" onclick="nextStep(0)"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                <span class="quiz-step-count">Etapa 1 de 4</span>
+              </div>
+              <h2 class="quiz-question">Para quem é o perfume?</h2>
+              <div class="quiz-progress"><div class="quiz-progress-fill" style="width: 25%;"></div></div>
+              <div class="live-profile-chips" data-live-chips></div>
+            </div>
+            <div class="options-grid cols-3">
+              <button class="quiz-option" type="button" onclick="selectAnswer('genero', 'MASCULINO', 2)">
+                <i class="fa-solid fa-person"></i>
+                Masculino
+                <span>Presença e personalidade</span>
+              </button>
+              <button class="quiz-option" type="button" onclick="selectAnswer('genero', 'FEMININO', 2)">
+                <i class="fa-solid fa-person-dress"></i>
+                Feminino
+                <span>Elegância e destaque</span>
+              </button>
+              <button class="quiz-option" type="button" onclick="selectAnswer('genero', 'UNISSEX', 2)">
+                <i class="fa-solid fa-user-group"></i>
+                Compartilhável
+                <span>Sem rótulos</span>
+              </button>
+            </div>
           </div>
         </div>
 
         <!-- PERGUNTA 2 -->
         <div id="step-2" class="quiz-step">
-          <span class="quiz-step-label">Pergunta 2 de 3</span>
-          <div class="quiz-question">Qual a "vibe" que você busca?</div>
-          <div class="options-grid">
-            <button class="quiz-option" type="button" onclick="selectAnswer('vibe', 'FRESCO', 3)">
-              <i class="fa-solid fa-wind"></i>
-              Fresco / Dia a dia
-              <span>Cítricos, Aquáticos, Leves</span>
-            </button>
-            <button class="quiz-option" type="button" onclick="selectAnswer('vibe', 'DOCE', 3)">
-              <i class="fa-solid fa-candy-cane"></i>
-              Doce / Marcante
-              <span>Baunilha, Frutado, Gourmand</span>
-            </button>
-            <button class="quiz-option" type="button" onclick="selectAnswer('vibe', 'ELEGANTE', 3)">
-              <i class="fa-solid fa-briefcase"></i>
-              Elegante / Trabalho
-              <span>Amadeirado, Floral, Sofisticado</span>
-            </button>
-            <button class="quiz-option" type="button" onclick="selectAnswer('vibe', 'SEDUCAO', 3)">
-              <i class="fa-solid fa-fire"></i>
-              Sedução / Noite
-              <span>Especiado, Couro, Intenso</span>
-            </button>
+          <div class="quiz-split">
+            <div class="quiz-left">
+              <p class="quiz-stage-kicker">CURADORIA OLFATIVA</p>
+              <div class="quiz-step-meta">
+                <button class="quiz-back-btn" type="button" onclick="nextStep(1)"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                <span class="quiz-step-count">Etapa 2 de 4</span>
+              </div>
+              <h2 class="quiz-question">Qual a "vibe" que você busca?</h2>
+              <div class="quiz-progress"><div class="quiz-progress-fill" style="width: 50%;"></div></div>
+              <div class="live-profile-chips" data-live-chips></div>
+            </div>
+            <div class="options-grid">
+              <button class="quiz-option" type="button" onclick="selectAnswer('vibe', 'FRESCO', 3)">
+                <i class="fa-solid fa-wind"></i>
+                Fresco / Dia a dia
+                <span>Cítricos, Aquáticos, Leves</span>
+              </button>
+              <button class="quiz-option" type="button" onclick="selectAnswer('vibe', 'DOCE', 3)">
+                <i class="fa-solid fa-candy-cane"></i>
+                Doce / Marcante
+                <span>Baunilha, Frutado, Gourmand</span>
+              </button>
+              <button class="quiz-option" type="button" onclick="selectAnswer('vibe', 'ELEGANTE', 3)">
+                <i class="fa-solid fa-briefcase"></i>
+                Elegante / Trabalho
+                <span>Amadeirado, Floral, Sofisticado</span>
+              </button>
+              <button class="quiz-option" type="button" onclick="selectAnswer('vibe', 'SEDUCAO', 3)">
+                <i class="fa-solid fa-fire"></i>
+                Sedução / Noite
+                <span>Especiado, Couro, Intenso</span>
+              </button>
+            </div>
           </div>
         </div>
 
         <!-- PERGUNTA 3 -->
         <div id="step-3" class="quiz-step">
-          <span class="quiz-step-label">Pergunta 3 de 3</span>
-          <div class="quiz-question">Você prefere qual intensidade?</div>
-          <div class="options-grid">
-            <button class="quiz-option" type="button" onclick="processResults('MODERADO')">
-              <i class="fa-regular fa-circle"></i>
-              Discreto
-              <span>Para sentir de perto</span>
-            </button>
-            <button class="quiz-option" type="button" onclick="processResults('INTENSO')">
-              <i class="fa-solid fa-circle-dot"></i>
-              Bomba!
-              <span>Para deixar rastro</span>
-            </button>
+          <div class="quiz-split">
+            <div class="quiz-left">
+              <p class="quiz-stage-kicker">CURADORIA OLFATIVA</p>
+              <div class="quiz-step-meta">
+                <button class="quiz-back-btn" type="button" onclick="nextStep(2)"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                <span class="quiz-step-count">Etapa 3 de 4</span>
+              </div>
+              <h2 class="quiz-question">Você prefere qual intensidade?</h2>
+              <div class="quiz-progress"><div class="quiz-progress-fill" style="width: 75%;"></div></div>
+              <div class="live-profile-chips" data-live-chips></div>
+            </div>
+            <div class="options-grid">
+              <button class="quiz-option" type="button" onclick="selectAnswer('intensidade', 'MODERADO', 4)">
+                <i class="fa-regular fa-circle"></i>
+                Discreto
+                <span>Para sentir de perto</span>
+              </button>
+              <button class="quiz-option" type="button" onclick="selectAnswer('intensidade', 'INTENSO', 4)">
+                <i class="fa-solid fa-circle-dot"></i>
+                Bomba!
+                <span>Para deixar rastro</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- RESULTADO -->
-        <div id="step-result" class="quiz-step">
-          <div class="quiz-icon-badge success">
-            <i class="fa-solid fa-check"></i>
+        <!-- PERGUNTA 4 -->
+        <div id="step-4" class="quiz-step">
+          <div class="quiz-split">
+            <div class="quiz-left">
+              <p class="quiz-stage-kicker">CURADORIA OLFATIVA</p>
+              <div class="quiz-step-meta">
+                <button class="quiz-back-btn" type="button" onclick="nextStep(3)"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                <span class="quiz-step-count">Etapa 4 de 4</span>
+              </div>
+              <h2 class="quiz-question">Qual faixa de investimento?</h2>
+              <div class="quiz-progress"><div class="quiz-progress-fill" style="width: 100%;"></div></div>
+              <div class="live-profile-chips" data-live-chips></div>
+            </div>
+            <div class="options-grid">
+              <button class="quiz-option" type="button" onclick="processResults('ATE_350')">
+                <i class="fa-solid fa-tag"></i>
+                Até R$ 350
+                <span>Ótimo custo-benefício</span>
+              </button>
+              <button class="quiz-option" type="button" onclick="processResults('350_700')">
+                <i class="fa-solid fa-gem"></i>
+                R$ 350 a R$ 700
+                <span>Clássicos & Designer</span>
+              </button>
+              <button class="quiz-option" type="button" onclick="processResults('ACIMA_700')">
+                <i class="fa-solid fa-crown"></i>
+                Acima de R$ 700
+                <span>Alta perfumaria & Nicho</span>
+              </button>
+              <button class="quiz-option" type="button" onclick="processResults('TODOS')">
+                <i class="fa-solid fa-sparkles"></i>
+                Sem limite
+                <span>Quero ver os melhores</span>
+              </button>
+            </div>
           </div>
-          <h2 class="quiz-title" style="font-size: 24px;">Seus Matches Perfeitos</h2>
+        </div>
+
+        <!-- RESULTADO INTERATIVO -->
+        <div id="step-result" class="quiz-step">
+          <div class="result-top-bar">
+            <div>
+              <p class="quiz-stage-kicker">SEUS MATCHES PERFEITOS</p>
+              <h2 class="quiz-stage-title">Curadoria para Você</h2>
+              <p id="result-profile-summary" class="result-profile-summary"></p>
+            </div>
+          </div>
+
+          <div id="result-cat-tabs" class="result-cat-tabs"></div>
           <p id="no-match" class="no-match-msg"></p>
 
-          <div id="results-container" class="result-grid"></div>
+          <div id="match-pills-row" class="match-pills-row"></div>
+          <div id="results-container"></div>
 
-          <div class="result-actions">
-            <button class="btn-secondary-outline" type="button" onclick="reiniciarQuiz()">
-              Refazer Teste
-            </button>
-            <a href="index.html" class="btn-primary-navy">
-              Ver Loja Completa
-            </a>
+          <div class="result-bottom-actions">
+            <div class="result-bottom-left">
+              <button class="btn-ghost" type="button" onclick="reiniciarQuiz()">
+                <i class="fa-solid fa-rotate-left"></i> Refazer Teste
+              </button>
+              <button id="btn-copy-link" class="btn-ghost" type="button" onclick="copiarLinkResultado()">
+                <i class="fa-solid fa-link"></i> Copiar link
+              </button>
+              <a id="btn-whatsapp-consultor" href="#" target="_blank" rel="noopener" class="btn-wa-pill">
+                <i class="fa-brands fa-whatsapp"></i> Pedir ajuda no WhatsApp
+              </a>
+            </div>
+            <a href="index.html" class="btn-ghost">Ver Loja Completa →</a>
           </div>
         </div>
 
@@ -867,29 +1364,12 @@
         </div>
       </div>
 
-      <div class="payment-bar-container">
-        <div class="payment-text">FORMAS DE PAGAMENTO</div>
-        <div class="payment-icons">
-          <img src="mastercard.png" alt="Mastercard">
-          <img src="visa.png" alt="Visa">
-          <img src="amex.png" alt="Amex">
-          <img src="elo.png" alt="Elo">
-          <img src="pix.png" alt="Pix">
-        </div>
-        <div class="security-badge-css">
-          <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
-          <div class="security-text-css">
-            <span>SITE</span>
-            <strong>100% SEGURO</strong>
-          </div>
-        </div>
-      </div>
-
       <p class="footer-copy">Copyright ZEIDAN PARFUM - 2026. Todos os direitos reservados.</p>
     </div>
   </footer>
 
   <script>
+    const WHATSAPP_NUMERO = '5531971789632';
     function toggleMobileNav() {
       const nav = document.getElementById('mobileNavBar');
       if (nav) nav.classList.toggle('mobile-open');
@@ -899,10 +1379,18 @@
     let respostas = {
       genero: '',
       vibe: '',
-      intensidade: ''
+      intensidade: '',
+      orcamento: ''
     };
     let produtos = [];
     let carregandoDados = null;
+    let ultimoRanking = [];
+    let categoriaAtiva = 'TODAS';
+    let quantidadeExibida = 3;
+    let mensagemAvisoGlobal = '';
+    let foiFallbackGlobal = false;
+    let indiceSelecionado = 0;
+    let nivelPiramideAtivo = 'topo';
 
     function loadData() {
       if (!carregandoDados) {
@@ -917,10 +1405,26 @@
     }
     loadData();
 
+    function atualizarProgresso(step) {
+      const bar = document.getElementById('quizProgress');
+      const fill = document.getElementById('quizProgressFill');
+      if (!bar || !fill) return;
+
+      const mapa = { 1: 25, 2: 50, 3: 75, 4: 100 };
+      if (mapa[step]) {
+        bar.classList.add('visible');
+        fill.style.width = mapa[step] + '%';
+      } else {
+        bar.classList.remove('visible');
+        fill.style.width = '0%';
+      }
+    }
+
     function nextStep(step) {
       document.querySelectorAll('.quiz-step').forEach(el => el.classList.remove('active'));
       const alvo = document.getElementById(`step-${step}`);
       if (alvo) alvo.classList.add('active');
+      atualizarProgresso(step);
     }
 
     function selectAnswer(campo, valor, proximoPasso) {
@@ -928,8 +1432,30 @@
       nextStep(proximoPasso);
     }
 
+    function atualizarChipsAoVivo() {
+      const mapas = {
+        genero: { MASCULINO: 'Masculino', FEMININO: 'Feminino', UNISSEX: 'Compartilhável' },
+        vibe: { FRESCO: 'Fresco', DOCE: 'Doce', ELEGANTE: 'Elegante', SEDUCAO: 'Sedução' },
+        intensidade: { MODERADO: 'Discreto', INTENSO: 'Bomba' }
+      };
+      const chips = [
+        mapas.genero[respostas.genero],
+        mapas.vibe[respostas.vibe],
+        mapas.intensidade[respostas.intensidade]
+      ].filter(Boolean);
+
+      document.querySelectorAll('[data-live-chips]').forEach(el => {
+        el.innerHTML = chips.map(c => `<span class="live-chip">${c}</span>`).join('');
+      });
+    }
+
     function reiniciarQuiz() {
-      respostas = { genero: '', vibe: '', intensidade: '' };
+      respostas = { genero: '', vibe: '', intensidade: '', orcamento: '' };
+      ultimoRanking = [];
+      categoriaAtiva = 'TODAS';
+      quantidadeExibida = 3;
+      sessionStorage.removeItem('zeidan_consultor_estado');
+      window.history.replaceState({}, '', window.location.pathname);
       nextStep(1);
     }
 
@@ -950,6 +1476,29 @@
       const escapado = termo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const regex = new RegExp(`(?:^|[^a-z0-9])${escapado}(?:$|[^a-z0-9])`);
       return regex.test(textoNormalizado);
+    }
+
+    function parsePreco(precoTexto) {
+      if (!precoTexto) return null;
+      const limpo = precoTexto.toString().replace('R$', '').replace(/\./g, '').replace(',', '.').trim();
+      const num = parseFloat(limpo);
+      return isNaN(num) || num <= 0 ? null : num;
+    }
+
+    function detectarCategoriaPerfume(p) {
+      const cat = normalizar(p.Categoria || '');
+      if (cat.includes('arabe')) return 'ARABE';
+      if (cat.includes('nicho')) return 'NICHO';
+      if (cat.includes('designer')) return 'DESIGNER';
+      return 'OUTROS';
+    }
+
+    function dentroDoOrcamento(preco, faixa) {
+      if (!preco || faixa === 'TODOS') return true;
+      if (faixa === 'ATE_350') return preco <= 350;
+      if (faixa === '350_700') return preco > 350 && preco <= 700;
+      if (faixa === 'ACIMA_700') return preco > 700;
+      return true;
     }
 
     function detectarGeneroProduto(p) {
@@ -991,7 +1540,6 @@
       let nivelForte = 0;
       let nivelModerado = 0;
 
-      // Analisa horas no campo Intensidade (ex: "cerca de 8 horas", "10+ horas")
       const matchHoras = txtInt.match(/(\d+)\s*(?:a\s*(\d+)\s*)?h(?:oras?)?/);
       if (matchHoras) {
         const horas = matchHoras[2] ? parseInt(matchHoras[2], 10) : parseInt(matchHoras[1], 10);
@@ -999,14 +1547,12 @@
         else if (horas <= 6) nivelModerado += 1;
       }
 
-      // Termos do campo Intensidade
       const termosFortes = ['forte', 'intenso', 'intensa', 'alta', 'altissima', 'marcante', 'extrema', 'potente', 'bomba', 'longa', 'pesado'];
       const termosModerados = ['suave', 'leve', 'moderado', 'moderada', 'discreto', 'discreta', 'intimista', 'equilibrado', 'equilibrada', 'media', 'fresco'];
 
       if (termosFortes.some(t => temTermo(txtInt, t))) nivelForte += 2;
       if (termosModerados.some(t => temTermo(txtInt, t))) nivelModerado += 2;
 
-      // Pistas secundárias na concentração do nome
       if (['extrait', 'elixir', 'intense', 'absolu', 'le parfum'].some(t => temTermo(txtNome, t))) {
         nivelForte += 1;
       }
@@ -1031,15 +1577,113 @@
       return m ? parseInt(m[1], 10) : null;
     }
 
+    function extrairSeloUso(p) {
+      const txtEstilo = normalizar(p.Estilo || '');
+      const pctDiurno = extrairPercentualEstilo(txtEstilo, 'diurno');
+      const pctNoturno = extrairPercentualEstilo(txtEstilo, 'noturno');
+
+      if (pctDiurno !== null && pctDiurno >= 60) {
+        return { label: 'Mais Diurno', icon: 'fa-sun' };
+      }
+      if (pctNoturno !== null && pctNoturno >= 60) {
+        return { label: 'Mais Noturno', icon: 'fa-moon' };
+      }
+      if (pctDiurno !== null || pctNoturno !== null) {
+        return { label: 'Versátil', icon: 'fa-circle-half-stroke' };
+      }
+      return null;
+    }
+
+    function salvarEstadoEUrl() {
+      const params = new URLSearchParams({
+        g: respostas.genero,
+        v: respostas.vibe,
+        i: respostas.intensidade,
+        o: respostas.orcamento
+      });
+      window.history.replaceState({}, '', `${window.location.pathname}?${params.toString()}`);
+
+      sessionStorage.setItem('zeidan_consultor_estado', JSON.stringify({
+        respostas,
+        categoriaAtiva,
+        quantidadeExibida
+      }));
+    }
+
+    function copiarLinkResultado() {
+      const btn = document.getElementById('btn-copy-link');
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        if (!btn) return;
+        const original = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Link copiado!';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+
+    function extrairTagsMotivo(p, positivos) {
+      const acordesBrutos = (p.Acordes || '')
+        .toString()
+        .split(/[,•/|]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (acordesBrutos.length > 0) {
+        const ordenados = [...acordesBrutos].sort((a, b) => {
+          const matchA = positivos.some(t => normalizar(a).includes(t)) ? 1 : 0;
+          const matchB = positivos.some(t => normalizar(b).includes(t)) ? 1 : 0;
+          return matchB - matchA;
+        });
+        return ordenados.slice(0, 3);
+      }
+
+      const fallbackTags = [];
+      if (p.Familia) fallbackTags.push(p.Familia.toString().trim());
+      if (p.Categoria) fallbackTags.push(p.Categoria.toString().trim());
+      return fallbackTags.slice(0, 2);
+    }
+
+    function montarResumoEWhatsapp() {
+      const labelsGenero = { MASCULINO: 'Masculino', FEMININO: 'Feminino', UNISSEX: 'Compartilhável' };
+      const labelsVibe = { FRESCO: 'Fresco', DOCE: 'Doce / Marcante', ELEGANTE: 'Elegante', SEDUCAO: 'Sedução / Noite' };
+      const labelsInt = { MODERADO: 'Discreto', INTENSO: 'Bomba' };
+      const labelsOrc = { ATE_350: 'Até R$ 350', '350_700': 'R$ 350 a R$ 700', ACIMA_700: 'Acima de R$ 700', TODOS: 'Sem limite' };
+
+      const partes = [
+        labelsGenero[respostas.genero],
+        labelsVibe[respostas.vibe],
+        labelsInt[respostas.intensidade],
+        labelsOrc[respostas.orcamento]
+      ].filter(Boolean);
+
+      const resumoEl = document.getElementById('result-profile-summary');
+      if (resumoEl) {
+        resumoEl.innerText = 'Perfil: ' + partes.join(' • ');
+      }
+
+      const btnWa = document.getElementById('btn-whatsapp-consultor');
+      if (btnWa) {
+        const topNome = ultimoRanking[0] ? ultimoRanking[0].Produto : '';
+        const texto = `Olá! Fiz o Consultor Olfativo no site da Zeidan Parfum.\nMeu perfil: ${partes.join(', ')}.${topNome ? `\nPrincipal sugestão: ${topNome}.` : ''}\nPode me ajudar a escolher?`;
+        btnWa.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
+      }
+    }
+
     // ============================================================
     // MOTOR DE RECOMENDAÇÃO CALIBRADO
     // ============================================================
-    async function processResults(intensidade) {
-      respostas.intensidade = intensidade;
+    async function processResults(orcamento, restaurar = false) {
+      respostas.orcamento = orcamento;
+      if (!restaurar) {
+        categoriaAtiva = 'TODAS';
+        quantidadeExibida = 3;
+      }
 
       document.querySelectorAll('.quiz-step').forEach(el => el.classList.remove('active'));
       document.getElementById('step-result').classList.add('active');
+      atualizarProgresso('result');
+
       document.getElementById('no-match').style.display = 'none';
+      document.getElementById('result-cat-tabs').innerHTML = '';
       document.getElementById('results-container').innerHTML =
         '<div class="loading-state"><i class="fa-solid fa-flask fa-spin"></i>Analisando o catálogo para o seu perfil...</div>';
 
@@ -1091,10 +1735,20 @@
 
         const config = perfilVibe[respostas.vibe] || { positivos: [], opostos: [] };
 
-        // Considera apenas perfumes disponíveis com preço
-        const disponiveis = produtos.filter(p => (p.Preco_Venda || '').toString().trim() !== '');
+        // 1. Apenas perfumes disponíveis com preço (bloqueia cremes, skincare, capilar, etc.)
+        const termosExcluidos = [
+          'creme', 'hidratante', 'locao', 'skincare', 'capilar',
+          'cabelo', 'tratamento', 'sabonete', 'shampoo', 'condicionador',
+          'mascara', 'body splash', 'bodysplash', 'desodorante', 'oleo corporal'
+        ];
 
-        // 1. Filtra por gênero compatível
+        const disponiveis = produtos.filter(p => {
+          if (!parsePreco(p.Preco_Venda)) return false;
+          const catENome = normalizar(`${p.Categoria || ''} ${p.Produto || ''}`);
+          return !termosExcluidos.some(termo => catENome.includes(termo));
+        });
+
+        // 2. Filtra por gênero compatível
         let poolGenero = disponiveis.filter(p => {
           const gen = detectarGeneroProduto(p);
           if (respostas.genero === 'MASCULINO') return gen === 'MASCULINO' || gen === 'UNISSEX';
@@ -1102,13 +1756,20 @@
           return gen === 'UNISSEX';
         });
 
-        // Se pediu Compartilhável e houver menos de 3 unissex no catálogo, libera o restante como reserva
         if (poolGenero.length < 3) {
           poolGenero = disponiveis;
         }
 
-        // 2. Pontuação calibrada
-        const rankeados = poolGenero.map(p => {
+        // 3. Filtra por faixa de preço (com aviso caso não haja na faixa exata)
+        let avisoOrcamento = '';
+        let poolFinal = poolGenero.filter(p => dentroDoOrcamento(parsePreco(p.Preco_Venda), respostas.orcamento));
+        if (poolFinal.length === 0) {
+          poolFinal = poolGenero;
+          avisoOrcamento = 'Não encontramos opções nessa faixa exata de preço, mas estas são as melhores para o seu perfil:';
+        }
+
+        // 4. Pontuação calibrada
+        const rankeados = poolFinal.map(p => {
           const gen = detectarGeneroProduto(p);
           const txtAcordes = normalizar(p.Acordes || '');
           const txtOcasiao = normalizar(p['Ocasião'] || p.Ocasiao || '');
@@ -1116,13 +1777,12 @@
           const txtFamilia = normalizar(p.Familia || '');
           const txtNotas = normalizar(`${p.Notas_Topo || ''} ${p.Notas_Coracao || ''} ${p.Notas_Fundo || ''}`);
           const txtDesc = normalizar(`${p.Produto || ''} ${p.Descricao || ''}`);
+          const seloUso = extrairSeloUso(p);
 
-          // Peso de gênero (prioriza gênero exato sobre unissex)
           let scoreGenero = 0;
           if (gen === respostas.genero) scoreGenero = 25;
           else if (gen === 'UNISSEX') scoreGenero = 10;
 
-          // Peso de Vibe por campo
           let scoreVibe = 0;
           config.positivos.forEach(termo => {
             if (temTermo(txtAcordes, termo)) scoreVibe += 14;
@@ -1131,12 +1791,10 @@
             else if (temTermo(txtDesc, termo)) scoreVibe += 3;
           });
 
-          // Penalidade por acordes opostos
           config.opostos.forEach(termo => {
             if (temTermo(txtAcordes, termo)) scoreVibe -= 8;
           });
 
-          // Bônus / ajuste pelo percentual diurno vs noturno do campo Estilo
           const pctDiurno = extrairPercentualEstilo(txtEstilo, 'diurno');
           const pctNoturno = extrairPercentualEstilo(txtEstilo, 'noturno');
 
@@ -1150,98 +1808,412 @@
             if (pctDiurno !== null && pctDiurno >= 45 && pctDiurno <= 75) scoreVibe += 6;
           }
 
-          // Peso de Intensidade
           const scoreIntensidade = calcularScoreIntensidade(p, respostas.intensidade);
-
           const scoreTotal = scoreGenero + scoreVibe + scoreIntensidade;
-          return { ...p, scoreTotal, scoreVibe };
+          const tagsMotivo = extrairTagsMotivo(p, config.positivos);
+          const catPerfume = detectarCategoriaPerfume(p);
+
+          return { ...p, scoreTotal, scoreVibe, tagsMotivo, catPerfume, seloUso };
         });
 
-        // 3. Mantém apenas quem realmente pontuou na vibe escolhida
         let candidatos = rankeados.filter(p => p.scoreVibe > 0);
         candidatos.sort((a, b) => b.scoreTotal - a.scoreTotal);
 
         if (candidatos.length === 0) {
-          // Fallback: melhores do mesmo gênero
-          const fallback = [...rankeados].sort((a, b) => b.scoreTotal - a.scoreTotal).slice(0, 3);
-          renderResults(fallback, true);
-          return;
+          foiFallbackGlobal = true;
+          mensagemAvisoGlobal = avisoOrcamento || 'Não encontramos um match exato para essa combinação, mas estas opções chegam bem perto:';
+          ultimoRanking = [...rankeados].sort((a, b) => b.scoreTotal - a.scoreTotal).slice(0, 18);
+        } else {
+          foiFallbackGlobal = false;
+          mensagemAvisoGlobal = avisoOrcamento;
+          ultimoRanking = candidatos.slice(0, 24);
         }
 
-        // 4. Seleciona até 3 entre os mais bem pontuados (margem apertada para manter precisão + leve variedade)
-        const melhorNota = candidatos[0].scoreTotal;
-        const margemMinima = melhorNota * 0.78;
-        let topTier = candidatos.filter(p => p.scoreTotal >= margemMinima).slice(0, 6);
+        // Calcula % de afinidade proporcional ao topo do ranking
+        const maxScore = ultimoRanking[0] ? Math.max(ultimoRanking[0].scoreTotal, 1) : 1;
+        ultimoRanking = ultimoRanking.map((item, i) => {
+          const ratio = Math.max(0, Math.min(1, item.scoreTotal / maxScore));
+          const base = foiFallbackGlobal ? 68 + ratio * 16 : 78 + ratio * 20;
+          const afinidade = Math.min(99, Math.max(65, Math.round(base - i * 0.6)));
+          return { ...item, afinidade };
+        });
 
-        if (topTier.length < 3) {
-          topTier = candidatos.slice(0, Math.min(4, candidatos.length));
-        }
+        salvarEstadoEUrl();
+        montarResumoEWhatsapp();
+        renderCategoryTabs();
+        renderFilteredResults();
 
-        // Mantém o 1º colocado fixo ou varia levemente entre os empatados do topo
-        for (let i = topTier.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [topTier[i], topTier[j]] = [topTier[j], topTier[i]];
-        }
-
-        const vencedores = topTier.slice(0, 3).sort((a, b) => b.scoreTotal - a.scoreTotal);
-        renderResults(vencedores, false);
-      }, 900);
+      }, restaurar ? 0 : 750);
     }
 
-    function calcularPix(precoTexto) {
-      if (!precoTexto) return '';
-      const limpo = precoTexto.toString().replace('R$', '').replace(/\./g, '').replace(',', '.').trim();
-      const num = parseFloat(limpo);
-      if (isNaN(num) || num <= 0) return '';
-      return (num * 0.95).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
+    function renderCategoryTabs() {
+      const tabsEl = document.getElementById('result-cat-tabs');
+      if (!tabsEl) return;
 
-    function renderResults(lista, isFallback) {
-      const container = document.getElementById('results-container');
-      const noMatchMsg = document.getElementById('no-match');
-      container.innerHTML = '';
+      const contagens = {
+        TODAS: ultimoRanking.length,
+        ARABE: ultimoRanking.filter(p => p.catPerfume === 'ARABE').length,
+        DESIGNER: ultimoRanking.filter(p => p.catPerfume === 'DESIGNER').length,
+        NICHO: ultimoRanking.filter(p => p.catPerfume === 'NICHO').length
+      };
 
-      if (!lista || lista.length === 0) {
-        noMatchMsg.style.display = 'block';
-        noMatchMsg.innerText = 'Não encontramos perfumes disponíveis no momento. Veja nossa vitrine completa!';
+      const opcoes = [
+        { id: 'TODAS', label: `Todas (${contagens.TODAS})` },
+        { id: 'ARABE', label: `Árabe (${contagens.ARABE})` },
+        { id: 'DESIGNER', label: `Designer (${contagens.DESIGNER})` },
+        { id: 'NICHO', label: `Nicho (${contagens.NICHO})` }
+      ].filter(o => o.id === 'TODAS' || contagens[o.id] > 0);
+
+      if (opcoes.length <= 2) {
+        tabsEl.innerHTML = '';
         return;
       }
 
-      if (isFallback) {
+      tabsEl.innerHTML = opcoes.map(o => `
+        <button type="button" class="result-cat-tab ${categoriaAtiva === o.id ? 'active' : ''}" onclick="filtrarCategoriaResultado('${o.id}')">
+          ${o.label}
+        </button>
+      `).join('');
+    }
+
+    function filtrarCategoriaResultado(cat) {
+      categoriaAtiva = cat;
+      quantidadeExibida = 3;
+      salvarEstadoEUrl();
+      renderCategoryTabs();
+      renderFilteredResults();
+    }
+
+    function verMaisOpcoes() {
+      quantidadeExibida += 3;
+      salvarEstadoEUrl();
+      renderFilteredResults();
+    }
+
+    function calcularPix(precoTexto) {
+      const num = parsePreco(precoTexto);
+      if (!num) return '';
+      return (num * 0.95).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function selecionarMatchPalco(idx) {
+      indiceSelecionado = idx;
+      nivelPiramideAtivo = 'topo';
+      renderFilteredResults();
+    }
+
+    function selecionarNivelPiramide(nivel) {
+      nivelPiramideAtivo = nivel;
+      renderFilteredResults();
+    }
+
+    function renderFilteredResults() {
+      const pillsEl = document.getElementById('match-pills-row');
+      const container = document.getElementById('results-container');
+      const noMatchMsg = document.getElementById('no-match');
+
+      const listaFiltrada = categoriaAtiva === 'TODAS'
+        ? ultimoRanking
+        : ultimoRanking.filter(p => p.catPerfume === categoriaAtiva);
+
+      pillsEl.innerHTML = '';
+      container.innerHTML = '';
+
+      if (!listaFiltrada || listaFiltrada.length === 0) {
         noMatchMsg.style.display = 'block';
-        noMatchMsg.innerText = 'Não encontramos um match exato para essa combinação, mas estas opções chegam bem perto:';
+        noMatchMsg.innerText = 'Não encontramos perfumes disponíveis nessa categoria.';
+        return;
+      }
+
+      if (mensagemAvisoGlobal) {
+        noMatchMsg.style.display = 'block';
+        noMatchMsg.innerText = mensagemAvisoGlobal;
       } else {
         noMatchMsg.style.display = 'none';
       }
 
-      lista.forEach((p, idx) => {
-        const card = document.createElement('a');
-        card.className = 'result-card';
-        card.href = p.id_slug
-          ? `produto.html?id=${p.id_slug}`
-          : `produto.html?id=${encodeURIComponent(p.Produto)}`;
+      const visiveis = listaFiltrada.slice(0, quantidadeExibida);
+      if (indiceSelecionado >= visiveis.length) indiceSelecionado = 0;
 
-        const pixFormatado = calcularPix(p.Preco_Venda);
-        const tagTexto = isFallback
-          ? 'Recomendado'
-          : (idx === 0 ? 'Melhor Match' : 'Ótimo Match');
+      // 1. Pílulas seletoras no topo
+      visiveis.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `match-pill ${idx === indiceSelecionado ? 'active' : ''}`;
+        btn.onclick = () => selecionarMatchPalco(idx);
+        btn.innerHTML = `
+          <img src="${p.Imagem}" alt="${p.Produto}" class="match-pill-thumb">
+          <div class="match-pill-text">
+            <span class="match-pill-name">${p.Produto}</span>
+            <span class="match-pill-sub">${p.afinidade}% match • ${p.Marca || ''}</span>
+          </div>
+        `;
+        pillsEl.appendChild(btn);
+      });
 
-        card.innerHTML = `
-          <img src="${p.Imagem}" alt="${p.Produto}" class="result-img">
-          <div class="result-info">
-            <span class="match-tag ${isFallback ? 'fallback' : ''}">${tagTexto}</span>
-            <h4>${p.Produto}</h4>
-            <p class="result-brand">${p.Marca || ''}</p>
-            <div class="result-price-row">
-              <span class="result-price">${p.Preco_Venda || 'Ver preço'}</span>
-              ${pixFormatado ? `<span class="result-pix">${pixFormatado} no Pix</span>` : ''}
+      const restantes = listaFiltrada.length - visiveis.length;
+      if (restantes > 0) {
+        const btnMais = document.createElement('button');
+        btnMais.type = 'button';
+        btnMais.className = 'match-pill-more';
+        btnMais.innerText = `+ Ver mais (${Math.min(3, restantes)})`;
+        btnMais.onclick = verMaisOpcoes;
+        pillsEl.appendChild(btnMais);
+      }
+
+      // 2. Palco interativo do perfume selecionado
+      const p = visiveis[indiceSelecionado];
+      const pixFormatado = calcularPix(p.Preco_Venda);
+      const linkProduto = p.id_slug
+        ? `produto.html?id=${p.id_slug}`
+        : `produto.html?id=${encodeURIComponent(p.Produto)}`;
+
+      const camadas = {
+        topo: {
+          titulo: 'Saída • Primeiros 15 minutos',
+          notas: p.Notas_Topo || p.Acordes || 'Notas frescas de abertura'
+        },
+        coracao: {
+          titulo: 'Coração • De 2 a 4 horas',
+          notas: p.Notas_Coracao || p.Acordes || 'Corpo aromático da fragrância'
+        },
+        fundo: {
+          titulo: 'Fundo • Rastro final',
+          notas: p.Notas_Fundo || p.Acordes || 'Fixação e assinatura na pele'
+        }
+      };
+
+      const camadaAtual = camadas[nivelPiramideAtivo] || camadas.topo;
+      const listaNotas = camadaAtual.notas
+        .toString()
+        .split(/[,•/|]+/)
+        .map(s => s.trim())
+        .filter(Boolean)
+        .slice(0, 6);
+
+      const seloUsoTexto = p.seloUso ? ` • ${p.seloUso.label}` : '';
+
+      container.innerHTML = `
+        <div class="showcase-grid">
+          <div class="showcase-visual">
+            <div class="showcase-arch">
+              <span class="showcase-match-badge">${p.afinidade}% COMPATÍVEL</span>
+              <div class="showcase-img-frame">
+                <img src="${p.Imagem}" alt="${p.Produto}">
+              </div>
+            </div>
+
+            <div class="pyramid-nav">
+              <button type="button" class="pyramid-btn ${nivelPiramideAtivo === 'topo' ? 'active' : ''}" onclick="selecionarNivelPiramide('topo')">
+                <strong>Saída</strong>
+                <span>Primeiros 15 minutos</span>
+              </button>
+              <button type="button" class="pyramid-btn ${nivelPiramideAtivo === 'coracao' ? 'active' : ''}" onclick="selecionarNivelPiramide('coracao')">
+                <strong>Coração</strong>
+                <span>De 2 a 4 horas</span>
+              </button>
+              <button type="button" class="pyramid-btn ${nivelPiramideAtivo === 'fundo' ? 'active' : ''}" onclick="selecionarNivelPiramide('fundo')">
+                <strong>Fundo</strong>
+                <span>Rastro final</span>
+              </button>
             </div>
           </div>
-          <i class="fa-solid fa-chevron-right result-arrow"></i>
-        `;
-        container.appendChild(card);
-      });
+
+          <div class="showcase-details">
+            <p class="showcase-acordes">${p.Acordes || p.Familia || p.Marca || ''}${seloUsoTexto}</p>
+            <h3 class="showcase-layer-title">${camadaAtual.titulo}</h3>
+            <p class="showcase-product-title">${p.Produto} — ${p.Marca || ''}</p>
+
+            <div class="showcase-notes-list">
+              ${listaNotas.map(n => `<span class="note-pill">${n}</span>`).join('')}
+            </div>
+
+            <div class="showcase-footer-row">
+              <div>
+                <span class="showcase-meta-label">INVESTIMENTO</span>
+                <span class="showcase-price">${p.Preco_Venda || 'Ver preço'}</span>
+                ${pixFormatado ? `<span class="showcase-pix">${pixFormatado} no Pix</span>` : ''}
+              </div>
+              <a href="${linkProduto}" class="btn-gold">Ver perfume →</a>
+            </div>
+          </div>
+        </div>
+      `;
     }
+
+    async function processarPorFamilia(familiaKey) {
+      const FAMILIAS = {
+        CITRICO: {
+          label: 'Cítricos & Frescos',
+          termos: ['citrico', 'limao', 'bergamota', 'laranja', 'tangerina', 'toranja', 'aquatico', 'marinho', 'ozonico', 'fresco', 'neroli', 'mandarina']
+        },
+        AMADEIRADO: {
+          label: 'Amadeirados',
+          termos: ['amadeirado', 'madeira', 'cedro', 'sandalo', 'vetiver', 'oud', 'agarwood', 'patchouli', 'cipreste', 'guaiac', 'musgo']
+        },
+        ORIENTAL: {
+          label: 'Orientais (Doces)',
+          termos: ['oriental', 'baunilha', 'vanilla', 'fava tonka', 'tonka', 'ambar', 'ambarado', 'canela', 'gourmand', 'caramelo', 'praline', 'mel', 'especiado quente']
+        },
+        AROMATICO: {
+          label: 'Aromáticos (Fougère)',
+          termos: ['aromatico', 'fougere', 'lavanda', 'hortela', 'menta', 'salvia', 'alecrim', 'tomilho', 'manjericao', 'herbal', 'verde']
+        },
+        FLORAL: {
+          label: 'Florais',
+          termos: ['floral', 'flor', 'rosa', 'jasmim', 'iris', 'flor de laranjeira', 'tuberosa', 'peonia', 'ylang', 'magnolia', 'gardena', 'violeta', 'heliotropio']
+        },
+        COURO: {
+          label: 'Couro',
+          termos: ['couro', 'camurca', 'tabaco', 'betula', 'esfumacado', 'defumado', 'incenso', 'animalico']
+        }
+      };
+
+      const cfg = FAMILIAS[familiaKey];
+      if (!cfg) return;
+
+      categoriaAtiva = 'TODAS';
+      quantidadeExibida = 3;
+      indiceSelecionado = 0;
+
+      document.querySelectorAll('.quiz-step').forEach(el => el.classList.remove('active'));
+      document.getElementById('step-result').classList.add('active');
+      document.getElementById('no-match').style.display = 'none';
+      document.getElementById('results-container').innerHTML =
+        '<div class="loading-state"><i class="fa-solid fa-flask fa-spin"></i>Filtrando perfumes da família ' + cfg.label + '...</div>';
+
+      if (produtos.length === 0) {
+        await loadData();
+      }
+
+      const termosExcluidos = [
+        'creme', 'hidratante', 'locao', 'skincare', 'capilar',
+        'cabelo', 'tratamento', 'sabonete', 'shampoo', 'condicionador',
+        'mascara', 'body splash', 'bodysplash', 'desodorante', 'oleo corporal'
+      ];
+
+      const disponiveis = produtos.filter(p => {
+        if (!parsePreco(p.Preco_Venda)) return false;
+        const catENome = normalizar(`${p.Categoria || ''} ${p.Produto || ''}`);
+        return !termosExcluidos.some(t => catENome.includes(t));
+      });
+
+      const rankeados = disponiveis.map(p => {
+        const txtFamilia = normalizar(p.Familia || '');
+        const listaAcordes = (p.Acordes || '')
+          .toString()
+          .split(/[,•/|]+/)
+          .map(s => normalizar(s))
+          .filter(Boolean);
+        const txtNotas = normalizar(`${p.Notas_Topo || ''} ${p.Notas_Coracao || ''} ${p.Notas_Fundo || ''}`);
+
+        let score = 0;
+        let ehDominante = false;
+
+        // 1. Peso pela posição dos acordes (1º e 2º definem a identidade do perfume)
+        listaAcordes.forEach((acorde, idx) => {
+          const bateu = cfg.termos.some(t => temTermo(acorde, t));
+          if (!bateu) return;
+
+          if (idx === 0) {
+            score += 40;
+            ehDominante = true;
+          } else if (idx === 1) {
+            score += 25;
+            ehDominante = true;
+          } else if (idx === 2) {
+            score += 10;
+          } else {
+            score += 2;
+          }
+        });
+
+        // 2. Peso se a família principal bater (primeiro termo do campo Familia)
+        const familiaPrincipal = txtFamilia.split(/[\s,/]+/)[0] || '';
+        if (cfg.termos.some(t => temTermo(familiaPrincipal, t))) {
+          score += 30;
+          ehDominante = true;
+        } else if (cfg.termos.some(t => temTermo(txtFamilia, t))) {
+          score += 12;
+        }
+
+        // 3. Notas servem apenas como desempate leve (teto de 10 pontos)
+        let bonusNotas = 0;
+        cfg.termos.forEach(t => {
+          if (temTermo(txtNotas, t)) bonusNotas += 3;
+        });
+        score += Math.min(bonusNotas, 10);
+
+        return {
+          ...p,
+          scoreTotal: score,
+          ehDominante,
+          tagsMotivo: extrairTagsMotivo(p, cfg.termos),
+          catPerfume: detectarCategoriaPerfume(p),
+          seloUso: extrairSeloUso(p)
+        };
+      })
+      .filter(p => p.ehDominante && p.scoreTotal >= 25)
+      .sort((a, b) => b.scoreTotal - a.scoreTotal)
+      .slice(0, 24);
+
+      foiFallbackGlobal = false;
+      mensagemAvisoGlobal = '';
+      const maxScore = rankeados[0] ? Math.max(rankeados[0].scoreTotal, 1) : 1;
+
+      ultimoRanking = rankeados.map((item, i) => {
+        const ratio = Math.max(0, Math.min(1, item.scoreTotal / maxScore));
+        const afinidade = Math.min(99, Math.max(70, Math.round(78 + ratio * 20 - i * 0.5)));
+        return { ...item, afinidade };
+      });
+
+      const resumoEl = document.getElementById('result-profile-summary');
+      if (resumoEl) resumoEl.innerText = 'Família Olfativa: ' + cfg.label;
+
+      const btnWa = document.getElementById('btn-whatsapp-consultor');
+      if (btnWa) {
+        const texto = `Olá! Vim pelo Guia Olfativo da Zeidan Parfum procurando perfumes da família ${cfg.label}. Pode me ajudar a escolher?`;
+        btnWa.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
+      }
+
+      renderCategoryTabs();
+      renderFilteredResults();
+    }
+
+    (function inicializarConsultor() {
+      const params = new URLSearchParams(window.location.search);
+      const f = params.get('f');
+      if (f) {
+        processarPorFamilia(f.toUpperCase());
+        return;
+      }
+
+      const g = params.get('g');
+      const v = params.get('v');
+      const i = params.get('i');
+      const o = params.get('o');
+
+      if (g && v && i && o) {
+        respostas = { genero: g, vibe: v, intensidade: i, orcamento: o };
+        processResults(o, true);
+        return;
+      }
+
+      const salvo = sessionStorage.getItem('zeidan_consultor_estado');
+      if (salvo) {
+        try {
+          const estado = JSON.parse(salvo);
+          if (estado.respostas && estado.respostas.orcamento) {
+            respostas = estado.respostas;
+            categoriaAtiva = estado.categoriaAtiva || 'TODAS';
+            quantidadeExibida = estado.quantidadeExibida || 3;
+            processResults(respostas.orcamento, true);
+          }
+        } catch (e) {
+          sessionStorage.removeItem('zeidan_consultor_estado');
+        }
+      }
+    })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth.js"></script>

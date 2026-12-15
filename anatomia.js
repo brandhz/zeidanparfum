@@ -8,7 +8,7 @@
   // Se deixar "perfumes: []", puxa automaticamente até 4 perfumes da marca no data.json.
   const ANATOMIA_CURADORIA = [
     { nome: "Lattafa",            aliases: ["LATTAFA"],                                 perfumes: [{id: "666",imagem: "anatomia/FAKHAR BLACK.webp"},{id: "1038", imagem: "anatomia/YARA.webp"},{}] },
-    { nome: "Armaf",              aliases: ["ARMAF"],                                   perfumes: [] },
+    { nome: "Armaf",              aliases: ["ARMAF"],                                   perfumes: [{id: "345", imagem: "anatomia/CDN intense Man.webp"},{id: "413", imagem: "anatomia/CDN WOMAN.avif"},{id: "3384", imagem: "anatomia/ODYSSEY MANDARIN SKY.webp"}] },
     { nome: "French Avenue",      aliases: ["FRENCH AVENUE"],                           perfumes: [] },
     { nome: "Al Wataniah",        aliases: ["AL WATANIAH"],                             perfumes: [] },
     { nome: "Maison Asrar",       aliases: ["MAISON ASRAR"],                            perfumes: [] },
