@@ -1,7 +1,8 @@
 const fs = require("fs");
 
-const CAMPOS = ["Acordes", "Familia", "Notas_Topo", "Notas_Coracao", "Notas_Fundo", "Ocasião", "Gênero"];
-const TAMANHO_LOTE = 50;
+const CAMPOS = ["Descricao", "Acordes", "Familia", "Notas_Topo", "Notas_Coracao", "Notas_Fundo", "Estilo", "Ocasião", "Intensidade", "Gênero"];
+
+const TAMANHO_LOTE = 45;
 
 const dados = JSON.parse(fs.readFileSync("data.json", "utf8"));
 
@@ -19,7 +20,11 @@ const lote = pendentes.slice(0, TAMANHO_LOTE).map(p => ({
   Notas_Coracao: p.Notas_Coracao || "",
   Notas_Fundo: p.Notas_Fundo || "",
   "Ocasião": p["Ocasião"] || "",
-  "Gênero": p["Gênero"] || ""
+  "Gênero": p["Gênero"] || "",
+  "Descricao": p["Descricao"] || "",
+  Estilo: p.Estilo || "",
+  Intensidade: p.Intensidade || "",
+
 }));
 
 fs.writeFileSync("lote-atual.json", JSON.stringify(lote, null, 2), "utf8");

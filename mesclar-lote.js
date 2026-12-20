@@ -1,6 +1,6 @@
 const fs = require("fs");
 
-const CAMPOS = ["Acordes", "Familia", "Notas_Topo", "Notas_Coracao", "Notas_Fundo", "Ocasião", "Gênero"];
+const CAMPOS = ["Descricao", "Acordes", "Familia", "Notas_Topo", "Notas_Coracao", "Notas_Fundo", "Estilo", "Ocasião", "Intensidade", "Gênero"];
 
 const dados = JSON.parse(fs.readFileSync("data.json", "utf8"));
 const preenchidos = JSON.parse(fs.readFileSync("lote-preenchido.json", "utf8"));

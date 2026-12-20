@@ -1611,23 +1611,96 @@
         display: none;
       }
 
-      .z-nav-bar.mobile-open {
-        display: block;
-      }
+        /* Fundo escuro atrás da gaveta */
+  .z-nav-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 13, 34, 0.65);
+    backdrop-filter: blur(2px);
+    z-index: 9400;
+  }
 
-      .z-nav-inner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px 16px 14px;
-      }
+  .z-nav-backdrop.open {
+    display: block;
+  }
 
-      .z-nav-inner .nav-button,
-      .z-nav-inner .nav-link {
-        text-align: left;
-        padding: 12px 6px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      }
+  /* Gaveta lateral esquerda */
+  .z-nav-bar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(310px, 84vw);
+    max-width: 100%;
+    background-color: var(--navy-main);
+    z-index: 9500;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.45);
+    overflow-y: auto;
+    border-top: none;
+  }
+
+  .z-nav-bar.mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Cabeçalho interno da gaveta (título + botão X) */
+  .z-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: #020d22;
+    flex-shrink: 0;
+  }
+
+  .z-drawer-title {
+    color: #e5c478;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .z-drawer-close {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #ffffff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .z-nav-inner {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 8px 18px 28px;
+    min-height: auto;
+  }
+
+  .z-nav-inner .nav-button,
+  .z-nav-inner .nav-link {
+    text-align: left;
+    padding: 14px 4px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: left;
+  }
+
 
       .brand-panel {
         position: static;
@@ -2138,26 +2211,40 @@
       }
     }
 
-    function renderizarSeletorTamanho(p) {
+        function renderizarSeletorTamanho(p) {
       const container = document.getElementById('seletor-tamanho');
       if (!container) return;
 
       container.innerHTML = "";
 
       if (p.Variacoes && Array.isArray(p.Variacoes) && p.Variacoes.length > 0) {
-        let tamanhoPadrao = "Padrão";
         const match = (p.Produto || "").match(/(\d+\s?[Mm][Ll])/);
-        if (match) tamanhoPadrao = match[0];
+        const tamanhoNoNome = match ? match[0].replace(/\s+/g, '').toLowerCase() : null;
 
-        const todasOpcoes = [
-          { tamanho: tamanhoPadrao, preco: p.Preco_Venda, original: true },
-          ...p.Variacoes
-        ];
+        const jaExisteNasVariacoes = tamanhoNoNome && p.Variacoes.some(v =>
+          String(v.tamanho || "").replace(/\s+/g, '').toLowerCase() === tamanhoNoNome
+        );
+
+        const todasOpcoes = (match && !jaExisteNasVariacoes)
+          ? [{ tamanho: match[0], preco: p.Preco_Venda, original: true }, ...p.Variacoes]
+          : [...p.Variacoes];
+
+        // Descobre qual variação bate com o Preco_Venda atual para já deixar selecionada
+        const limparPreco = v => String(v || "").replace(/[^0-9,]/g, '');
+        let indiceInicial = todasOpcoes.findIndex(op => limparPreco(op.preco) === limparPreco(p.Preco_Venda));
+        if (indiceInicial === -1) indiceInicial = 0;
 
         todasOpcoes.forEach((opcao, index) => {
           const btn = document.createElement('button');
           btn.className = 'size-btn';
-          if (index === 0) btn.classList.add('active');
+          if (index === indiceInicial) {
+            btn.classList.add('active');
+            precoAtualSelecionado = opcao.preco;
+            versaoAtualSelecionada = opcao.original ? "" : opcao.tamanho;
+            const displayPreco = document.getElementById("produtoPreco");
+            if (displayPreco) displayPreco.textContent = opcao.preco;
+            atualizarValoresExibidos(opcao.preco);
+          }
           btn.innerText = opcao.tamanho;
 
           btn.onclick = function () {
@@ -2177,6 +2264,7 @@
         });
       }
     }
+
 
     window.selecionarVersao = function (tipo, elAtivo) {
       document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
@@ -2426,9 +2514,17 @@ if (ehCremeOuSkincare) {
       boxSugestoes.style.display = "none";
 
       if (p.Sugestoes && Array.isArray(p.Sugestoes) && p.Sugestoes.length > 0) {
-        const recomendados = p.Sugestoes.map(nomeSugestao => {
-          return lista.find(item => (item.Produto || "").trim().toUpperCase() === nomeSugestao.trim().toUpperCase());
-        }).filter(item => item !== undefined);
+          const recomendados = p.Sugestoes
+          .filter(nome => nome && nome.trim() !== "")
+          .map(nomeSugestao => {
+            return lista.find(item =>
+              item.Produto &&
+              item.Produto.trim() !== "" &&
+              item.Produto.trim().toUpperCase() === nomeSugestao.trim().toUpperCase()
+            );
+          })
+          .filter(item => item !== undefined);
+
 
         if (recomendados.length > 0) {
           boxSugestoes.style.display = "block";

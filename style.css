@@ -1355,6 +1355,12 @@ a {
   border-color: var(--navy-main);
 }
 
+.z-drawer-header,
+.z-nav-backdrop {
+  display: none;
+}
+
+
 
 /* =====================================================
    RESPONSIVIDADE (TABLET E MOBILE)
@@ -1364,6 +1370,46 @@ a {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+  /* Categorias em 1 única linha deslizável no mobile */
+  .cat-switcher {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    display: none;
+  }
+
+  .cat-switcher::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-switch-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Filtros de gênero também em 1 única linha */
+  .cat-gender-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .cat-gender-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-gender-filters .category-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
 
 /* =====================================================
    DIVISORES DE CATEGORIA E BANNERS NO MEIO DA VITRINE
@@ -1558,6 +1604,8 @@ a {
   border-color: var(--navy-main);
   background: #f1f5f9;
 }
+
+
 
 /* =====================================================
    AUTOCOMPLETE DA BUSCA
@@ -1849,27 +1897,96 @@ a {
     height: 40px;
   }
 
-  .z-nav-bar {
+    /* Fundo escuro atrás da gaveta */
+  .z-nav-backdrop {
     display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 13, 34, 0.65);
+    backdrop-filter: blur(2px);
+    z-index: 9400;
+  }
+
+  .z-nav-backdrop.open {
+    display: block;
+  }
+
+  /* Gaveta lateral esquerda */
+  .z-nav-bar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(310px, 84vw);
+    max-width: 100%;
+    background-color: var(--navy-main);
+    z-index: 9500;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.45);
+    overflow-y: auto;
+    border-top: none;
   }
 
   .z-nav-bar.mobile-open {
-    display: block;
+    transform: translateX(0);
+  }
+
+  /* Cabeçalho interno da gaveta (título + botão X) */
+  .z-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: #020d22;
+    flex-shrink: 0;
+  }
+
+  .z-drawer-title {
+    color: #e5c478;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .z-drawer-close {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #ffffff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
   }
 
   .z-nav-inner {
     flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
     gap: 0;
-    padding: 8px 16px 14px;
+    padding: 8px 18px 28px;
+    min-height: auto;
   }
 
   .z-nav-inner .nav-button,
   .z-nav-inner .nav-link {
     text-align: left;
-    padding: 12px 6px;
+    padding: 14px 4px;
+    font-size: 13px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: left;
   }
+
 
   .brand-columns {
     grid-template-columns: 1fr 1fr;
@@ -2642,32 +2759,194 @@ a {
 
 @media (max-width: 900px) {
   .z-hero-inner {
-    grid-template-columns: 1fr;
-    padding: 32px 20px 0;
-    gap: 0px;
-    text-align: center;
-  }
-
-  .z-hero-visual {
-    justify-content: right;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    padding: 20px 14px 0;
+    gap: 12px;
+    align-items: end;
+    text-align: left;
   }
 
   .z-hero-copy {
-    padding-bottom: 0;
-    text-align: center;
+    padding-bottom: 20px;
+    text-align: left;
+  }
+
+  .z-hero-title {
+    font-size: clamp(22px, 6.2vw, 28px);
+    line-height: 1.08;
+    text-align: left;
   }
 
   .z-hero-sub {
-    margin: 12px 0 0 0;
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.4;
     text-align: left;
-    text-wrap: wrap;
   }
 
   .z-sub-break {
-    display: block;  }
+    display: inline;
+  }
+
+  .z-hero-visual {
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
 
   .z-hero-arch {
-    width: min(250px, 78%);
-    aspect-ratio: 360 / 360;
+    width: 100%;
+    max-width: 150px;
+    aspect-ratio: 360 / 390;
+  }
+}
+
+
+/* =====================================================
+   APROVEITAMENTO DE LARGURA EM DESKTOP / TELAS GRANDES
+   ===================================================== */
+@media (min-width: 1280px) {
+  .z-header-top-inner,
+  .z-nav-inner,
+  .z-hero-inner,
+  .product-grid,
+  .benefits-container,
+  #historico-section,
+  .cat-hero-inner,
+  .cat-toolbar-inner,
+  .footer-inner,
+  .payment-bar-container {
+    max-width: 94%;
+  }
+
+  .z-search-wrap {
+    max-width: 720px;
+  }
+}
+
+/* Padroniza todos os nomes de produtos em caixa alta */
+.product-name,
+.search-sug-name,
+.fav-item-name {
+  text-transform: uppercase;
+}
+
+/* =====================================================
+   FAIXA INTERATIVA: RITUAL DE AUTOCUIDADO
+   ===================================================== */
+.ritual-banner {
+  background: radial-gradient(circle at 15% 20%, #0d2b63 0%, #041739 60%, #020d22 100%);
+  border: 1px solid rgba(212, 180, 117, 0.35);
+  box-shadow: 0 14px 34px rgba(4, 23, 57, 0.22);
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 32px;
+  margin: 22px 0 8px;
+}
+
+.ritual-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.ritual-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #e5c478;
+  background: rgba(229, 196, 120, 0.12);
+  border: 1px solid rgba(229, 196, 120, 0.32);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.ritual-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ritual-tab {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.82);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.ritual-tab:hover {
+  border-color: rgba(229, 196, 120, 0.5);
+  color: #ffffff;
+}
+
+.ritual-tab.active {
+  background: #e5c478;
+  border-color: #e5c478;
+  color: #041739;
+  font-weight: 800;
+}
+
+.ritual-content {
+  text-align: left;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  padding-left: 26px;
+}
+
+.ritual-kicker {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #e5c478;
+  margin-bottom: 4px;
+}
+
+.ritual-title {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.ritual-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(226, 234, 248, 0.8);
+}
+
+.ritual-action {
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .ritual-banner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px 18px;
+  }
+
+  .ritual-content {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-left: 0;
+    padding-top: 16px;
+  }
+
+  .ritual-action .vitrine-btn-gold {
+    width: 100%;
   }
 }

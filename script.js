@@ -611,6 +611,76 @@ function criarBannerEncomenda() {
   return el;
 }
 
+function criarBannerAutocuidado() {
+  const el = document.createElement("div");
+  el.className = "vitrine-banner ritual-banner";
+
+  const abas = {
+    CORPO: {
+      kicker: "CORPO • FIXAÇÃO PROLONGADA",
+      titulo: "Pele hidratada segura o perfume por muito mais horas",
+      texto: "Aplicar um creme hidratante antes das borrifadas cria uma barreira que reduz a evaporação da fragrância e potencializa o rastro.",
+      btnTexto: "Ver Cremes",
+      href: "categoria.html?cat=CREMES"
+    },
+    ROSTO: {
+      kicker: "ROSTO • ROTINA DIÁRIA",
+      titulo: "Cuidado facial simples que transforma a textura da pele",
+      texto: "Limpeza suave, hidratação e proteção mantêm a pele equilibrada, luminosa e preparada para qualquer ocasião.",
+      btnTexto: "Ver Skincare",
+      href: "categoria.html?cat=SKINCARE"
+    },
+    CABELO: {
+      kicker: "CABELO • BRILHO & NUTRIÇÃO",
+      titulo: "Fios tratados, macios e perfumados o dia inteiro",
+      texto: "Máscaras e óleos de tratamento devolvem o brilho natural, controlam o frizz e completam a sua assinatura pessoal.",
+      btnTexto: "Ver Tratamento Capilar",
+      href: "categoria.html?cat=CAPILAR"
+    }
+  };
+
+  el.innerHTML = `
+    <div class="ritual-left">
+      <span class="ritual-badge">RITUAL DE AUTOCUIDADO</span>
+      <div class="ritual-tabs">
+        <button type="button" class="ritual-tab active" data-ritual="CORPO"><i class="fa-solid fa-droplet"></i> Corpo</button>
+        <button type="button" class="ritual-tab" data-ritual="ROSTO"><i class="fa-solid fa-spa"></i> Rosto</button>
+        <button type="button" class="ritual-tab" data-ritual="CABELO"><i class="fa-solid fa-wand-sparkles"></i> Cabelo</button>
+      </div>
+    </div>
+    <div class="ritual-content">
+      <span class="ritual-kicker">${abas.CORPO.kicker}</span>
+      <h3 class="ritual-title">${abas.CORPO.titulo}</h3>
+      <p class="ritual-desc">${abas.CORPO.texto}</p>
+    </div>
+    <div class="ritual-action">
+      <a href="${abas.CORPO.href}" class="vitrine-btn-gold ritual-btn">${abas.CORPO.btnTexto} <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  `;
+
+  const btns = el.querySelectorAll(".ritual-tab");
+  const kickerEl = el.querySelector(".ritual-kicker");
+  const titleEl = el.querySelector(".ritual-title");
+  const descEl = el.querySelector(".ritual-desc");
+  const linkEl = el.querySelector(".ritual-btn");
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const d = abas[btn.dataset.ritual];
+      kickerEl.textContent = d.kicker;
+      titleEl.textContent = d.titulo;
+      descEl.textContent = d.texto;
+      linkEl.href = d.href;
+      linkEl.innerHTML = `${d.btnTexto} <i class="fa-solid fa-arrow-right"></i>`;
+    });
+  });
+
+  return el;
+}
+
+
 function criarCardProduto(p, favoritos) {
   const card = document.createElement("article");
   const catClass = normalizeCat(p.Categoria || "").toLowerCase();
@@ -714,11 +784,16 @@ function renderCards(selectedBrand, searchTerm, category) {
     return;
   }
 
-  const ordemChaves = ["ARABE", "DESIGNER", "NICHO", "BODYSPLASH", "KITS", "TESTER", "CREMES", "SKINCARE", "CAPILAR", "OUTROS"];
+    const ordemChaves = ["ARABE", "DESIGNER", "NICHO", "BODYSPLASH", "KITS", "TESTER", "CREMES", "SKINCARE", "CAPILAR", "OUTROS"];
+  const gruposPrincipais = ["ARABE", "DESIGNER", "NICHO"];
+  const gruposCuidados = ["CREMES", "SKINCARE", "CAPILAR"];
+
   const gruposAtivos = ordemChaves
     .map(chave => {
       const todosDoGrupo = ordenados.filter(p => classificarGrupoVitrine(p) === chave);
-      const itensExibidos = temFiltroTextoOuMarca ? todosDoGrupo : todosDoGrupo.slice(0, LIMITE_POR_GRUPO_HOME);
+      const limiteSecundario = window.innerWidth <= 900 ? 6 : 5;
+      const limite = gruposPrincipais.includes(chave) ? LIMITE_POR_GRUPO_HOME : limiteSecundario;
+      const itensExibidos = temFiltroTextoOuMarca ? todosDoGrupo : todosDoGrupo.slice(0, limite);
       return {
         chave,
         titulo: CATEGORIAS_META[chave].titulo,
@@ -729,7 +804,14 @@ function renderCards(selectedBrand, searchTerm, category) {
     .filter(g => g.itens.length > 0);
 
   if (gruposAtivos.length > 1) {
+    let bannerAutocuidadoInserido = false;
+
     gruposAtivos.forEach((grupo, idx) => {
+      if (!bannerAutocuidadoInserido && gruposCuidados.includes(grupo.chave)) {
+        grid.appendChild(criarBannerAutocuidado());
+        bannerAutocuidadoInserido = true;
+      }
+
       grid.appendChild(criarDivisorCategoria(grupo.chave, grupo.titulo, grupo.subtitulo));
 
       grupo.itens.forEach((p) => {
@@ -744,6 +826,7 @@ function renderCards(selectedBrand, searchTerm, category) {
     });
     return;
   }
+
 
   ordenados.forEach((p, idx) => {
     grid.appendChild(criarCardProduto(p, favoritos));
@@ -1449,3 +1532,54 @@ function initAutocompleteBusca() {
     if (e.key === "Escape") box.classList.remove("open");
   });
 }
+
+/* =====================================================
+   MENU GAVETA LATERAL (MOBILE)
+   ===================================================== */
+(function initMobileDrawer() {
+  const nav = document.getElementById("mobileNavBar");
+  if (!nav) return;
+
+  const headerPai = nav.closest(".z-header") || nav.parentElement;
+
+  let backdrop = document.getElementById("zNavBackdrop");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.id = "zNavBackdrop";
+    backdrop.className = "z-nav-backdrop";
+    headerPai.insertBefore(backdrop, nav);
+  }
+
+  if (!nav.querySelector(".z-drawer-header")) {
+    const header = document.createElement("div");
+    header.className = "z-drawer-header";
+    header.innerHTML = `
+      <span class="z-drawer-title">Menu</span>
+      <button type="button" class="z-drawer-close" aria-label="Fechar menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    `;
+    nav.prepend(header);
+    header.querySelector(".z-drawer-close").addEventListener("click", () => fecharDrawer());
+  }
+
+  function fecharDrawer() {
+    nav.classList.remove("mobile-open");
+    backdrop.classList.remove("open");
+    headerPai.style.zIndex = "";
+    document.body.style.overflow = "";
+  }
+
+  window.toggleMobileNav = function () {
+    const vaiAbrir = !nav.classList.contains("mobile-open");
+    nav.classList.toggle("mobile-open", vaiAbrir);
+    backdrop.classList.toggle("open", vaiAbrir);
+    headerPai.style.zIndex = vaiAbrir ? "9600" : "";
+    document.body.style.overflow = vaiAbrir ? "hidden" : "";
+  };
+
+  backdrop.addEventListener("click", fecharDrawer);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") fecharDrawer();
+  });
+})();

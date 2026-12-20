@@ -769,6 +769,12 @@
       margin: 16px 0 0 0;
     }
 
+    .z-drawer-header,
+.z-nav-backdrop {
+  display: none;
+}
+
+
     /* =====================================================
        RESPONSIVIDADE
        ===================================================== */
@@ -793,26 +799,96 @@
         height: 36px;
       }
 
-      .z-nav-bar {
-        display: none;
-      }
+        /* Fundo escuro atrás da gaveta */
+  .z-nav-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 13, 34, 0.65);
+    backdrop-filter: blur(2px);
+    z-index: 9400;
+  }
 
-      .z-nav-bar.mobile-open {
-        display: block;
-      }
+  .z-nav-backdrop.open {
+    display: block;
+  }
 
-      .z-nav-inner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px 16px 14px;
-      }
+  /* Gaveta lateral esquerda */
+  .z-nav-bar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(310px, 84vw);
+    max-width: 100%;
+    background-color: var(--navy-main);
+    z-index: 9500;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.45);
+    overflow-y: auto;
+    border-top: none;
+  }
 
-      .z-nav-inner .nav-link {
-        text-align: left;
-        padding: 12px 6px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      }
+  .z-nav-bar.mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Cabeçalho interno da gaveta (título + botão X) */
+  .z-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: #020d22;
+    flex-shrink: 0;
+  }
+
+  .z-drawer-title {
+    color: #e5c478;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .z-drawer-close {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #ffffff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .z-nav-inner {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 8px 18px 28px;
+    min-height: auto;
+  }
+
+  .z-nav-inner .nav-button,
+  .z-nav-inner .nav-link {
+    text-align: left;
+    padding: 14px 4px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
 
       .z-promo-bar {
         font-size: 11px;
@@ -1203,6 +1279,58 @@
     }
 
     selecionarFaseGuia('topo', document.querySelector('.pyramid-step-btn'));
+
+    /* =====================================================
+   MENU GAVETA LATERAL (MOBILE)
+   ===================================================== */
+(function initMobileDrawer() {
+  const nav = document.getElementById("mobileNavBar");
+  if (!nav) return;
+
+  const headerPai = nav.closest(".z-header") || nav.parentElement;
+
+  let backdrop = document.getElementById("zNavBackdrop");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.id = "zNavBackdrop";
+    backdrop.className = "z-nav-backdrop";
+    headerPai.insertBefore(backdrop, nav);
+  }
+
+  if (!nav.querySelector(".z-drawer-header")) {
+    const header = document.createElement("div");
+    header.className = "z-drawer-header";
+    header.innerHTML = `
+      <span class="z-drawer-title">Menu</span>
+      <button type="button" class="z-drawer-close" aria-label="Fechar menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    `;
+    nav.prepend(header);
+    header.querySelector(".z-drawer-close").addEventListener("click", () => fecharDrawer());
+  }
+
+  function fecharDrawer() {
+    nav.classList.remove("mobile-open");
+    backdrop.classList.remove("open");
+    headerPai.style.zIndex = "";
+    document.body.style.overflow = "";
+  }
+
+  window.toggleMobileNav = function () {
+    const vaiAbrir = !nav.classList.contains("mobile-open");
+    nav.classList.toggle("mobile-open", vaiAbrir);
+    backdrop.classList.toggle("open", vaiAbrir);
+    headerPai.style.zIndex = vaiAbrir ? "9600" : "";
+    document.body.style.overflow = vaiAbrir ? "hidden" : "";
+  };
+
+  backdrop.addEventListener("click", fecharDrawer);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") fecharDrawer();
+  });
+})();
+
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth.js"></script>

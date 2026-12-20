@@ -207,8 +207,15 @@
     }
 
     @keyframes fadeStage {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Layout 2 colunas durante o quiz */
@@ -831,6 +838,12 @@
       gap: 10px;
     }
 
+    .z-drawer-header,
+    .z-nav-backdrop {
+      display: none;
+    }
+
+
     @media (max-width: 900px) {
       .quiz-stage {
         padding: 26px 20px;
@@ -1034,26 +1047,96 @@
         height: 36px;
       }
 
-      .z-nav-bar {
+      /* Fundo escuro atrás da gaveta */
+      .z-nav-backdrop {
         display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 13, 34, 0.65);
+        backdrop-filter: blur(2px);
+        z-index: 9400;
+      }
+
+      .z-nav-backdrop.open {
+        display: block;
+      }
+
+      /* Gaveta lateral esquerda */
+      .z-nav-bar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(310px, 84vw);
+        max-width: 100%;
+        background-color: var(--navy-main);
+        z-index: 9500;
+        transform: translateX(-100%);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 8px 0 32px rgba(0, 0, 0, 0.45);
+        overflow-y: auto;
+        border-top: none;
       }
 
       .z-nav-bar.mobile-open {
-        display: block;
+        transform: translateX(0);
+      }
+
+      /* Cabeçalho interno da gaveta (título + botão X) */
+      .z-drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: #020d22;
+        flex-shrink: 0;
+      }
+
+      .z-drawer-title {
+        color: #e5c478;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .z-drawer-close {
+        background: rgba(255, 255, 255, 0.08);
+        border: none;
+        color: #ffffff;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
       }
 
       .z-nav-inner {
         flex-direction: column;
         align-items: stretch;
+        justify-content: flex-start;
         gap: 0;
-        padding: 8px 16px 14px;
+        padding: 8px 18px 28px;
+        min-height: auto;
       }
 
+      .z-nav-inner .nav-button,
       .z-nav-inner .nav-link {
         text-align: left;
-        padding: 12px 6px;
+        padding: 14px 4px;
+        font-size: 13px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
       }
+
 
       .z-promo-bar {
         font-size: 11px;
@@ -1137,13 +1220,15 @@
       <div class="z-nav-inner">
         <a href="index.html" class="nav-link">Início</a>
         <a href="guia.html" class="nav-link">Guia</a>
-        <a href="consultor.html" class="nav-link z-nav-quiz active"><i class="fa-solid fa-wand-magic-sparkles"></i> Encontre seu Perfume</a>
+        <a href="consultor.html" class="nav-link z-nav-quiz active"><i class="fa-solid fa-wand-magic-sparkles"></i>
+          Encontre seu Perfume</a>
         <a href="contato.html" class="nav-link">Contato</a>
       </div>
     </nav>
 
     <div class="z-promo-bar">
-      <strong>PARCELE EM ATÉ 3X SEM JUROS</strong> no cartão • <strong>5% DE DESCONTO NO PIX</strong> • Envio para todo o Brasil
+      <strong>PARCELE EM ATÉ 3X SEM JUROS</strong> no cartão • <strong>5% DE DESCONTO NO PIX</strong> • Envio para todo
+      o Brasil
     </div>
   </header>
 
@@ -1158,7 +1243,8 @@
               <p class="quiz-stage-kicker">CURADORIA OLFATIVA</p>
               <h1 class="quiz-stage-title">Consultor Olfativo</h1>
               <p class="quiz-desc">
-                Responda 4 perguntas rápidas e explore os perfumes do nosso catálogo que mais combinam com a sua assinatura.
+                Responda 4 perguntas rápidas e explore os perfumes do nosso catálogo que mais combinam com a sua
+                assinatura.
               </p>
               <button class="btn-gold" type="button" onclick="nextStep(1)">
                 Começar Curadoria <i class="fa-solid fa-arrow-right"></i>
@@ -1167,7 +1253,8 @@
             <div class="showcase-visual">
               <div class="showcase-arch">
                 <span class="showcase-match-badge">ZEIDAN PARFUM</span>
-                <div class="showcase-img-frame" style="background: rgba(255,255,255,0.04); border-color: rgba(212,180,117,0.3);">
+                <div class="showcase-img-frame"
+                  style="background: rgba(255,255,255,0.04); border-color: rgba(212,180,117,0.3);">
                   <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 48px; color: #e5c478;"></i>
                 </div>
               </div>
@@ -1181,11 +1268,14 @@
             <div class="quiz-left">
               <p class="quiz-stage-kicker">CURADORIA OLFATIVA</p>
               <div class="quiz-step-meta">
-                <button class="quiz-back-btn" type="button" onclick="nextStep(0)"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                <button class="quiz-back-btn" type="button" onclick="nextStep(0)"><i class="fa-solid fa-arrow-left"></i>
+                  Voltar</button>
                 <span class="quiz-step-count">Etapa 1 de 4</span>
               </div>
               <h2 class="quiz-question">Para quem é o perfume?</h2>
-              <div class="quiz-progress"><div class="quiz-progress-fill" style="width: 25%;"></div></div>
+              <div class="quiz-progress">
+                <div class="quiz-progress-fill" style="width: 25%;"></div>
+              </div>
               <div class="live-profile-chips" data-live-chips></div>
             </div>
             <div class="options-grid cols-3">
@@ -1214,11 +1304,14 @@
             <div class="quiz-left">
               <p class="quiz-stage-kicker">CURADORIA OLFATIVA</p>
               <div class="quiz-step-meta">
-                <button class="quiz-back-btn" type="button" onclick="nextStep(1)"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                <button class="quiz-back-btn" type="button" onclick="nextStep(1)"><i class="fa-solid fa-arrow-left"></i>
+                  Voltar</button>
                 <span class="quiz-step-count">Etapa 2 de 4</span>
               </div>
               <h2 class="quiz-question">Qual a "vibe" que você busca?</h2>
-              <div class="quiz-progress"><div class="quiz-progress-fill" style="width: 50%;"></div></div>
+              <div class="quiz-progress">
+                <div class="quiz-progress-fill" style="width: 50%;"></div>
+              </div>
               <div class="live-profile-chips" data-live-chips></div>
             </div>
             <div class="options-grid">
@@ -1252,11 +1345,14 @@
             <div class="quiz-left">
               <p class="quiz-stage-kicker">CURADORIA OLFATIVA</p>
               <div class="quiz-step-meta">
-                <button class="quiz-back-btn" type="button" onclick="nextStep(2)"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                <button class="quiz-back-btn" type="button" onclick="nextStep(2)"><i class="fa-solid fa-arrow-left"></i>
+                  Voltar</button>
                 <span class="quiz-step-count">Etapa 3 de 4</span>
               </div>
               <h2 class="quiz-question">Você prefere qual intensidade?</h2>
-              <div class="quiz-progress"><div class="quiz-progress-fill" style="width: 75%;"></div></div>
+              <div class="quiz-progress">
+                <div class="quiz-progress-fill" style="width: 75%;"></div>
+              </div>
               <div class="live-profile-chips" data-live-chips></div>
             </div>
             <div class="options-grid">
@@ -1280,11 +1376,14 @@
             <div class="quiz-left">
               <p class="quiz-stage-kicker">CURADORIA OLFATIVA</p>
               <div class="quiz-step-meta">
-                <button class="quiz-back-btn" type="button" onclick="nextStep(3)"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                <button class="quiz-back-btn" type="button" onclick="nextStep(3)"><i class="fa-solid fa-arrow-left"></i>
+                  Voltar</button>
                 <span class="quiz-step-count">Etapa 4 de 4</span>
               </div>
               <h2 class="quiz-question">Qual faixa de investimento?</h2>
-              <div class="quiz-progress"><div class="quiz-progress-fill" style="width: 100%;"></div></div>
+              <div class="quiz-progress">
+                <div class="quiz-progress-fill" style="width: 100%;"></div>
+              </div>
               <div class="live-profile-chips" data-live-chips></div>
             </div>
             <div class="options-grid">
@@ -2153,9 +2252,9 @@
           seloUso: extrairSeloUso(p)
         };
       })
-      .filter(p => p.ehDominante && p.scoreTotal >= 25)
-      .sort((a, b) => b.scoreTotal - a.scoreTotal)
-      .slice(0, 24);
+        .filter(p => p.ehDominante && p.scoreTotal >= 25)
+        .sort((a, b) => b.scoreTotal - a.scoreTotal)
+        .slice(0, 24);
 
       foiFallbackGlobal = false;
       mensagemAvisoGlobal = '';
@@ -2214,6 +2313,58 @@
         }
       }
     })();
+
+    /* =====================================================
+   MENU GAVETA LATERAL (MOBILE)
+   ===================================================== */
+    (function initMobileDrawer() {
+      const nav = document.getElementById("mobileNavBar");
+      if (!nav) return;
+
+      const headerPai = nav.closest(".z-header") || nav.parentElement;
+
+      let backdrop = document.getElementById("zNavBackdrop");
+      if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.id = "zNavBackdrop";
+        backdrop.className = "z-nav-backdrop";
+        headerPai.insertBefore(backdrop, nav);
+      }
+
+      if (!nav.querySelector(".z-drawer-header")) {
+        const header = document.createElement("div");
+        header.className = "z-drawer-header";
+        header.innerHTML = `
+      <span class="z-drawer-title">Menu</span>
+      <button type="button" class="z-drawer-close" aria-label="Fechar menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    `;
+        nav.prepend(header);
+        header.querySelector(".z-drawer-close").addEventListener("click", () => fecharDrawer());
+      }
+
+      function fecharDrawer() {
+        nav.classList.remove("mobile-open");
+        backdrop.classList.remove("open");
+        headerPai.style.zIndex = "";
+        document.body.style.overflow = "";
+      }
+
+      window.toggleMobileNav = function () {
+        const vaiAbrir = !nav.classList.contains("mobile-open");
+        nav.classList.toggle("mobile-open", vaiAbrir);
+        backdrop.classList.toggle("open", vaiAbrir);
+        headerPai.style.zIndex = vaiAbrir ? "9600" : "";
+        document.body.style.overflow = vaiAbrir ? "hidden" : "";
+      };
+
+      backdrop.addEventListener("click", fecharDrawer);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") fecharDrawer();
+      });
+    })();
+
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth.js"></script>

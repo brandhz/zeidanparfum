@@ -7,10 +7,10 @@
   // perfumes: [ { id: "123", imagem: "img/anatomia/nome-do-frasco.webp" } ]
   // Se deixar "perfumes: []", puxa automaticamente até 4 perfumes da marca no data.json.
   const ANATOMIA_CURADORIA = [
-    { nome: "Lattafa",            aliases: ["LATTAFA"],                                 perfumes: [{id: "666",imagem: "anatomia/FAKHAR BLACK.webp"},{id: "1038", imagem: "anatomia/YARA.webp"},{}] },
+    { nome: "Lattafa",            aliases: ["LATTAFA"],                                 perfumes: [{id: "994", imagem: "anatomia/THE KINGDOM.webp"},{id: "2479", imagem: "anatomia/AFEEF.webp"},{id: "666",imagem: "anatomia/FAKHAR BLACK.webp"},{id: "1038", imagem: "anatomia/YARA.webp"},{}] },
     { nome: "Armaf",              aliases: ["ARMAF"],                                   perfumes: [{id: "345", imagem: "anatomia/CDN intense Man.webp"},{id: "413", imagem: "anatomia/CDN WOMAN.avif"},{id: "3384", imagem: "anatomia/ODYSSEY MANDARIN SKY.webp"}] },
-    { nome: "French Avenue",      aliases: ["FRENCH AVENUE"],                           perfumes: [] },
-    { nome: "Al Wataniah",        aliases: ["AL WATANIAH"],                             perfumes: [] },
+    { nome: "French Avenue",      aliases: ["FRENCH AVENUE"],                           perfumes: [{id: "7344", imagem: "anatomia/VULCAN FEU.webp"}, {id: "3247", imagem: "anatomia/LIQUID BRUN.webp"},{id: "3087", imagem: "anatomia/SPECTRE GHOST.webp"}] },
+    { nome: "Al Wataniah",        aliases: ["AL WATANIAH"],                             perfumes: [{id: "307", imagem: "anatomia/SABAH AL WARD.png"},{id: "291", imagem: "anatomia/ATTAR AL WESAL.webp"}] },
     { nome: "Maison Asrar",       aliases: ["MAISON ASRAR"],                            perfumes: [] },
     { nome: "Bidaya",             aliases: ["BIDAYA"],                                  perfumes: [] },
     { nome: "Creed",              aliases: ["CREED"],                                   perfumes: [] },
