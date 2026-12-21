@@ -1,4 +1,15 @@
 /* =====================================================
+   TRAVA DE MANUTENÇÃO
+   Mude para true para pausar o site | false para normal
+   ===================================================== */
+const MODO_MANUTENCAO = true;
+
+if (MODO_MANUTENCAO && !window.location.pathname.includes("manutencao.html")) {
+  window.location.replace("manutencao.html");
+}
+
+
+/* =====================================================
    CONFIGURAÇÕES GLOBAIS
    ===================================================== */
 const categoriaGrid = document.getElementById("categoriaGrid");

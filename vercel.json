@@ -1,9 +1,0 @@
-{
-  "redirects": [
-    {
-      "source": "/((?!manutencao\\.html|logo1\\.png|logopequena\\.png).*)",
-      "destination": "/manutencao.html",
-      "permanent": false
-    }
-  ]
-}
