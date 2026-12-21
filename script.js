@@ -4,9 +4,14 @@
    ===================================================== */
 const MODO_MANUTENCAO = true;
 
-if (MODO_MANUTENCAO && !window.location.pathname.includes("manutencao.html")) {
+const isLocal =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1";
+
+if (MODO_MANUTENCAO && !isLocal && !window.location.pathname.includes("manutencao.html")) {
   window.location.replace("manutencao.html");
 }
+
 
 
 /* =====================================================
